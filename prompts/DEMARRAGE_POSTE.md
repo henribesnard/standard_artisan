@@ -24,7 +24,7 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 1. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
 2. Synchronise le dépôt :
    - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
-   - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
+   - sinon : cd standard_artisan, vérifie avec git status --porcelain --untracked-files=no qu'il n'y a pas de modification locale non commitée d'un fichier suivi (s'il y en a, arrête-toi et montre-les-moi ; les fichiers non suivis, comme le dossier .claude/ de Claude Code, ne bloquent pas), puis git fetch origin, git checkout main, git pull --ff-only.
    Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
    Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
    Lis ROADMAP.md (état réel du projet) et réconcilie-le avec les PR selon la règle « Journal de suivi » de CLAUDE.md (commit sur main qui ne touche que ROADMAP.md).
@@ -41,7 +41,7 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 1. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
 2. Synchronise le dépôt :
    - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
-   - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
+   - sinon : cd standard_artisan, vérifie avec git status --porcelain --untracked-files=no qu'il n'y a pas de modification locale non commitée d'un fichier suivi (s'il y en a, arrête-toi et montre-les-moi ; les fichiers non suivis, comme le dossier .claude/ de Claude Code, ne bloquent pas), puis git fetch origin, git checkout main, git pull --ff-only.
    Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
    Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
    Lis ROADMAP.md (état réel du projet) et réconcilie-le avec les PR selon la règle « Journal de suivi » de CLAUDE.md (commit sur main qui ne touche que ROADMAP.md).

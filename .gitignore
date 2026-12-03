@@ -18,6 +18,7 @@ token*.json
 *.m4a
 
 # Outils
+.claude/
 __pycache__/
 .venv/
 node_modules/
