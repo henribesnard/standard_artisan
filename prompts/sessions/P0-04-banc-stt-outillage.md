@@ -55,12 +55,12 @@ Un outil en ligne de commande qui prend un corpus annoté (format P0-03), le tra
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P0-04 — Banc d'essai STT : outillage.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/decisions/ADR-0001-*.md, docs/corpus/ (format d'annotation de P0-03), l'étude (Voix et IA), puis prompts/sessions/P0-04-banc-stt-outillage.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/decisions/ADR-0001-*.md, docs/corpus/ (format d'annotation de P0-03), l'étude (Voix et IA), puis prompts/sessions/P0-04-banc-stt-outillage.md en entier.
 2. Vérifie que P0-01 et P0-03 sont fusionnées. Vérifie quelles variables parmi MISTRAL_API_KEY, GLADIA_API_KEY, DEEPGRAM_API_KEY sont présentes (sans jamais afficher leur valeur).
 3. Consulte la documentation en vigueur des API temps réel de Mistral (Voxtral Realtime), Gladia (Solaria) et Deepgram (Nova-3), et de l'API Adresse (URL actuelle). Note versions et dates.
 4. Implémente l'interface STT, les adaptateurs et le banc selon la fiche. Teste les métriques sur des cas calculés à la main.
 5. Si des clés sont présentes, exécute un test de fumée sur un audio synthétique et joins les sorties. Sinon écris « test réel non exécuté » dans la PR.
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-04 ✅ ; P0-05 reste 🔒 tant que H-04 n'est pas fait), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-04 ✅ ; P0-05 reste 🔒 tant que H-04 n'est pas fait), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

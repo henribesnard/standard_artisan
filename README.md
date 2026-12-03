@@ -5,6 +5,8 @@ Standard téléphonique IA pour artisans du bâtiment : quand l'artisan ne décr
 Le dossier de référence est l'[étude avant développement](docs/etude/etude-avant-developpement.md).
 
 > **Ce dépôt est piloté par sessions d'agents.** Chaque session a un fichier de prompt dans [`prompts/sessions/`](prompts/sessions/), produit une pull request, et n'est fusionnée qu'après une **recette par un agent distinct** ([processus](docs/PROCESSUS.md)).
+>
+> **État réel en temps réel, y compris les branches et PR non fusionnées : [ROADMAP.md](ROADMAP.md).** Le tableau ci-dessous décrit l'état de `main`.
 
 ---
 
@@ -34,6 +36,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | --- | --- | --- | --- | --- | --- | --- |
 | P-00 | [Planification des sessions](docs/ROADMAP.md) | ☁️ | aucune | — | ✅ Fusionnée | #1 |
 | P-01 | [Rapports de fin de session et démarrage au poste](docs/rapports/P-01.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #2 |
+| P-02 | [Journal de suivi commun (ROADMAP.md)](ROADMAP.md) | ☁️ | aucune | P-01 | ✅ Fusionnée | #4 |
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ⏳ Prête | |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
@@ -72,7 +75,8 @@ Les tâches `H-xx` ne peuvent pas être faites par un agent (téléphone, cartes
 
 | Document | Contenu |
 | --- | --- |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Phases, portes de passage, enchaînement des sessions, parallélisme |
+| [ROADMAP.md](ROADMAP.md) | **État réel du projet et journal de toutes les passes** (développement, recette, correction, fusion), tenu par chaque agent |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Plan : phases, portes de passage, enchaînement des sessions, parallélisme |
 | [docs/PROCESSUS.md](docs/PROCESSUS.md) | Cycle d'une session, recette par un agent distinct, règles de fusion, mise à jour du statut |
 | [docs/ENVIRONNEMENTS.md](docs/ENVIRONNEMENTS.md) | Cloud, poste, téléphone ; catalogue des clés API et comptes ; domaines réseau |
 | [docs/TACHES_MANUELLES.md](docs/TACHES_MANUELLES.md) | Ce que le fondateur doit faire lui-même, et quand |

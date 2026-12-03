@@ -1,4 +1,6 @@
-# Feuille de route jusqu'au MVP
+# Feuille de route jusqu'au MVP (plan)
+
+> Ce document est le **plan prévisionnel**. L'**état réel** du projet, session par session et passe par passe, est dans [ROADMAP.md](../ROADMAP.md) à la racine.
 
 Source : [étude avant développement](etude/etude-avant-developpement.md), section « Plan de développement ». Ce document découpe les phases 0 et 1 en **sessions d'agents** recettables une par une. Les phases 2 (commercialisation) et 3 (passage à l'échelle) seront découpées à la porte MVP.
 

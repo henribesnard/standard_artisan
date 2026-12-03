@@ -41,11 +41,11 @@ Donner au fondateur un protocole de test pas à pas et une grille de résultats 
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P0-06 — Kit de la matrice de renvoi d'appel.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, l'étude (section Téléphonie et renvoi d'appel), puis prompts/sessions/P0-06-kit-matrice-renvoi.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, l'étude (section Téléphonie et renvoi d'appel), puis prompts/sessions/P0-06-kit-matrice-renvoi.md en entier.
 2. Recherche sur le web, opérateur par opérateur, les codes de renvoi, le délai maximal avant renvoi, l'effet sur la messagerie et le coût. Privilégie les pages d'aide officielles. Cite chaque source avec la date ; écris « non vérifié » quand tu n'as pas de source fiable.
 3. Rédige les livrables de la fiche. Le protocole doit pouvoir être suivi par une personne non technique, téléphone en main.
 4. Mets à jour docs/TACHES_MANUELLES.md : H-03 et H-05 pointent vers docs/renvoi/.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-06 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-06 ✅), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

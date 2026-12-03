@@ -1,0 +1,75 @@
+# ROADMAP — état réel du projet et journal des passes
+
+Ce fichier est **la source de vérité en temps réel** du projet, quel que soit l'état des branches et des PR. Il est tenu par **chaque agent, à chaque passe** (développement, recette, correction), selon la règle « Journal de suivi » de [CLAUDE.md](CLAUDE.md). Il est mis à jour **directement sur `main`**, par un commit qui ne touche que ce fichier.
+
+- Le **plan** (phases, portes, dépendances prévues) est dans [docs/ROADMAP.md](docs/ROADMAP.md).
+- Le **tableau de bord du README** décrit l'état de `main` après chaque fusion.
+- Ce fichier décrit ce qui se passe **maintenant**, y compris le travail sur des branches non fusionnées.
+
+Heures en UTC.
+
+---
+
+## 1. État actuel
+
+*Dernière mise à jour : 2026-12-03 16:50 UTC, par l'agent de la session P-02 (passe DEV-1).*
+
+### Sessions en vol (branche ou PR non fusionnée)
+
+| Session | Branche | PR | Dernière passe | État | Prochaine action | Qui |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0-01 Socle du dépôt et choix techniques | `session/P0-01-socle` | #3 | RECETTE-2 : ACCEPTÉ (`588e746`) | ✅ Recettée, CI verte, **en attente de fusion** | Fusionner la PR #3 | Fondateur |
+| P-02 Journal de suivi commun (ROADMAP.md) | `claude/project-thread-qrcv38` | #4 | DEV-1 : livré | 🔍 En recette | Recette par un agent distinct, puis fusion | Agent dev, puis agent de recette |
+
+### Sessions fusionnées dans `main`
+
+| Session | PR | Fusionnée le | Passes |
+| --- | --- | --- | --- |
+| P-00 Planification des sessions | #1 | 2026-12-03 14:04 | DEV-1, RECETTE-1 (À CORRIGER), CORR-1, RECETTE-2 (ACCEPTÉ), CORR-2 |
+| P-01 Rapports de fin de session et démarrage au poste | #2 | 2026-12-03 14:26 | DEV-1, RECETTE-1 (ACCEPTÉ avec mineurs), CORR-1 |
+
+### Prêtes à lancer
+
+`P0-02`, `P0-06`, `P0-07` (☁️ ou 💻, aucune clé). `P0-04` sera prête quand P0-01 **et** P0-03 seront fusionnées.
+
+### Tâches du fondateur en attente
+
+| Tâche | État connu |
+| --- | --- |
+| Fusionner la PR #3 (P0-01) | À faire |
+| Branche par défaut GitHub = `main` | Fait (vérifié le 2026-12-03 16:45) |
+| H-02 Commander le numéro 09 + trunk SIP (chemin critique) | Non signalé comme fait |
+| H-01 Comptes Gladia et Deepgram | Non signalé comme fait |
+| H-03 Cartes SIM de test | Non signalé comme fait |
+
+### Points d'attention
+
+- **Job CI `tests-urgences` toléré à vide.** P0-01 accepte le code 5 de pytest (aucun test collecté) : `|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`. P1-05 **doit retirer cette tolérance** quand elle ajoute les tests d'urgence, sinon le job ne bloquera jamais (consigne ajoutée dans la fiche P1-05).
+- Les PR #1 et #2 ont été fusionnées par un commit de fusion, pas en squash comme le prévoit [docs/PROCESSUS.md](docs/PROCESSUS.md). Les deux modes conviennent ; le journal ci-dessous fait foi pour l'historique.
+- Codex (bot de revue GitHub) échoue sur chaque PR, quota atteint. Sans incidence : la recette officielle est celle de l'agent distinct.
+
+---
+
+## 2. Journal des passes
+
+Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute de frappe). Types de passe : `DEV-n` (développement initial ou reprise), `RECETTE-n` (recette du cycle n), `CORR-n` (correction après la recette n), `FUSION` (fusion dans `main`), `BLOCAGE` (arrêt sur un prérequis manquant).
+
+| Date (UTC) | Session | Passe | Acteur · env. | Commit | PR | Résultat | Récap | Rapport |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 13:25 | P-00 | DEV-1 | Agent dev · ☁️ | `c653bf9` | #1 | Livré | Planification : README tableau de bord, 22 prompts de session (P0-01 à P1-14), processus de recette, environnements et clés, 15 tâches manuelles | [P-00](docs/rapports/P-00.md) |
+| 2026-12-03 13:28 | P-00 | RECETTE-1 | Agent de recette · ☁️ | `c653bf9` | #1 | À CORRIGER | 1 majeur (P1-07 supposait le dialogue sans en dépendre), 9 mineurs | [cycle 1](docs/rapports/P-00-recette-cycle-1.md) |
+| 2026-12-03 13:29 | P-00 | CORR-1 | Agent dev · ☁️ | `726cd81` | #1 | Corrigé | P1-07 réduit à `proposer_creneaux`, intégration dans P1-06 ; dépendances H-xx, parallélisme, CGV, question 6, clés | [P-00](docs/rapports/P-00.md) |
+| 2026-12-03 13:32 | P-00 | RECETTE-2 | Agent de recette · ☁️ | `726cd81` | #1 | ACCEPTÉ | 10 corrections vérifiées, 2 mineurs restants | [cycle 2](docs/rapports/P-00-recette-cycle-2.md) |
+| 2026-12-03 13:32 | P-00 | CORR-2 | Agent dev · ☁️ | `c304bea` | #1 | Corrigé | 2 mineurs : règle de parallélisme, critères complémentaires de la porte 0 | [P-00](docs/rapports/P-00.md) |
+| 2026-12-03 14:04 | P-00 | FUSION | Fondateur | `76d5aa9` | #1 | Fusionnée | — | — |
+| 2026-12-03 14:07 | P-01 | DEV-1 | Agent dev · ☁️ | `b56cbe4` | #2 | Livré | Rapport de fin de session poussé obligatoire, prompt de démarrage au poste | [P-01](docs/rapports/P-01.md) |
+| 2026-12-03 14:11 | P-01 | RECETTE-1 | Agent de recette · ☁️ | `b56cbe4` | #2 | ACCEPTÉ | 8 mineurs (démarrage au poste, synchronisation, nommage des rapports) | [cycle 1](docs/rapports/P-01-recette-cycle-1.md) |
+| 2026-12-03 14:12 | P-01 | CORR-1 | Agent dev · ☁️ | `cd5c2b9` | #2 | Corrigé | 8 mineurs corrigés | [P-01](docs/rapports/P-01.md) |
+| 2026-12-03 14:26 | P-01 | FUSION | Fondateur | `2746a61` | #2 | Fusionnée | — | — |
+| 2026-12-03 14:52 | P0-01 | DEV-1 | Agent dev · 💻 | `b89b3ca` | #3 | Livré | Socle Python 3.12 + uv, squelettes `src/`, tests de fumée, CI (lint, format, mypy, tests, job urgences), ADR-0001, ARCHITECTURE.md | [P0-01](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01.md) |
+| 2026-12-03 15:08 | P0-01 | RECETTE-1 | Agent de recette · 💻 | `b89b3ca` | #3 | À CORRIGER | 1 bloquant : job CI `tests-urgences` en échec (code 5, aucun test) ; 1 mineur : rapport incohérent sur `uv.lock` | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01-recette-cycle-1.md) |
+| 2026-12-03 16:27 | P0-01 | CORR-1 | Agent dev · 💻 | `e602493` | #3 | Corrigé | Code 5 toléré dans le job urgences (à retirer en P1-05), rapport corrigé | [P0-01](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01.md) |
+| 2026-12-03 16:30 | P0-01 | RECETTE-2 | Agent de recette · 💻 | `588e746` | #3 | ACCEPTÉ | Corrections vérifiées, CI verte (2 jobs), aucun défaut | [cycle 2](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01-recette-cycle-2.md) |
+| 2026-12-03 16:50 | P-02 | DEV-1 | Agent dev · ☁️ | (PR #4) | #4 | Livré | Création de ce journal avec l'historique réel ; règle « Journal de suivi » dans CLAUDE.md, PROCESSUS, prompts de session, recette, correction et démarrage | [P-02](docs/rapports/P-02.md) |
+
+Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).

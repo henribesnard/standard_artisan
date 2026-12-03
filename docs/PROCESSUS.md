@@ -82,6 +82,12 @@ Les sessions marquées 📱 exigent un essai réel avant fusion. Le rapport de r
 - Fusion en **squash** vers `main`, titre `[ID] Titre de la session`.
 - Après la fusion, rien d'autre à faire : le README est déjà à jour. Si une autre PR a été fusionnée entre-temps et que le tableau est en conflit, le fondateur résout en gardant les deux statuts.
 
+## Journal de suivi en temps réel
+
+[ROADMAP.md](../ROADMAP.md) donne l'état réel du projet à tout instant, alors que le README ne reflète que `main`. Chaque agent y consigne **chaque passe** (`DEV-n`, `RECETTE-n`, `CORR-n`, `BLOCAGE`) par un commit qui ne touche que ce fichier, poussé directement sur `main`. Les fusions faites par le fondateur sont reportées par le premier agent qui démarre ensuite (réconciliation avec les PR). Règle complète et commandes : [CLAUDE.md](../CLAUDE.md), section « Journal de suivi ».
+
+Pourquoi directement sur `main` : un journal écrit dans les branches n'apparaîtrait qu'à la fusion, se contredirait d'une branche à l'autre et créerait des conflits entre sessions parallèles. Un fichier unique, en ajout seul, sur `main`, reste vrai quel que soit l'état des branches. Si `main` est protégée un jour, autoriser cette exception (ou utiliser le repli décrit dans CLAUDE.md).
+
 ## Statuts du tableau de bord
 
 | Statut | Qui le pose | Quand |

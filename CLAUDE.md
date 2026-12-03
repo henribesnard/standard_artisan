@@ -9,17 +9,43 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 ## Avant de commencer
 
 0. **Synchronise ta copie locale** avant toute lecture : `git status` (s'il reste des modifications non commitées, arrête-toi et signale-les), puis `git fetch origin`, puis `git checkout main && git pull --ff-only` pour une nouvelle session, ou `git checkout <branche> && git pull --ff-only` pour reprendre une branche existante (partie 💻 d'une session, correction, recette). Si le pull échoue, arrête-toi : jamais de `reset`, de `--force` ni de réécriture d'historique. Voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md).
-1. Lis [README.md](README.md) (section « Où en est-on ? ») pour connaître l'étape actuelle.
+1. Lis [ROADMAP.md](ROADMAP.md) (état réel, journal des passes) puis [README.md](README.md) (état de `main`), et applique « Journal de suivi » ci-dessous : réconciliation, puis annonce de ta passe.
 2. Lis le fichier de ta session dans [`prompts/sessions/`](prompts/sessions/) en entier.
 3. Lis [docs/PROCESSUS.md](docs/PROCESSUS.md) et les ADR de [docs/decisions/](docs/decisions/) qui concernent ton travail.
 4. Vérifie que les dépendances de ta session sont « ✅ Fusionnée » et que les clés demandées sont présentes (variables d'environnement). S'il manque une dépendance ou une clé, **arrête-toi** et signale-le : ne remplace jamais un résultat réel par un résultat simulé sans le dire.
 
 ## Pendant la session
 
-- Travaille sur une branche dédiée `session/<ID>-<slug>` (ou la branche imposée par l'environnement). Jamais de commit direct sur `main`.
+- Travaille sur une branche dédiée `session/<ID>-<slug>` (ou la branche imposée par l'environnement). Jamais de commit direct sur `main`, sauf le journal `ROADMAP.md` (voir « Journal de suivi »).
 - Reste dans le périmètre de ta session. Ce qui dépasse va dans la section « Suites proposées » de ton rapport.
 - Toute décision technique structurante est consignée dans un ADR (`docs/decisions/ADR-XXXX-titre.md`, modèle dans [docs/decisions/README.md](docs/decisions/README.md)).
 - Les tests automatiques passent avant d'ouvrir la PR.
+
+## Journal de suivi : ROADMAP.md
+
+[ROADMAP.md](ROADMAP.md), à la racine, est l'état réel du projet en temps réel, **quel que soit l'état des branches et des PR**. Chaque agent (développement, recette, correction) le tient à jour **à chaque passe** :
+
+- **En début de passe** (après la synchronisation) : réconcilier puis annoncer.
+  - Réconcilier : comparer la section « 1. État actuel » aux PR réelles (`gh api "repos/henribesnard/standard_artisan/pulls?state=all&per_page=30"`). Toute PR fusionnée ou fermée absente du journal y est ajoutée (passe `FUSION`, date = `merged_at`, acteur = Fondateur).
+  - Annoncer : passer sa session à « 🚧 En cours » (ou « 🔍 En recette ») dans « Sessions en vol », avec la passe en cours.
+- **En fin de passe** (après le push de la branche et le rapport) : **ajouter une ligne en bas du « Journal des passes »** et mettre à jour « État actuel » (dernière passe, état, prochaine action, qui), « Prêtes à lancer », « Points d'attention ». Une passe = `DEV-n`, `RECETTE-n`, `CORR-n` ou `BLOCAGE`. Chaque cycle de recette KO puis correction donne donc au moins deux lignes : rien n'est écrasé.
+- **Une passe interrompue** (clé manquante, dépendance non fusionnée, erreur git) donne une ligne `BLOCAGE` avec la raison.
+
+**Comment écrire** : par un commit qui ne touche **que** `ROADMAP.md`, poussé **directement sur `main`** (seule exception à la règle « jamais de commit sur main »), depuis un arbre de travail séparé pour ne pas mélanger avec la branche de la session :
+
+```bash
+git fetch origin main
+git worktree add --detach ../suivi-roadmap origin/main
+# modifier ../suivi-roadmap/ROADMAP.md (et rien d'autre)
+git -C ../suivi-roadmap add ROADMAP.md
+git -C ../suivi-roadmap commit -m "[suivi] <ID> <PASSE> : <résultat>"
+git -C ../suivi-roadmap push origin HEAD:main
+git worktree remove ../suivi-roadmap
+```
+
+Si le push est refusé parce que `main` a avancé : supprimer l'arbre, recommencer depuis `git fetch` et réappliquer **seulement** sa ligne (3 essais au plus). Jamais de `--force`. Si le push sur `main` est interdit à l'environnement (certaines sessions cloud) : committer la même modification de `ROADMAP.md` sur la branche de la session, poster l'entrée en commentaire de la PR sous le titre « Entrée de suivi », et l'écrire dans le rapport ; l'agent suivant qui peut écrire sur `main` la reporte lors de sa réconciliation.
+
+Les sessions ne modifient jamais `ROADMAP.md` dans leur PR, sauf dans ce cas de repli : cela évite les conflits.
 
 ## Invariants produit (à ne jamais enfreindre)
 
@@ -44,4 +70,5 @@ Ils viennent de l'[étude](docs/etude/etude-avant-developpement.md) et sont vér
 0. **Rédige le rapport de fin de session** `docs/rapports/<ID>.md` au format de [docs/rapports/MODELE.md](docs/rapports/MODELE.md), committe-le et pousse-le sur ta branche. Il est obligatoire, même si la session s'arrête sur un blocage (statut « Interrompue », avec la raison). Ce fichier est toujours dans ton périmètre.
 1. Mets à jour le tableau de bord du [README.md](README.md) **tel qu'il sera après la fusion** : ta session passe à « ✅ Fusionnée », les sessions débloquées passent à « ⏳ Prête », et la section « Où en est-on ? » indique l'étape suivante.
 2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), qui pointe vers le rapport.
-3. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)), puis la fusion par le fondateur.
+3. **Consigne ta passe dans [ROADMAP.md](ROADMAP.md)** : ligne de journal + état actuel, directement sur `main` (voir « Journal de suivi »). Obligatoire à chaque passe, y compris une correction ou un blocage.
+4. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)), puis la fusion par le fondateur.

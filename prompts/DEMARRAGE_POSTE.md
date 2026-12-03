@@ -27,9 +27,10 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
    - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
    Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
    Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
-3. Affiche la section « Où en est-on ? » du README et la ligne de la session <ID> du tableau de bord. Si <ID> n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
+   Lis ROADMAP.md (état réel du projet) et applique la règle « Journal de suivi » de CLAUDE.md : réconcilie avec les PR, puis annonce ta passe directement sur main (commit qui ne touche que ROADMAP.md).
+3. Affiche la section « 1. État actuel » de ROADMAP.md, la section « Où en est-on ? » du README et la ligne de la session <ID> du tableau de bord. Si <ID> n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
 4. Ouvre prompts/sessions/<ID>-*.md. Vérifie que l'environnement de la fiche autorise le poste local (💻 ou ☁️), et que les clés listées sont présentes dans .env (sans jamais afficher leur valeur).
-5. Exécute ensuite le bloc « Prompt à lancer » de ce fichier comme si je te l'avais collé (s'il y a deux blocs ☁️ puis 💻, exécute le bloc 💻 sur la branche de la PR déjà ouverte : git checkout <branche> puis git pull --ff-only), jusqu'au bout, y compris le rapport de fin de session dans docs/rapports/<ID>.md, le push de la branche et l'ouverture de la PR vers main avec gh. Ne fusionne pas.
+5. Exécute ensuite le bloc « Prompt à lancer » de ce fichier comme si je te l'avais collé (s'il y a deux blocs ☁️ puis 💻, exécute le bloc 💻 sur la branche de la PR déjà ouverte : git checkout <branche> puis git pull --ff-only), jusqu'au bout, y compris le rapport de fin de session dans docs/rapports/<ID>.md, le push de la branche, l'ouverture de la PR vers main avec gh, puis, en dernier, ta ligne de journal dans ROADMAP.md sur main. Ne fusionne pas.
 ```
 
 ## Prompt prêt à coller pour P0-01
@@ -43,9 +44,10 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
    - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
    Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
    Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
-3. Affiche la section « Où en est-on ? » du README et la ligne P0-01 du tableau de bord. Si P0-01 n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
+   Lis ROADMAP.md (état réel du projet) et applique la règle « Journal de suivi » de CLAUDE.md : réconcilie avec les PR, puis annonce ta passe directement sur main (commit qui ne touche que ROADMAP.md).
+3. Affiche la section « 1. État actuel » de ROADMAP.md, la section « Où en est-on ? » du README et la ligne P0-01 du tableau de bord. Si P0-01 n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
 4. Ouvre prompts/sessions/P0-01-socle-depot.md. Cette session ne demande aucune clé API.
-5. Crée la branche session/P0-01-socle depuis main, puis exécute le bloc « Prompt à lancer » de ce fichier jusqu'au bout : ADR-0001, socle, CI, docs/ARCHITECTURE.md, lint et tests verts, rapport de fin de session docs/rapports/P0-01.md (modèle docs/rapports/MODELE.md), README à jour tel qu'il sera après fusion, push de la branche et PR vers main avec gh. Ne fusionne pas.
+5. Crée la branche session/P0-01-socle depuis main, puis exécute le bloc « Prompt à lancer » de ce fichier jusqu'au bout : ADR-0001, socle, CI, docs/ARCHITECTURE.md, lint et tests verts, rapport de fin de session docs/rapports/P0-01.md (modèle docs/rapports/MODELE.md), README à jour tel qu'il sera après fusion, push de la branche et PR vers main avec gh, puis, en dernier, ta ligne de journal dans ROADMAP.md sur main. Ne fusionne pas.
 6. Donne-moi le lien de la PR : je lancerai ensuite la recette dans une nouvelle session avec prompts/recette/RECETTE.md.
 ```
 

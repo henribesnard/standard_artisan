@@ -42,13 +42,13 @@ Raccorder le trunk entrant de l'opérateur à LiveKit SIP (trunk entrant + règl
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français, sur le poste local du fondateur.
 Tu exécutes la session P1-02 — Raccordement du trunk SIP et agent écho.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/exploitation/, docs/decisions/ADR-0003-*.md et ADR-0005-*.md, docs/specs/accueil-et-rgpd.md, puis prompts/sessions/P1-02-trunk-sip-agent-echo.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/exploitation/, docs/decisions/ADR-0003-*.md et ADR-0005-*.md, docs/specs/accueil-et-rgpd.md, puis prompts/sessions/P1-02-trunk-sip-agent-echo.md en entier.
 2. Vérifie que P1-01 est fusionnée et que les variables SIP et LiveKit sont présentes dans .env (sans afficher leur valeur).
 3. Consulte la documentation en vigueur de LiveKit SIP (trunk entrant, règles de distribution) et celle de l'opérateur retenu. Note la date.
 4. Configure le trunk et la règle de distribution, écris et déploie l'agent écho.
 5. Quand c'est prêt, demande-moi de passer 5 appels vers le 09 puis un appel renvoyé depuis mon 06. Analyse les journaux après chaque appel et corrige.
 6. Rédige docs/exploitation/telephonie.md avec les problèmes rencontrés et leurs solutions.
-7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-02 ✅, P1-04 ⏳), PR vers main, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-02 ✅, P1-04 ⏳), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

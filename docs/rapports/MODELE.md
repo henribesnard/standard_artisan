@@ -45,6 +45,9 @@ Hors périmètre, à planifier.
 ## Prochaine étape
 Les sessions débloquées par celle-ci, et celle à lancer ensuite.
 
+## Journal
+Lignes consignées dans ROADMAP.md pour cette session (passe, date, commit). Indiquer « repli » si le push sur `main` a été refusé.
+
 ## Corrections après recette
 (Ajouté par l'agent de correction : une sous-section par cycle, défaut → commit.)
 ```

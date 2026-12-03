@@ -44,20 +44,20 @@ Proposer des créneaux de devis à l'appelant et poser un rendez-vous « confirm
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-07 — Agenda : Google et créneaux types, partie cloud.
 
-1. Lis CLAUDE.md (invariant 6), README.md, docs/PROCESSUS.md, docs/portes/PORTE-0.md (part d'agendas numériques), docs/specs/, le code de src/backoffice/, puis prompts/sessions/P1-07-agenda.md en entier.
+1. Lis CLAUDE.md (invariant 6) et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/portes/PORTE-0.md (part d'agendas numériques), docs/specs/, le code de src/backoffice/, puis prompts/sessions/P1-07-agenda.md en entier.
 2. Vérifie que P1-03 est fusionnée.
 3. Consulte la documentation en vigueur de l'API Google Calendar (freeBusy, events, OAuth) et, si Outlook est retenu, de Microsoft Graph. Note la date.
 4. Implémente l'interface, les adaptateurs, les créneaux types et le mode « à confirmer », avec tests sur doubles.
-5. Pousse et ouvre la PR en brouillon.
+5. Pousse et ouvre la PR en brouillon. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 Étape 💻 :
 
 ```text
 Tu poursuis la session P1-07 sur le poste local du fondateur, sur la branche de la PR.
-1. Vérifie que GOOGLE_OAUTH_CLIENT_ID et GOOGLE_OAUTH_CLIENT_SECRET sont dans .env (sans afficher leur valeur).
+1. Synchronise la branche de la PR (CLAUDE.md, étape 0), annonce ta passe dans ROADMAP.md (règle « Journal de suivi »). Vérifie que GOOGLE_OAUTH_CLIENT_ID et GOOGLE_OAUTH_CLIENT_SECRET sont dans .env (sans afficher leur valeur).
 2. Lance le back-office en local, fais-moi suivre le parcours OAuth avec le compte Google de test, puis crée un rendez-vous de test et vérifie qu'il apparaît.
-3. Joins à la PR la preuve (sans donnée personnelle), termine selon CLAUDE.md « Fin de session » : rédige, committe et pousse le rapport de fin de session `docs/rapports/P1-07.md` au format de docs/rapports/MODELE.md, mets le README à jour tel qu'il sera après fusion (P1-07 ✅, P1-10 ⏳ ; P1-06 ⏳ si P1-04 est aussi fusionnée), passe la PR en prête pour revue, sans fusionner.
+3. Joins à la PR la preuve (sans donnée personnelle), termine selon CLAUDE.md « Fin de session » : rédige, committe et pousse le rapport de fin de session `docs/rapports/P1-07.md` au format de docs/rapports/MODELE.md, mets le README à jour tel qu'il sera après fusion (P1-07 ✅, P1-10 ⏳ ; P1-06 ⏳ si P1-04 est aussi fusionnée), passe la PR en prête pour revue, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

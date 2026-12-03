@@ -7,6 +7,7 @@
 - **Environnement utilisé :** ☁️ / 💻 / 📱
 - **Clés utilisées (noms seulement) :**
 - **Rapport de fin de session :** `docs/rapports/PX-YY.md`
+- **Journal :** passe consignée dans `ROADMAP.md` sur `main` (oui / repli : entrée en commentaire)
 
 ## Objectif
 

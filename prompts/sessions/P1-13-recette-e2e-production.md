@@ -43,13 +43,13 @@ Une campagne de recette bout en bout sur le vrai réseau téléphonique, la mise
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français, sur le poste local du fondateur.
 Tu exécutes la session P1-13 — Recette bout en bout et mise en production pilote.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/ROADMAP.md, docs/specs/, docs/exploitation/, docs/decisions/, docs/TACHES_MANUELLES.md, puis prompts/sessions/P1-13-recette-e2e-production.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/ROADMAP.md, docs/specs/, docs/exploitation/, docs/decisions/, docs/TACHES_MANUELLES.md, puis prompts/sessions/P1-13-recette-e2e-production.md en entier.
 2. Vérifie que P1-05 à P1-12 sont fusionnées et que H-08 et H-12 sont faits. Si H-08 n'est pas fait, tu peux préparer et tester en préproduction, mais pas lever la garde « script non validé » ni ouvrir à de vrais clients. Dis-le clairement.
 3. Rédige docs/recette/plan-e2e.md. Déploie en préproduction par le runbook.
 4. Guide-moi pour la campagne d'appels par séries de 10. Après chaque série, calcule les indicateurs et analyse les échecs. Corrige uniquement les défauts bloquants.
 5. Rédige resultats-e2e.md, conformite.md et incident.md. Teste le retour arrière.
 6. Mets en production si et seulement si tous les critères d'acceptation sont atteints. Sinon, arrête-toi et présente l'écart.
-7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-13.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-13 ✅, P1-14 ⏳), PR vers main, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-13.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-13 ✅, P1-14 ⏳), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

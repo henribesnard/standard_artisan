@@ -43,11 +43,11 @@ Rendre la qualité du service mesurable et pilotable, et protéger la plateforme
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-12 — Observabilité, indicateurs et anti-fraude.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/specs/criteres-mvp.md, docs/exploitation/, le code de src/backoffice/, src/agent/ et src/core/, puis prompts/sessions/P1-12-observabilite-kpi.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/specs/criteres-mvp.md, docs/exploitation/, le code de src/backoffice/, src/agent/ et src/core/, puis prompts/sessions/P1-12-observabilite-kpi.md en entier.
 2. Vérifie que P1-06 est fusionnée.
 3. Implémente indicateurs, écran d'administration, alertes, anti-fraude et supervision, avec tests sur données fictives.
 4. Rédige docs/exploitation/revue-hebdo.md.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-12.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-12 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-12.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-12 ✅), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique
