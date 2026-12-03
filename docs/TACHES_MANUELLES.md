@@ -19,7 +19,7 @@ Statuts : ⬜ À faire · 🚧 En cours · ✅ Fait. Mettre à jour ce tableau d
 | H-11 | Créer le **projet Google Cloud**, l'écran de consentement OAuth et les identifiants ; compte Google de test. Option : application Microsoft Entra pour Outlook | P1-07 | S4 | — | ⬜ |
 | H-12 | **Structure juridique** (SAS ou micro-entreprise), **RC Pro** couvrant le logiciel, et réponse à la question ouverte 6 de l'étude (transposition française de la directive 2024/2853, assurance adaptée), à voir avec l'assureur et le juriste. **CGV** avec les clauses de l'étude : obligation de moyens, artisan maître du rendez-vous et du devis, exclusion des urgences vitales, aucune promesse chiffrée de chiffre d'affaires, pas d'engagement de durée. **Contrat de sous-traitance RGPD** (art. 28) en annexe | Avant d'ouvrir le service à de vrais clients d'artisans (P1-13, P1-14) | S6-S8 | P0-02 (`dossier-juriste.md`) | ⬜ |
 | H-13 | Configurer les **secrets** dans l'environnement cloud et le `.env` local au fur et à mesure | Chaque session | Continu | [ENVIRONNEMENTS.md](ENVIRONNEMENTS.md) | ⬜ |
-| H-14 | **Lancer les recettes** (session neuve) et **fusionner** les PR au verdict ACCEPTÉ | Chaque session | Continu | [PROCESSUS.md](PROCESSUS.md) | — |
+| H-14 | **Lancer les recettes** (session neuve). L'agent de recette fusionne lui-même au verdict ACCEPTÉ ; le fondateur fusionne seulement si un garde-fou l'en empêche (recette 📱, décision attendue, environnement qui refuse) | Chaque session | Continu | [PROCESSUS.md](PROCESSUS.md) | — |
 | H-15 | **Recette téléphonique** des sessions 📱 (P1-02, P1-04, P1-11, P1-13) | Fusion de ces sessions | S5-S9 | Rapport de recette | ⬜ |
 
 ## Ordre recommandé pour la première semaine

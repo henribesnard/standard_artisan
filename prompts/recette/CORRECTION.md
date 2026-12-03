@@ -22,6 +22,6 @@ La PR #<NUMÉRO_PR> (dépôt henribesnard/standard_artisan) a reçu un rapport d
 5. Si tu contestes un défaut, ne l'ignore pas : explique pourquoi dans la description de la PR, avec une preuve.
 6. Relance tous les tests. Pousse les commits sur la branche de la PR.
 7. Complète ton rapport de fin de session docs/rapports/<ID>.md avec une section « Corrections du cycle N » qui liste chaque défaut et le commit qui le corrige. Committe et pousse. Reprends la même section dans la description de la PR.
-8. En dernier, consigne ta passe dans ROADMAP.md, directement sur main : ligne CORR-<N> (commits, défauts corrigés ou contestés), « État actuel » : prochaine action = RECETTE-<N+1>.
-9. Ne fusionne pas. Une nouvelle recette sera lancée dans une session neuve.
+8. En dernier, consigne ta passe dans ROADMAP.md, directement sur main (ou par le repli « Entrée de suivi » si le push sur main t'est interdit : règle « Journal de suivi » de CLAUDE.md) : ligne CORR-<N> (commits, défauts corrigés ou contestés), « État actuel » : prochaine action = RECETTE-<N+1>.
+9. Ne fusionne pas. Une nouvelle recette sera lancée dans une session neuve ; c'est elle qui fusionnera si elle rend ACCEPTÉ.
 ```

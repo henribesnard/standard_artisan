@@ -17,7 +17,7 @@
    - 💻 : Claude Code sur le poste, `.env` rempli avec les seules clés de la session.
 4. Coller le bloc « Prompt à lancer » tel quel.
 5. L'agent termine par son rapport de fin de session dans `docs/rapports/<ID>.md`, poussé avec la PR.
-6. À l'ouverture de la PR, lancer la recette dans une **nouvelle** session avec [RECETTE.md](recette/RECETTE.md). L'agent de recette pousse aussi son rapport dans `docs/rapports/`.
+6. À l'ouverture de la PR, lancer la recette dans une **nouvelle** session avec [RECETTE.md](recette/RECETTE.md). L'agent de recette pousse aussi son rapport dans `docs/rapports/` et, s'il rend ACCEPTÉ et que les garde-fous sont remplis, **fusionne la PR** ([PROCESSUS.md § 5](../docs/PROCESSUS.md)).
 
 ## Structure d'un fichier de session
 

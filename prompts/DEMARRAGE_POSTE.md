@@ -48,9 +48,9 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 3. Affiche la section « 1. État actuel » de ROADMAP.md, la section « Où en est-on ? » du README et la ligne P0-01 du tableau de bord. Si P0-01 n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque (et consigne une ligne BLOCAGE dans ROADMAP.md). Sinon, annonce ta passe dans ROADMAP.md.
 4. Ouvre prompts/sessions/P0-01-socle-depot.md. Cette session ne demande aucune clé API.
 5. Crée la branche session/P0-01-socle depuis main, puis exécute le bloc « Prompt à lancer » de ce fichier jusqu'au bout : ADR-0001, socle, CI, docs/ARCHITECTURE.md, lint et tests verts, rapport de fin de session docs/rapports/P0-01.md (modèle docs/rapports/MODELE.md), README à jour tel qu'il sera après fusion, push de la branche et PR vers main avec gh, puis, en dernier, ta ligne de journal dans ROADMAP.md sur main. Ne fusionne pas.
-6. Donne-moi le lien de la PR : je lancerai ensuite la recette dans une nouvelle session avec prompts/recette/RECETTE.md.
+6. Donne-moi le lien de la PR : je lancerai ensuite la recette dans une nouvelle session avec prompts/recette/RECETTE.md ; c'est l'agent de recette qui fusionnera s'il rend ACCEPTÉ.
 ```
 
 ## Recette au poste
 
-La recette peut aussi se faire au poste, dans une **nouvelle** conversation Claude Code (jamais celle du développeur) : utiliser **seulement les étapes 1 et 2** du prompt de démarrage pour synchroniser le dépôt et réconcilier ROADMAP.md (l'annonce de la passe de recette est faite ensuite par RECETTE.md), puis coller le prompt de [recette/RECETTE.md](recette/RECETTE.md) avec le numéro de la PR.
+La recette peut aussi se faire au poste, dans une **nouvelle** conversation Claude Code (jamais celle du développeur) : utiliser **seulement les étapes 1 et 2** du prompt de démarrage pour synchroniser le dépôt et réconcilier ROADMAP.md (l'annonce de la passe de recette est faite ensuite par RECETTE.md), puis coller le prompt de [recette/RECETTE.md](recette/RECETTE.md) avec le numéro de la PR. Au poste, l'agent de recette a normalement le droit de fusionner : s'il rend ACCEPTÉ et que les garde-fous sont remplis, il fusionne la PR et consigne la fusion dans ROADMAP.md.

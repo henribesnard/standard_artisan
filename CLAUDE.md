@@ -76,4 +76,4 @@ Ils viennent de l'[étude](docs/etude/etude-avant-developpement.md) et sont vér
 1. Mets à jour le tableau de bord du [README.md](README.md) **tel qu'il sera après la fusion** : ta session passe à « ✅ Fusionnée », les sessions débloquées passent à « ⏳ Prête », et la section « Où en est-on ? » indique l'étape suivante.
 2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), qui pointe vers le rapport.
 3. **Consigne ta passe dans [ROADMAP.md](ROADMAP.md)** : ligne de journal + état actuel, directement sur `main` (voir « Journal de suivi »). Obligatoire à chaque passe, y compris une correction ou un blocage.
-4. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)), puis la fusion par le fondateur.
+4. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)) : c'est lui qui la fusionne s'il rend ACCEPTÉ et que les garde-fous sont remplis, sinon le fondateur ([PROCESSUS.md § 5](docs/PROCESSUS.md)).

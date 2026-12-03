@@ -49,3 +49,4 @@
 
 - [ ] Rapport de recette ACCEPTÉ : `docs/rapports/PX-YY-recette-cycle-N.md` (et lien vers le commentaire)
 - [ ] Recette manuelle faite (si demandée)
+- [ ] Fusion : par l'agent de recette (garde-fous remplis) · par le fondateur (raison)

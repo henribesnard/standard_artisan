@@ -7,8 +7,8 @@ Ce document décrit comment une session d'agent passe de « Prête » à « Fusi
 | Rôle | Qui | Fait | Ne fait pas |
 | --- | --- | --- | --- |
 | **Agent de développement** | Une session d'agent lancée avec le prompt de la session | Produit les livrables sur une branche, ouvre la PR avec le rapport de session | Ne fusionne pas, ne se recette pas lui-même |
-| **Agent de recette** | Une **autre** session d'agent, neuve, sans le contexte du développeur, lancée avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) | Vérifie la PR, exécute les tests, pousse son rapport dans `docs/rapports/` et le poste en commentaire avec un verdict | Ne modifie rien d'autre que son propre rapport, ne fusionne pas |
-| **Fondateur** | Besnard | Lance les sessions, fait les tâches `H-xx`, la recette téléphonique, et **fusionne** après un verdict ACCEPTÉ | — |
+| **Agent de recette** | Une **autre** session d'agent, neuve, sans le contexte du développeur, lancée avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) | Vérifie la PR, exécute les tests, pousse son rapport dans `docs/rapports/` et le poste en commentaire avec un verdict | **Fusionne la PR** quand son verdict est ACCEPTÉ et que les garde-fous sont remplis (§ 5) ; sinon laisse la fusion au fondateur | Ne modifie rien d'autre que son propre rapport et `ROADMAP.md` |
+| **Fondateur** | Besnard | Lance les sessions, fait les tâches `H-xx`, la recette téléphonique, prend les décisions, et fusionne quand l'agent de recette ne le peut pas | — |
 
 L'indépendance de la recette est le point clé : l'agent de recette part d'un contexte vide, lit seulement le dépôt, la PR et le fichier de session. Il ne fait pas confiance au rapport du développeur, il le vérifie.
 
@@ -30,8 +30,11 @@ sequenceDiagram
     D->>F: Commits de correction sur la même PR
     F->>R: Nouvelle recette (session neuve)
   end
-  F->>F: Recette manuelle si la session l'exige (📱)
-  F->>F: Fusion (squash) dans main
+  alt ACCEPTÉ et garde-fous remplis
+    R->>R: Fusion dans main, ligne FUSION dans ROADMAP.md
+  else Recette manuelle 📱, décision attendue ou fusion refusée par l'environnement
+    F->>F: Recette manuelle ou décision, puis fusion dans main
+  end
 ```
 
 ### 1. Préparer (fondateur)
@@ -64,7 +67,7 @@ Lancer une **nouvelle** session d'agent (jamais celle du développeur) avec [pro
 
 | Verdict | Signification | Suite |
 | --- | --- | --- |
-| **ACCEPTÉ** | Tous les critères sont prouvés, aucun défaut bloquant | Recette manuelle éventuelle, puis fusion par le fondateur |
+| **ACCEPTÉ** | Tous les critères sont prouvés, aucun défaut bloquant | L'agent de recette fusionne si les garde-fous du § 5 sont remplis ; sinon recette manuelle ou décision du fondateur, puis fusion par lui |
 | **À CORRIGER** | Défauts bloquants identifiés et corrigeables dans le périmètre | [CORRECTION.md](../prompts/recette/CORRECTION.md), puis nouvelle recette |
 | **REFUSÉ** | Hors périmètre, approche à revoir, ou risque sur un invariant | Le fondateur décide : relancer la session, la scinder ou revoir le plan |
 
@@ -76,10 +79,13 @@ Les défauts sont classés **bloquant** (empêche la fusion), **majeur** (à cor
 
 Les sessions marquées 📱 exigent un essai réel avant fusion. Le rapport de recette fournit la liste à cocher. Le fondateur coche dans la PR et ajoute ses observations.
 
-### 5. Fusionner (fondateur)
+### 5. Fusionner (agent de recette, sinon fondateur)
 
-- Condition : dernier rapport de recette ACCEPTÉ, recette manuelle cochée si exigée, CI verte.
-- Fusion en **squash** vers `main`, titre `[ID] Titre de la session`.
+Décision du fondateur du 2026-12-03 : **l'agent de recette fusionne lui-même la PR quand il rend ACCEPTÉ**, si tous les garde-fous sont remplis : verdict ACCEPTÉ ; CI verte sur le commit de tête actuel (tous les check-runs en `success`) ; PR fusionnable sans conflit ; tête de la PR inchangée depuis la recette, à part ton propre rapport ; aucun point en attente d'une décision ou d'une action du fondateur (recette manuelle 📱 non cochée, case « Décision du fondateur » vide pour une porte, majeur accepté sans son accord, tâche H-xx exigée avant fusion).
+
+- Méthode : commit de fusion, en verrouillant le commit recetté : `gh api -X PUT repos/henribesnard/standard_artisan/pulls/<n>/merge -f merge_method=merge -f sha=<sha de tête>`. Si `main` a avancé et crée un conflit, ne rien résoudre soi-même : renvoyer à une passe CORR (fusion de `main` dans la branche) puis nouvelle recette.
+- Après la fusion : ligne `FUSION` dans `ROADMAP.md` (acteur = agent de recette), liens du journal rendus relatifs, sessions débloquées dans « Prêtes à lancer ».
+- Si un garde-fou manque, ou si l'environnement refuse la fusion (cas probable des sessions cloud) : ne pas insister, l'écrire dans le rapport, le commentaire et le journal (« prochaine action : fusion par le fondateur », avec la raison). Le fondateur fusionne alors lui-même.
 - Après la fusion, rien d'autre à faire : le README est déjà à jour. Si une autre PR a été fusionnée entre-temps et que le tableau est en conflit, le fondateur résout en gardant les deux statuts.
 
 ## Journal de suivi en temps réel
