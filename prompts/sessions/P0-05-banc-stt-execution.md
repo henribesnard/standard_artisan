@@ -47,12 +47,12 @@ Exécuter le banc sur le corpus réel, produire un rapport chiffré et rédiger 
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français, sur le poste local du fondateur.
 Tu exécutes la session P0-05 — Banc d'essai STT : exécution et décision.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/resultats/banc-stt/FORMAT.md, docs/corpus/, puis prompts/sessions/P0-05-banc-stt-execution.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/resultats/banc-stt/FORMAT.md, docs/corpus/, puis prompts/sessions/P0-05-banc-stt-execution.md en entier.
 2. Vérifie : P0-04 fusionnée ; le dossier de corpus existe et est ignoré par git (git check-ignore) ; les trois clés sont présentes dans .env (sans afficher leur valeur). Demande-moi le chemin du corpus s'il n'est pas dans corpus/.
 3. Lance le banc sur les trois fournisseurs. Surveille les erreurs de quota et relance si besoin.
 4. Rédige le rapport, les CSV agrégés anonymisés et l'ADR-0002. Évalue explicitement le critère de la porte 0.
 5. Avant de committer, vérifie qu'aucun audio, aucune transcription brute nominative et aucune adresse de particulier n'est indexé (git status, git diff --cached).
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-05 ✅, P0-08 ⏳ si H-05, H-06 et H-07 sont faits), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-05 ✅, P0-08 ⏳ si H-05, H-06 et H-07 sont faits), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

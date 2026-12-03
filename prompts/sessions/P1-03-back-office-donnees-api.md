@@ -43,11 +43,11 @@ Le modèle de données, l'API interne utilisée par l'agent vocal et l'applicati
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-03 — Back-office : données, API, rétention.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/, docs/specs/ (surtout fiche-type.md et criteres-mvp.md), l'étude (Juridique), puis prompts/sessions/P1-03-back-office-donnees-api.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/, docs/specs/ (surtout fiche-type.md et criteres-mvp.md), l'étude (Juridique), puis prompts/sessions/P1-03-back-office-donnees-api.md en entier.
 2. Vérifie que P0-08 est fusionnée avec une décision GO.
 3. Rédige d'abord docs/specs/modele-donnees.md, puis implémente modèles, migrations, API, authentification et rétention.
 4. Lance Postgres dans un conteneur pour les tests. Fais passer lint, typage et tests.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-03 ✅ et sessions débloquées ⏳), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-03 ✅ et sessions débloquées ⏳), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

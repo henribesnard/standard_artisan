@@ -57,13 +57,13 @@ Poser l'organisation du code, l'outillage qualité et la CI, et consigner la sta
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P0-01 — Socle du dépôt et choix techniques.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/etude/etude-avant-developpement.md (section Architecture technique), puis prompts/sessions/P0-01-socle-depot.md en entier : c'est ton cahier des charges.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/etude/etude-avant-developpement.md (section Architecture technique), puis prompts/sessions/P0-01-socle-depot.md en entier : c'est ton cahier des charges.
 2. Vérifie que P-00 est fusionnée. Sinon, arrête-toi et signale-le.
 3. Vérifie sur la documentation en vigueur les versions de LiveKit Agents et de ses plugins (mistralai, gladia, deepgram) et la version de Python supportée. Note la date de consultation.
 4. Rédige docs/decisions/ADR-0001-stack.md, en partant de la recommandation de la fiche et en la confirmant ou l'amendant avec justification.
 5. Crée le socle (pyproject, squelettes, tests de fumée, CI) et docs/ARCHITECTURE.md. Reste dans le périmètre de fichiers de la fiche.
 6. Fais passer lint, format, typage et tests en local.
-7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-01 ✅, P0-04 ⏳ si ses autres dépendances sont satisfaites), PR vers main avec le modèle, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-01 ✅, P0-04 ⏳ si ses autres dépendances sont satisfaites), PR vers main avec le modèle, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

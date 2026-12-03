@@ -45,12 +45,12 @@ Le dialogue de qualification des 10 intentions, l'extraction structurée de la f
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-06 — Qualification, adresse BAN et fiche.
 
-1. Lis CLAUDE.md (invariants 3 et 6), README.md, docs/PROCESSUS.md, docs/specs/ (parcours, intentions, qualification par métier, fiche type, critères MVP), docs/corpus/scenarios.md, docs/resultats/banc-stt/rapport.md, le code de src/agent/, src/backoffice/ et src/providers/agenda/, puis prompts/sessions/P1-06-qualification-fiche.md en entier.
+1. Lis CLAUDE.md (invariants 3 et 6) et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/specs/ (parcours, intentions, qualification par métier, fiche type, critères MVP), docs/corpus/scenarios.md, docs/resultats/banc-stt/rapport.md, le code de src/agent/, src/backoffice/ et src/providers/agenda/, puis prompts/sessions/P1-06-qualification-fiche.md en entier.
 2. Vérifie que P1-03, P1-04 et P1-07 sont fusionnées et que MISTRAL_API_KEY est présente (sans afficher sa valeur).
 3. Vérifie l'URL en vigueur de l'API Adresse (BAN / Géoplateforme) et la documentation des sorties structurées de Mistral. Note la date.
 4. Implémente la machine d'états, l'extraction structurée, la vérification d'adresse et l'enregistrement de la fiche.
 5. Construis evals/ (au moins 60 conversations) et lance l'évaluation réelle. Publie les résultats dans la PR, sans les embellir.
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-06 ✅, P1-12 ⏳), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-06 ✅, P1-12 ⏳), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

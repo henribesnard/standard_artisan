@@ -50,23 +50,23 @@ Une infrastructure reproductible en une commande, sécurisée et documentée, pr
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-01 — Infrastructure VPS, partie cloud.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/, docs/portes/PORTE-0.md, puis prompts/sessions/P1-01-infrastructure-vps.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/, docs/portes/PORTE-0.md, puis prompts/sessions/P1-01-infrastructure-vps.md en entier.
 2. Vérifie que P0-08 est fusionnée avec une décision GO.
 3. Consulte la documentation en vigueur de LiveKit Server et LiveKit SIP (auto-hébergement, ports, configuration) et note la date.
 4. Écris infra/, le runbook, l'ADR-0005 et le script de santé. Valide la syntaxe (docker compose config, shellcheck).
-5. Pousse la branche et ouvre la PR en brouillon : la partie déploiement sera faite depuis le poste local.
+5. Pousse la branche et ouvre la PR en brouillon : la partie déploiement sera faite depuis le poste local. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 Étape 💻 (déploiement, sur le poste du fondateur, même branche) :
 
 ```text
 Tu poursuis la session P1-01 — Infrastructure VPS, sur le poste local du fondateur, sur la branche de la PR déjà ouverte.
-1. Relis prompts/sessions/P1-01-infrastructure-vps.md et docs/exploitation/runbook.md.
+1. Synchronise la branche de la PR (CLAUDE.md, étape 0), annonce ta passe dans ROADMAP.md (règle « Journal de suivi »), puis relis prompts/sessions/P1-01-infrastructure-vps.md et docs/exploitation/runbook.md.
 2. Demande-moi l'hôte SSH du VPS. Ne copie jamais la clé SSH ni aucun secret dans le dépôt.
 3. Déploie en suivant le runbook ; corrige le runbook là où il est faux.
 4. Lance le script de santé, teste une sauvegarde et une restauration Postgres. Joins les sorties (expurgées) à la PR.
 5. Génère les clés LiveKit sur le serveur et dis-moi où les reporter (secrets cloud, .env local) sans les afficher dans le chat.
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-01 ✅, P1-02 ⏳ si H-02 est fait), passe la PR en prête pour revue, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-01 ✅, P1-02 ⏳ si H-02 est fait), passe la PR en prête pour revue, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

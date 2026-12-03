@@ -42,11 +42,11 @@ Une page mobile, sans compte, qui permet au client d'envoyer jusqu'à N photos e
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-09 — Page d'envoi de photos.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/specs/modele-donnees.md, le code de src/backoffice/ et src/providers/notifications/, puis prompts/sessions/P1-09-page-photos.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/specs/modele-donnees.md, le code de src/backoffice/ et src/providers/notifications/, puis prompts/sessions/P1-09-page-photos.md en entier.
 2. Vérifie que P1-03 et P1-08 sont fusionnées.
 3. Implémente jetons, page, traitement serveur et protections. Pour les tests navigateur, utilise Playwright déjà installé (ne le réinstalle pas).
 4. Fais passer les tests, dont ceux sur les EXIF avec une image de test contenant une position GPS fictive.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-09.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-09 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-09.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-09 ✅), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

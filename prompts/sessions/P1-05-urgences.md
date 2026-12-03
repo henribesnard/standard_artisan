@@ -38,6 +38,7 @@ Un module pur (`src/core/urgences/`) qui analyse chaque transcription partielle 
 
 - [ ] 100 % des expressions et variantes déclenchent (test bloquant).
 - [ ] Le job CI `tests-urgences` est requis et échoue si une seule expression ne déclenche plus.
+- [ ] La tolérance « aucun test collecté » posée en P0-01 (`|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`) est **retirée** : le job échoue s'il ne trouve aucun test d'urgence.
 - [ ] Le module `src/core/urgences/` n'importe aucun SDK externe ni le client LLM.
 - [ ] Le taux de faux positifs sur le corpus pièges est mesuré et publié dans la PR.
 - [ ] La garde « script non validé » empêche le démarrage en mode production.
@@ -53,11 +54,11 @@ Un module pur (`src/core/urgences/`) qui analyse chaque transcription partielle 
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-05 — Règles d'urgence déterministes.
 
-1. Lis CLAUDE.md (invariants 2 et 3), README.md, docs/PROCESSUS.md, docs/specs/urgences.md et urgences.yaml, docs/resultats/banc-stt/rapport.md (erreurs de transcription typiques), le code de src/agent/, puis prompts/sessions/P1-05-urgences.md en entier.
+1. Lis CLAUDE.md (invariants 2 et 3) et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/specs/urgences.md et urgences.yaml, docs/resultats/banc-stt/rapport.md (erreurs de transcription typiques), le code de src/agent/, puis prompts/sessions/P1-05-urgences.md en entier.
 2. Vérifie que P1-04 est fusionnée.
 3. Implémente le moteur de règles pur dans src/core/urgences/, puis le branchement dans l'agent, l'alerte, la journalisation et la garde « script non validé ».
-4. Écris la suite de tests bloquante et branche-la sur le job CI tests-urgences. Constitue un corpus de phrases pièges et mesure les faux positifs.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-05 ✅), PR vers main, sans fusionner. Indique dans la PR si H-08 (juriste) est fait.
+4. Écris la suite de tests bloquante et branche-la sur le job CI tests-urgences, en retirant la tolérance du code 5 (`|| [ $? -eq 5 ]`) ajoutée en P0-01. Constitue un corpus de phrases pièges et mesure les faux positifs.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-05 ✅), PR vers main, sans fusionner. Indique dans la PR si H-08 (juriste) est fait. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

@@ -41,12 +41,12 @@ Outiller la mise en service et le suivi des pilotes, analyser les résultats cha
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-14 — Pilote 10 artisans et revue de la porte MVP.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/ROADMAP.md, docs/portes/, docs/exploitation/revue-hebdo.md, docs/recette/, docs/resultats/, puis prompts/sessions/P1-14-pilote-porte-mvp.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/ROADMAP.md, docs/portes/, docs/exploitation/revue-hebdo.md, docs/recette/, docs/resultats/, puis prompts/sessions/P1-14-pilote-porte-mvp.md en entier.
 2. Vérifie que P1-13 est fusionnée et que le service est en production.
 3. Si c'est le premier lancement : rédige mise-en-service.md et suivi.md, et ouvre la PR.
    Sinon : demande-moi l'export CSV anonymisé de la semaine, rédige docs/resultats/pilote/semaine-N.md et ouvre la PR de la semaine.
 4. Quand j'indique que le pilote est terminé : rédige docs/portes/PORTE-MVP.md et la proposition de phase 2 dans docs/ROADMAP.md.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-14-<objet>.md` (`-mise-en-service` pour la première PR, puis une PR par semaine `-semaine-N`, puis `-porte-mvp` ; la recette nomme le sien `P1-14-<objet>-recette-cycle-<N>.md`), au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion, PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-14-<objet>.md` (`-mise-en-service` pour la première PR, puis une PR par semaine `-semaine-N`, puis `-porte-mvp` ; la recette nomme le sien `P1-14-<objet>-recette-cycle-<N>.md`), au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion, PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

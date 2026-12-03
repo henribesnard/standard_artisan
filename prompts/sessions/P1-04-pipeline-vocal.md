@@ -46,22 +46,22 @@ Le pipeline STT → LLM → TTS dans LiveKit Agents, avec annonce IA, phrases d'
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P1-04 — Pipeline vocal multi-fournisseurs et latence, partie cloud.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/ (dont ADR-0002), docs/specs/accueil-et-rgpd.md, docs/exploitation/, l'étude (Architecture, Voix et IA), puis prompts/sessions/P1-04-pipeline-vocal.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, docs/ARCHITECTURE.md, docs/decisions/ (dont ADR-0002), docs/specs/accueil-et-rgpd.md, docs/exploitation/, l'étude (Architecture, Voix et IA), puis prompts/sessions/P1-04-pipeline-vocal.md en entier.
 2. Vérifie que P1-02 est fusionnée. Vérifie quelles clés sont présentes (sans afficher leur valeur).
 3. Consulte la documentation en vigueur de LiveKit Agents (détection de fin de tour, interruptions, plugins Mistral et du STT retenu). Note la date.
 4. Implémente interfaces, adaptateurs, agent, bascule et instrumentation. Teste avec des doubles, y compris la panne d'un fournisseur en cours d'appel.
-5. Pousse et ouvre la PR en brouillon ; les mesures réelles se font depuis le poste local.
+5. Pousse et ouvre la PR en brouillon ; les mesures réelles se font depuis le poste local. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 Étape 💻 + 📱 :
 
 ```text
 Tu poursuis la session P1-04 sur le poste local du fondateur, sur la branche de la PR déjà ouverte.
-1. Relis prompts/sessions/P1-04-pipeline-vocal.md. Vérifie les clés dans .env sans afficher leur valeur.
+1. Synchronise la branche de la PR (CLAUDE.md, étape 0), annonce ta passe dans ROADMAP.md (règle « Journal de suivi »), puis relis prompts/sessions/P1-04-pipeline-vocal.md. Vérifie les clés dans .env sans afficher leur valeur.
 2. Déploie l'agent sur le VPS (runbook). Demande-moi de passer 20 appels variés (calme, bruit, haut-parleur), par série de 5.
 3. Après chaque série, analyse les mesures, ajuste la détection de fin de tour et les phrases d'attente, et note chaque réglage.
 4. Rédige docs/exploitation/latence.md et l'ADR-0006 avec les résultats réels.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-04 ✅, P1-05 et P1-06 ⏳ selon leurs dépendances), passe la PR en prête pour revue, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-04 ✅, P1-05 et P1-06 ⏳ selon leurs dépendances), passe la PR en prête pour revue, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

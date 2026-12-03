@@ -53,12 +53,12 @@ Dans `docs/specs/` :
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P0-02 — Spécifications fonctionnelles et scripts d'appel.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, l'étude docs/etude/etude-avant-developpement.md (Périmètre fonctionnel, Juridique, Prérequis §2), puis prompts/sessions/P0-02-specifications-fonctionnelles.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, l'étude docs/etude/etude-avant-developpement.md (Périmètre fonctionnel, Juridique, Prérequis §2), puis prompts/sessions/P0-02-specifications-fonctionnelles.md en entier.
 2. Vérifie par recherche web, sur des sources officielles, le numéro Urgence Sécurité Gaz de GRDF, les numéros 18 et 112, et les obligations de l'AI Act art. 50 et de la CNIL sur l'information des appelants. Cite sources et date.
 3. Rédige les livrables dans docs/specs/ selon la fiche. Le script d'urgence et la phrase d'accueil sont mot pour mot.
 4. Valide urgences.yaml avec un parseur YAML.
 5. Mets à jour docs/TACHES_MANUELLES.md : H-08 pointe vers docs/specs/dossier-juriste.md.
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-02 ✅, P0-03 ⏳), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-02 ✅, P0-03 ⏳), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

@@ -51,12 +51,12 @@ Produire un kit qui permet au fondateur d'enregistrer et d'annoter un corpus exp
 Tu es l'agent de développement du projet standard_artisan (dépôt henribesnard/standard_artisan). Tu travailles en français.
 Tu exécutes la session P0-03 — Kit du corpus d'appels de test.
 
-1. Lis CLAUDE.md, README.md, docs/PROCESSUS.md, l'étude (sections Voix et IA, Prérequis §2), docs/specs/ (produit par P0-02), puis prompts/sessions/P0-03-kit-corpus.md en entier.
+1. Lis CLAUDE.md et ROADMAP.md (applique la réconciliation et annonce ta passe : règle « Journal de suivi » de CLAUDE.md), puis README.md, docs/PROCESSUS.md, l'étude (sections Voix et IA, Prérequis §2), docs/specs/ (produit par P0-02), puis prompts/sessions/P0-03-kit-corpus.md en entier.
 2. Vérifie que P0-02 est fusionnée.
 3. Vérifie par recherche web les options d'enregistrement d'appels entrants (Twilio, OVHcloud) : étapes, format audio, coût. Date de consultation.
 4. Produis les livrables de la fiche. Le format d'annotation doit être directement exploitable par le banc STT (P0-04) : documente-le précisément.
 5. Mets à jour docs/TACHES_MANUELLES.md : H-04 pointe vers docs/corpus/.
-6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-03 ✅), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-03 ✅), PR vers main, sans fusionner. En dernier, consigne ta passe dans ROADMAP.md (ligne de journal + état actuel, directement sur main : règle « Journal de suivi » de CLAUDE.md).
 ```
 
 ## Recette spécifique

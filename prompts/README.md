@@ -5,6 +5,7 @@
 - [`sessions/`](sessions/) : un fichier par session, de `P0-01` à `P1-14`. Chaque fichier contient une fiche (environnement, clés, dépendances, tâches manuelles), l'objectif, les livrables, les critères d'acceptation, le **prompt à lancer** et les points de **recette spécifique**.
 - [`recette/RECETTE.md`](recette/RECETTE.md) : le prompt de l'agent de recette, commun à toutes les sessions.
 - [`recette/CORRECTION.md`](recette/CORRECTION.md) : le prompt qui relance un agent de développement sur les défauts d'un rapport de recette.
+- [`SUIVI.md`](SUIVI.md) : prompt court de mise à jour du journal `ROADMAP.md` (fusions et entrées des sessions cloud), à lancer au poste après chaque fusion.
 - [`DEMARRAGE_POSTE.md`](DEMARRAGE_POSTE.md) : prérequis du poste local et prompt de démarrage (synchronisation du dépôt, puis exécution du prompt de session).
 
 ## Lancer une session (pas à pas)
@@ -16,7 +17,7 @@
    - 💻 : Claude Code sur le poste, `.env` rempli avec les seules clés de la session.
 4. Coller le bloc « Prompt à lancer » tel quel.
 5. L'agent termine par son rapport de fin de session dans `docs/rapports/<ID>.md`, poussé avec la PR.
-6. À l'ouverture de la PR, lancer la recette dans une **nouvelle** session avec [RECETTE.md](recette/RECETTE.md). L'agent de recette pousse aussi son rapport dans `docs/rapports/`.
+6. À l'ouverture de la PR, lancer la recette dans une **nouvelle** session avec [RECETTE.md](recette/RECETTE.md). L'agent de recette pousse aussi son rapport dans `docs/rapports/` et, s'il rend ACCEPTÉ et que les garde-fous sont remplis, **fusionne la PR** ([PROCESSUS.md § 5](../docs/PROCESSUS.md)).
 
 ## Structure d'un fichier de session
 
