@@ -57,7 +57,7 @@ Tu exécutes la session P1-07 — Agenda : Google et créneaux types, partie clo
 Tu poursuis la session P1-07 sur le poste local du fondateur, sur la branche de la PR.
 1. Vérifie que GOOGLE_OAUTH_CLIENT_ID et GOOGLE_OAUTH_CLIENT_SECRET sont dans .env (sans afficher leur valeur).
 2. Lance le back-office en local, fais-moi suivre le parcours OAuth avec le compte Google de test, puis crée un rendez-vous de test et vérifie qu'il apparaît.
-3. Joins à la PR la preuve (sans donnée personnelle), mets le README à jour tel qu'il sera après fusion (P1-07 ✅, P1-10 ⏳ ; P1-06 ⏳ si P1-04 est aussi fusionnée), passe la PR en prête pour revue, sans fusionner.
+3. Joins à la PR la preuve (sans donnée personnelle), termine selon CLAUDE.md « Fin de session » : rédige, committe et pousse le rapport de fin de session `docs/rapports/P1-07.md` au format de docs/rapports/MODELE.md, mets le README à jour tel qu'il sera après fusion (P1-07 ✅, P1-10 ⏳ ; P1-06 ⏳ si P1-04 est aussi fusionnée), passe la PR en prête pour revue, sans fusionner.
 ```
 
 ## Recette spécifique

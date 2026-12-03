@@ -3,7 +3,7 @@
 | Fiche | |
 | --- | --- |
 | **Phase / semaine** | Phase 0 · S1 |
-| **Environnement** | ☁️ Session cloud |
+| **Environnement** | ☁️ Session cloud ou 💻 poste local (démarrage : [DEMARRAGE_POSTE.md](../DEMARRAGE_POSTE.md)) |
 | **Clés API** | Aucune |
 | **Domaines réseau** | Gestionnaires de paquets (PyPI), `docs.livekit.io` pour vérifier les versions |
 | **Dépend de** | P-00 (planification fusionnée) |
@@ -63,7 +63,7 @@ Tu exécutes la session P0-01 — Socle du dépôt et choix techniques.
 4. Rédige docs/decisions/ADR-0001-stack.md, en partant de la recommandation de la fiche et en la confirmant ou l'amendant avec justification.
 5. Crée le socle (pyproject, squelettes, tests de fumée, CI) et docs/ARCHITECTURE.md. Reste dans le périmètre de fichiers de la fiche.
 6. Fais passer lint, format, typage et tests en local.
-7. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-01 ✅, P0-04 ⏳ si ses autres dépendances sont satisfaites), PR vers main avec le modèle, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-01 ✅, P0-04 ⏳ si ses autres dépendances sont satisfaites), PR vers main avec le modèle, sans fusionner.
 ```
 
 ## Recette spécifique

@@ -66,7 +66,7 @@ Tu poursuis la session P1-01 — Infrastructure VPS, sur le poste local du fonda
 3. Déploie en suivant le runbook ; corrige le runbook là où il est faux.
 4. Lance le script de santé, teste une sauvegarde et une restauration Postgres. Joins les sorties (expurgées) à la PR.
 5. Génère les clés LiveKit sur le serveur et dis-moi où les reporter (secrets cloud, .env local) sans les afficher dans le chat.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-01 ✅, P1-02 ⏳ si H-02 est fait), passe la PR en prête pour revue, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-01.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-01 ✅, P1-02 ⏳ si H-02 est fait), passe la PR en prête pour revue, sans fusionner.
 ```
 
 ## Recette spécifique

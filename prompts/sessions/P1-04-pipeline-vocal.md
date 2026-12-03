@@ -61,7 +61,7 @@ Tu poursuis la session P1-04 sur le poste local du fondateur, sur la branche de 
 2. Déploie l'agent sur le VPS (runbook). Demande-moi de passer 20 appels variés (calme, bruit, haut-parleur), par série de 5.
 3. Après chaque série, analyse les mesures, ajuste la détection de fin de tour et les phrases d'attente, et note chaque réglage.
 4. Rédige docs/exploitation/latence.md et l'ADR-0006 avec les résultats réels.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-04 ✅, P1-05 et P1-06 ⏳ selon leurs dépendances), passe la PR en prête pour revue, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-04 ✅, P1-05 et P1-06 ⏳ selon leurs dépendances), passe la PR en prête pour revue, sans fusionner.
 ```
 
 ## Recette spécifique

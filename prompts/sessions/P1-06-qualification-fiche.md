@@ -50,7 +50,7 @@ Tu exécutes la session P1-06 — Qualification, adresse BAN et fiche.
 3. Vérifie l'URL en vigueur de l'API Adresse (BAN / Géoplateforme) et la documentation des sorties structurées de Mistral. Note la date.
 4. Implémente la machine d'états, l'extraction structurée, la vérification d'adresse et l'enregistrement de la fiche.
 5. Construis evals/ (au moins 60 conversations) et lance l'évaluation réelle. Publie les résultats dans la PR, sans les embellir.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-06 ✅, P1-12 ⏳), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-06 ✅, P1-12 ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

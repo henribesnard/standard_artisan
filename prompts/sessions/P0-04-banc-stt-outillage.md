@@ -60,7 +60,7 @@ Tu exécutes la session P0-04 — Banc d'essai STT : outillage.
 3. Consulte la documentation en vigueur des API temps réel de Mistral (Voxtral Realtime), Gladia (Solaria) et Deepgram (Nova-3), et de l'API Adresse (URL actuelle). Note versions et dates.
 4. Implémente l'interface STT, les adaptateurs et le banc selon la fiche. Teste les métriques sur des cas calculés à la main.
 5. Si des clés sont présentes, exécute un test de fumée sur un audio synthétique et joins les sorties. Sinon écris « test réel non exécuté » dans la PR.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-04 ✅ ; P0-05 reste 🔒 tant que H-04 n'est pas fait), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-04.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-04 ✅ ; P0-05 reste 🔒 tant que H-04 n'est pas fait), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

@@ -48,7 +48,7 @@ Tu exécutes la session P1-02 — Raccordement du trunk SIP et agent écho.
 4. Configure le trunk et la règle de distribution, écris et déploie l'agent écho.
 5. Quand c'est prêt, demande-moi de passer 5 appels vers le 09 puis un appel renvoyé depuis mon 06. Analyse les journaux après chaque appel et corrige.
 6. Rédige docs/exploitation/telephonie.md avec les problèmes rencontrés et leurs solutions.
-7. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-02 ✅, P1-04 ⏳), PR vers main, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-02 ✅, P1-04 ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

@@ -8,6 +8,7 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 
 ## Avant de commencer
 
+0. **Synchronise ta copie locale** avant toute lecture : `git status` (s'il reste des modifications non commitées, arrête-toi et signale-les), puis `git fetch origin`, puis `git checkout main && git pull --ff-only` pour une nouvelle session, ou `git checkout <branche> && git pull --ff-only` pour reprendre une branche existante (partie 💻 d'une session, correction, recette). Si le pull échoue, arrête-toi : jamais de `reset`, de `--force` ni de réécriture d'historique. Voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md).
 1. Lis [README.md](README.md) (section « Où en est-on ? ») pour connaître l'étape actuelle.
 2. Lis le fichier de ta session dans [`prompts/sessions/`](prompts/sessions/) en entier.
 3. Lis [docs/PROCESSUS.md](docs/PROCESSUS.md) et les ADR de [docs/decisions/](docs/decisions/) qui concernent ton travail.
@@ -40,6 +41,7 @@ Ils viennent de l'[étude](docs/etude/etude-avant-developpement.md) et sont vér
 
 ## Fin de session
 
+0. **Rédige le rapport de fin de session** `docs/rapports/<ID>.md` au format de [docs/rapports/MODELE.md](docs/rapports/MODELE.md), committe-le et pousse-le sur ta branche. Il est obligatoire, même si la session s'arrête sur un blocage (statut « Interrompue », avec la raison). Ce fichier est toujours dans ton périmètre.
 1. Mets à jour le tableau de bord du [README.md](README.md) **tel qu'il sera après la fusion** : ta session passe à « ✅ Fusionnée », les sessions débloquées passent à « ⏳ Prête », et la section « Où en est-on ? » indique l'étape suivante.
-2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), dont le rapport de session.
+2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), qui pointe vers le rapport.
 3. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)), puis la fusion par le fondateur.

@@ -47,7 +47,7 @@ Tu exécutes la session P1-12 — Observabilité, indicateurs et anti-fraude.
 2. Vérifie que P1-06 est fusionnée.
 3. Implémente indicateurs, écran d'administration, alertes, anti-fraude et supervision, avec tests sur données fictives.
 4. Rédige docs/exploitation/revue-hebdo.md.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-12 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-12.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-12 ✅), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

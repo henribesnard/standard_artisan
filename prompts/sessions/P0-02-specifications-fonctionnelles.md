@@ -58,7 +58,7 @@ Tu exécutes la session P0-02 — Spécifications fonctionnelles et scripts d'ap
 3. Rédige les livrables dans docs/specs/ selon la fiche. Le script d'urgence et la phrase d'accueil sont mot pour mot.
 4. Valide urgences.yaml avec un parseur YAML.
 5. Mets à jour docs/TACHES_MANUELLES.md : H-08 pointe vers docs/specs/dossier-juriste.md.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-02 ✅, P0-03 ⏳), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-02.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-02 ✅, P0-03 ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique
