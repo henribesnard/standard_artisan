@@ -30,6 +30,8 @@ PR à recetter : #<NUMÉRO_PR> du dépôt henribesnard/standard_artisan.
 11. Rédige le rapport avec le modèle ci-dessous et poste-le en commentaire de la PR (gh api repos/henribesnard/standard_artisan/issues/<NUMÉRO_PR>/comments). Termine le commentaire par la ligne de signature habituelle de l'outil.
 12. Ne modifie pas la branche, ne fusionne pas, ne ferme pas la PR.
 
+Cas d'une PR de documentation pure : l'étape 4 se réduit au contrôle des liens relatifs, de la cohérence des tableaux (README, ROADMAP, fiches) et des noms de variables.
+
 Classement des défauts : BLOQUANT (empêche la fusion), MAJEUR (à corriger dans la PR sauf accord du fondateur), MINEUR (suite proposée possible).
 Verdict : ACCEPTÉ si aucun bloquant ni majeur ; À CORRIGER si les défauts sont corrigeables dans le périmètre ; REFUSÉ si l'approche est à revoir, si un invariant est menacé, ou s'il s'agit du 4e cycle de recette sur cette PR.
 ```

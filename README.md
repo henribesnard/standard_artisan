@@ -15,7 +15,7 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
 | **Étape actuelle** | Planification terminée (`P-00`). Quatre sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-01`, `P0-02`, `P0-06`, `P0-07` |
 | **Étape suivante** | Lancer `P0-01` Socle du dépôt et choix techniques (☁️ cloud, aucune clé), puis `P0-02`, `P0-06`, `P0-07` |
-| **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram |
+| **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
 **Comment reprendre le travail :** prends la première session « ⏳ Prête » du tableau ci-dessous, ouvre son fichier, vérifie l'environnement et les clés demandés, puis colle le bloc « Prompt à lancer » dans une nouvelle session d'agent. Le détail est dans [`prompts/README.md`](prompts/README.md).
@@ -36,8 +36,8 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
-| P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (facultatif) | P0-01, P0-03 | ⬜ À venir | |
-| P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-04 | ⬜ À venir | |
+| P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
+| P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | ⬜ À venir | |
 | P0-06 | [Kit de la matrice de renvoi d'appel](prompts/sessions/P0-06-kit-matrice-renvoi.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-07 | [Kit entretiens artisans et partenariats éditeurs](prompts/sessions/P0-07-kit-entretiens-partenariats.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-08 | [Revue de la porte 0](prompts/sessions/P0-08-revue-porte-0.md) | ☁️ | aucune | P0-05, P0-06, P0-07, H-02, H-05, H-06, H-07 | ⬜ À venir | |
@@ -51,15 +51,15 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P1-03 | [Back-office : données, API, rétention](prompts/sessions/P1-03-back-office-donnees-api.md) | ☁️ | aucune | P0-08 | ⬜ À venir | |
 | P1-04 | [Pipeline vocal multi-fournisseurs et latence](prompts/sessions/P1-04-pipeline-vocal.md) | ☁️ puis 💻 + 📱 | Mistral, STT retenu, LiveKit | P1-02, P0-05 | ⬜ À venir | |
 | P1-05 | [Règles d'urgence déterministes](prompts/sessions/P1-05-urgences.md) | ☁️ | aucune (Brevo en option) | P1-04, P0-02 | ⬜ À venir | |
-| P1-06 | [Qualification, adresse BAN et fiche](prompts/sessions/P1-06-qualification-fiche.md) | ☁️ | Mistral | P1-03, P1-04 | ⬜ À venir | |
-| P1-07 | [Agenda : Google et créneaux types](prompts/sessions/P1-07-agenda.md) | ☁️ puis 💻 | Google OAuth | P1-03 | ⬜ À venir | |
+| P1-06 | [Qualification, adresse BAN et fiche](prompts/sessions/P1-06-qualification-fiche.md) | ☁️ | Mistral | P1-03, P1-04, P1-07 | ⬜ À venir | |
+| P1-07 | [Agenda : Google et créneaux types](prompts/sessions/P1-07-agenda.md) | ☁️ puis 💻 | Google OAuth | P1-03, H-11 | ⬜ À venir | |
 | P1-08 | [SMS, e-mail et sortie universelle](prompts/sessions/P1-08-sms-email-exports.md) | ☁️ | Brevo | P1-03, P0-08, H-10 | ⬜ À venir | |
 | P1-09 | [Page d'envoi de photos](prompts/sessions/P1-09-page-photos.md) | ☁️ | aucune | P1-03, P1-08 | ⬜ À venir | |
 | P1-10 | [Application web de l'artisan](prompts/sessions/P1-10-application-web.md) | ☁️ | aucune | P1-03, P1-07 | ⬜ À venir | |
-| P1-11 | [Assistant d'activation du renvoi et messagerie de secours](prompts/sessions/P1-11-assistant-renvoi.md) | ☁️ puis 📱 | trunk SIP | P1-10, P0-08 | ⬜ À venir | |
+| P1-11 | [Assistant d'activation du renvoi et messagerie de secours](prompts/sessions/P1-11-assistant-renvoi.md) | ☁️ puis 📱 | trunk SIP, LiveKit | P1-10, P0-08 | ⬜ À venir | |
 | P1-12 | [Observabilité, indicateurs et anti-fraude](prompts/sessions/P1-12-observabilite-kpi.md) | ☁️ | aucune | P1-06 | ⬜ À venir | |
 | P1-13 | [Recette bout en bout et mise en production pilote](prompts/sessions/P1-13-recette-e2e-production.md) | 💻 + 📱 | toutes | P1-05 à P1-12, H-08, H-12 | ⬜ À venir | |
-| P1-14 | [Pilote 10 artisans et revue de la porte MVP](prompts/sessions/P1-14-pilote-porte-mvp.md) | ☁️ + 👤 | aucune | P1-13, H-06 | ⬜ À venir | |
+| P1-14 | [Pilote 10 artisans et revue de la porte MVP](prompts/sessions/P1-14-pilote-porte-mvp.md) | ☁️ + 👤 | aucune | P1-13, H-06, H-12 | ⬜ À venir | |
 
 ### Tâches manuelles du fondateur
 

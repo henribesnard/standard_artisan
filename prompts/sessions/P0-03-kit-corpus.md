@@ -8,7 +8,7 @@
 | **Domaines réseau** | Aucun en plus (recherche web pour la procédure d'enregistrement) |
 | **Dépend de** | P0-02 |
 | **Tâches manuelles prérequises** | Aucune. Prépare **H-04** (enregistrement par le fondateur) |
-| **Débloque** | H-04, puis P0-05 |
+| **Débloque** | P0-04 (format d'annotation), H-04, puis P0-05 |
 | **Branche** | `session/P0-03-kit-corpus` |
 | **Périmètre de fichiers** | `docs/corpus/`, `bench/corpus_template/` (fichiers texte uniquement), `README.md`, `docs/TACHES_MANUELLES.md` |
 

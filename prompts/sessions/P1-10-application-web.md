@@ -8,7 +8,7 @@
 | **Domaines réseau** | Gestionnaires de paquets |
 | **Dépend de** | P1-03, P1-07 |
 | **Tâches manuelles prérequises** | Aucune |
-| **Débloque** | P1-11 |
+| **Débloque** | P1-11, P1-13 |
 | **Branche** | `session/P1-10-app-web` |
 | **Périmètre de fichiers** | `src/web/` (hors `photos/`), routes associées dans `src/backoffice/`, `tests/web/`, `README.md` |
 

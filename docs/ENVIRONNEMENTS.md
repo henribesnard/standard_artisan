@@ -36,7 +36,7 @@ Documentation : <https://code.claude.com/docs/en/cloud-environments>.
 | `DEEPGRAM_API_KEY` | Deepgram Nova-3 (STT) | console.deepgram.com, crédit d'essai | H-01 | P0-04 (smoke), P0-05, P1-04 si retenu |
 | `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | LiveKit Server auto-hébergé (ou LiveKit Cloud en plan B) | Générées à l'installation sur le VPS (P1-01) | H-09 | P1-02, P1-04, P1-11, P1-13 |
 | `SIP_TRUNK_HOST`, `SIP_TRUNK_USERNAME`, `SIP_TRUNK_PASSWORD`, `PLATFORM_PHONE_NUMBER` | Trunk SIP OVHcloud + numéro 09 | Espace client OVHcloud, après validation des justificatifs | H-02 | P1-02, P1-11, P1-13 |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Twilio (alternative à OVH, et ligne d'enregistrement du corpus) | console.twilio.com | H-02 | P0-03 (option), P1-02 si Twilio retenu |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Twilio (alternative à OVH, et ligne d'enregistrement du corpus) | console.twilio.com | H-02 | H-04 (ligne d'enregistrement du corpus, si l'option Twilio est retenue par P0-03), P1-02 si Twilio retenu |
 | `BREVO_API_KEY`, `SMS_SENDER_NAME`, `EMAIL_FROM` | Brevo : SMS et e-mail transactionnels | app.brevo.com, expéditeur SMS et domaine e-mail authentifié | H-10 | P1-05 (alerte, option), P1-08, P1-13 |
 | `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET` | API Google Agenda | console.cloud.google.com : projet, écran de consentement, identifiants OAuth | H-11 | P1-07, P1-13 |
 | `MS_GRAPH_CLIENT_ID`, `MS_GRAPH_CLIENT_SECRET` | Microsoft Graph (Outlook), optionnel | portal.azure.com, inscription d'application | H-11 (option) | P1-07 (option) |

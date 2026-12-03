@@ -14,12 +14,12 @@ Source : [étude avant développement](etude/etude-avant-developpement.md), sect
 
 | Semaine | Sessions d'agents | Tâches du fondateur |
 | --- | --- | --- |
-| S1 | P-00, P0-01, P0-02, P0-06, P0-07 | H-01, H-02 (lancer tôt : délai de validation), H-03, H-09 |
+| S1 | P-00, P0-01, P0-02, P0-06, P0-07 | H-01, H-02 (lancer tôt : délai de validation), H-03 |
 | S2 | P0-03, P0-04 | H-04 (corpus), H-05 (matrice renvoi), H-06 et H-07 (entretiens, éditeurs), H-08 (juriste) |
-| S3 | P0-05, P0-08 | Fin de H-04 à H-07, décision GO / NO GO |
+| S3 | P0-05, P0-08 | Fin de H-04 à H-07, H-09 (VPS et domaine), décision GO / NO GO |
 | S4 | P1-01, P1-03 | H-10, H-11 |
-| S5 | P1-02, P1-04 | Recette téléphonique H-15 |
-| S6 | P1-05, P1-06, P1-07 | |
+| S5 | P1-02, P1-04, P1-07 | Recette téléphonique H-15 |
+| S6 | P1-05, puis P1-06 (même zone `src/agent/` : fusionner P1-05 d'abord) | |
 | S7 | P1-08, P1-09, P1-10 | |
 | S8 | P1-11, P1-12 | H-12 (structure, RC Pro, CGV, DPA) |
 | S9 | P1-13 | H-15, recrutement des pilotes |
@@ -53,6 +53,7 @@ flowchart TD
   P103 --> P106[P1-06 Qualification + fiche]
   P104 --> P106
   P103 --> P107[P1-07 Agenda]
+  P107 --> P106
   P103 --> P108[P1-08 SMS / e-mail]
   P108 --> P109[P1-09 Photos]
   P107 --> P110[P1-10 App web]
@@ -67,7 +68,7 @@ flowchart TD
   P113 --> P114{{P1-14 Pilote + porte MVP}}
 ```
 
-Les sessions sur une même ligne du calendrier peuvent tourner **en parallèle** dans des sessions d'agents différentes, à condition qu'elles ne touchent pas les mêmes fichiers (le fichier de chaque session précise son périmètre).
+Le calendrier indique la semaine visée, pas un lancement simultané. Deux sessions ne tournent **en parallèle** que si aucune ne dépend de l'autre (graphe ci-dessus) **et** si leurs périmètres de fichiers sont disjoints. Exemples sûrs : P0-01, P0-02, P0-06 et P0-07 en S1 ; P1-01 et P1-03 en S4. Sinon, on enchaîne dans l'ordre des dépendances.
 
 ## Phase 0 — Tests de risque (S1-S3)
 
@@ -84,11 +85,14 @@ Les sessions sur une même ligne du calendrier peuvent tourner **en parallèle**
 | P0-07 | Kit entretiens et partenariats | Guide d'entretien, grille de synthèse, courriels aux éditeurs |
 | P0-08 | Revue de la porte 0 | `docs/portes/PORTE-0.md` (GO / NO GO), ADR opérateur et SMS, ajustement de la phase 1 |
 
-**Porte 0 (critères de l'étude) :**
+**Porte 0 — critères de l'étude :**
 
 - taux d'erreur sur les adresses **inférieur à 10 %** après vérification par la Base Adresse Nationale (estimation à confirmer) ;
-- renvoi d'appel qui fonctionne chez **au moins 3 opérateurs sur 4** ;
-- en complément : au moins 8 artisans sur 15 confirment le besoin, et au moins 5 acceptent d'être pilotes.
+- renvoi d'appel qui fonctionne chez **au moins 3 opérateurs sur 4**.
+
+**Porte 0 — critères complémentaires proposés par la planification (à valider par le fondateur) :** au moins 8 artisans sur 15 confirment le besoin, et au moins 5 acceptent d'être pilotes.
+
+**Arbitrage sur le corpus :** l'étude vise plus de 200 appels dans son plan de développement, mais 30 à 50 dans ses prérequis. La planification retient 30 à 50 appels pour la porte 0 (H-04), avec 200 en objectif. Avec 30 à 50 appels, le critère « adresses < 10 % » n'est qu'indicatif : P0-05 publie l'intervalle d'incertitude et P0-08 en tient compte.
 
 Si la porte échoue, P0-08 propose un plan B (autre fournisseur STT, réduction de la cible opérateurs, numéro du 09 donné directement aux clients) plutôt que de passer en phase 1.
 
@@ -103,8 +107,8 @@ Si la porte échoue, P0-08 propose un plan B (autre fournisseur STT, réduction 
 | P1-03 | Back-office : données et API | Schéma Postgres, API, multi-artisan, rétention |
 | P1-04 | Pipeline vocal | STT / LLM / TTS interchangeables, annonce IA, phrases d'attente, mesure p50 / p95 |
 | P1-05 | Urgences | Détection par mots-clés, script fixe, alerte artisan, tests bloquants |
-| P1-06 | Qualification et fiche | Dialogue des 10 intentions, adresse BAN, épellation, fiche structurée |
-| P1-07 | Agenda | Google Agenda, créneaux types validés en un clic, Outlook en option |
+| P1-06 | Qualification et fiche | Dialogue des 10 intentions, adresse BAN, épellation, prise de rendez-vous, fiche structurée |
+| P1-07 | Agenda | Google Agenda, créneaux types validés en un clic, Outlook en option ; interface `proposer_creneaux` sans contenu d'événement |
 | P1-08 | SMS, e-mail, exports | Brevo, récapitulatif client, fiche artisan, PDF, vCard, CSV |
 | P1-09 | Page photos | Lien à usage unique, compression et EXIF supprimés dans le navigateur |
 | P1-10 | Application web | Liste des appels et fiches, rendez-vous, réglages |

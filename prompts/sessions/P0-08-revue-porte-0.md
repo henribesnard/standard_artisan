@@ -8,7 +8,7 @@
 | **Domaines réseau** | Recherche web (tarifs et conditions OVHcloud, Twilio, Brevo à jour) |
 | **Dépend de** | P0-05, P0-06, P0-07 |
 | **Tâches manuelles prérequises** | **H-05** (matrice remplie), **H-06** (synthèse des entretiens remplie), **H-07** (suivi éditeurs rempli), **H-02** (opérateur choisi ou commandé) |
-| **Débloque** | Toute la phase 1 (P1-01, P1-03) |
+| **Débloque** | Toute la phase 1 (directement P1-01, P1-03, P1-08, P1-11) |
 | **Branche** | `session/P0-08-porte-0` |
 | **Périmètre de fichiers** | `docs/portes/PORTE-0.md`, `docs/decisions/ADR-0003-*.md`, `docs/decisions/ADR-0004-*.md`, `docs/ROADMAP.md`, `prompts/sessions/P1-*.md` (ajustements), `README.md` |
 
@@ -26,7 +26,7 @@ Rédiger le compte rendu de la porte 0 avec une proposition GO / NO GO, les ADR 
 2. `docs/decisions/ADR-0003-operateur-sip.md` : OVHcloud ou Twilio (ou Telnyx), sur la base de H-02, du MAN, du coût et des retours de la matrice.
 3. `docs/decisions/ADR-0004-canal-sms.md` : expéditeur alphanumérique (sans réponse) et canal de réponse (numéro 09, WhatsApp ou lien), selon les entretiens et les règles AF2M.
 4. Ajustement de `docs/ROADMAP.md` et des fichiers `prompts/sessions/P1-*.md` si les résultats l'exigent (par exemple : fournisseur STT retenu inscrit dans P1-04, Outlook retiré ou ajouté dans P1-07 selon la part d'agendas numériques). Chaque modification est listée dans la PR.
-5. Réponses aux questions ouvertes 1 à 5 et 7 de l'étude, avec le niveau de confiance.
+5. Réponses aux questions ouvertes 1 à 5 et 7 de l'étude, avec le niveau de confiance. La question 6 (directive 2024/2853, RC Pro) relève de H-12 : en rappeler l'état.
 
 ## Critères d'acceptation
 

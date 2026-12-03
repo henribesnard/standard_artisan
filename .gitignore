@@ -9,8 +9,8 @@ credentials*.json
 token*.json
 
 # Données personnelles et audio (corpus, entretiens) : rester hors du dépôt
-corpus/
-data/
+/corpus/
+/data/
 *.wav
 *.mp3
 *.ogg

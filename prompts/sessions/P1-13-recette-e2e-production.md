@@ -25,7 +25,7 @@ Une campagne de recette bout en bout sur le vrai réseau téléphonique, la mise
 1. `docs/recette/plan-e2e.md` : au moins 40 appels scénarisés (tirés de `docs/corpus/scenarios.md`), dont 10 urgences et 5 appels adverses, avec le résultat attendu de chacun.
 2. Exécution de la campagne par le fondateur (et 1 ou 2 proches), renvoyée depuis le 06 d'un artisan fictif ; résultats dans `docs/recette/resultats-e2e.md` (indicateurs calculés par P1-12).
 3. Corrections des défauts **bloquants** trouvés (le reste devient des suites proposées).
-4. `docs/recette/conformite.md` : liste de vérification (annonce IA, information RGPD, audio désactivé par défaut, durées de conservation, DPA signé avec chaque artisan, CGV, RC Pro, mention « script validé par le juriste » avec date, aucun appel sortant de prospection, hébergement UE et liste des sous-traitants).
+4. `docs/recette/conformite.md` : liste de vérification (annonce IA, information RGPD, audio désactivé par défaut, durées de conservation, DPA signé avec chaque artisan, CGV comprenant les clauses de l'étude (obligation de moyens, artisan maître du rendez-vous et du devis, exclusion des urgences vitales, aucune promesse chiffrée, pas d'engagement de durée), RC Pro couvrant le logiciel, mention « script validé par le juriste » avec date, aucun appel sortant de prospection, hébergement UE et liste des sous-traitants).
 5. Mise en production : déploiement par le runbook, garde « script non validé » levée seulement si H-08 est fait, sauvegardes vérifiées, alertes actives, procédure de retour arrière testée.
 6. `docs/exploitation/incident.md` : que faire si le pipeline vocal tombe (messagerie de secours), si l'opérateur SIP tombe, si une urgence est mal orientée (procédure immédiate).
 
