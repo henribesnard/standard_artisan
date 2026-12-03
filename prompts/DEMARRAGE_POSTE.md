@@ -1,0 +1,50 @@
+# Démarrer une session sur le poste local
+
+Ce fichier sert chaque fois qu'une session est lancée avec Claude Code sur l'ordinateur du fondateur (💻), au lieu d'une session cloud.
+
+## Prérequis du poste (une seule fois)
+
+| Outil | Pourquoi | Vérification |
+| --- | --- | --- |
+| Git | Synchroniser le dépôt, créer la branche, pousser | `git --version` |
+| GitHub CLI (`gh`), connecté au compte qui a les droits d'écriture sur `henribesnard/standard_artisan` | Pousser et ouvrir la PR | `gh auth status` |
+| uv | Gestion de Python et des dépendances (il installe Python 3.12 si besoin) | `uv --version` |
+| Claude Code (CLI ou application de bureau) | L'agent | `claude --version` |
+| Docker (à partir de P1-01 / P1-03) | Postgres, LiveKit en local | `docker --version` |
+
+Clés API : seulement celles indiquées dans la fiche de la session, dans un fichier `.env` à la racine du dépôt (copie de `.env.example`), jamais commité. **P0-01 n'en demande aucune.**
+
+## Prompt de démarrage (générique)
+
+Ouvrir Claude Code dans le dossier parent où le dépôt est (ou sera) cloné, remplacer `<ID>` par l'identifiant de la session (par exemple `P0-01`), puis coller :
+
+```text
+Tu travailles en français sur le projet standard_artisan, sur mon poste local.
+
+1. Synchronise le dépôt :
+   - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
+   - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
+2. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+3. Affiche la section « Où en est-on ? » du README et la ligne de la session <ID> du tableau de bord. Si <ID> n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
+4. Ouvre prompts/sessions/<ID>-*.md. Vérifie que l'environnement de la fiche autorise le poste local (💻 ou ☁️), et que les clés listées sont présentes dans .env (sans jamais afficher leur valeur).
+5. Exécute ensuite le bloc « Prompt à lancer » de ce fichier comme si je te l'avais collé, jusqu'au bout, y compris le rapport de fin de session dans docs/rapports/<ID>.md, le push de la branche et l'ouverture de la PR vers main avec gh. Ne fusionne pas.
+```
+
+## Prompt prêt à coller pour P0-01
+
+```text
+Tu travailles en français sur le projet standard_artisan, sur mon poste local.
+
+1. Synchronise le dépôt :
+   - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
+   - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
+2. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+3. Affiche la section « Où en est-on ? » du README et la ligne P0-01 du tableau de bord. Si P0-01 n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
+4. Ouvre prompts/sessions/P0-01-socle-depot.md. Cette session ne demande aucune clé API.
+5. Crée la branche session/P0-01-socle depuis main, puis exécute le bloc « Prompt à lancer » de ce fichier jusqu'au bout : ADR-0001, socle, CI, docs/ARCHITECTURE.md, lint et tests verts, rapport de fin de session docs/rapports/P0-01.md (modèle docs/rapports/MODELE.md), README à jour tel qu'il sera après fusion, push de la branche et PR vers main avec gh. Ne fusionne pas.
+6. Donne-moi le lien de la PR : je lancerai ensuite la recette dans une nouvelle session avec prompts/recette/RECETTE.md.
+```
+
+## Recette au poste
+
+La recette peut aussi se faire au poste, dans une **nouvelle** conversation Claude Code (jamais celle du développeur) : utiliser le même prompt de démarrage pour synchroniser le dépôt, puis coller le prompt de [recette/RECETTE.md](recette/RECETTE.md) avec le numéro de la PR.

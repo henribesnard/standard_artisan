@@ -48,7 +48,7 @@ Tu exécutes la session P1-08 — SMS, e-mail et sortie universelle.
 3. Consulte la documentation en vigueur de l'API Brevo (SMS transactionnels, e-mails, webhooks) et les règles d'expéditeur SMS en France. Note la date.
 4. Implémente interface, adaptateur, modèles, gardes, plafonds et exports, avec tests.
 5. Si la clé est présente, envoie un SMS et un e-mail de test vers les coordonnées que je te donnerai, et joins la preuve expurgée. Sinon, écris « envoi réel non exécuté » dans la PR.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-08 ✅, P1-09 ⏳), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-08.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-08 ✅, P1-09 ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

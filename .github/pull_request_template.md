@@ -6,6 +6,7 @@
 - **Fichier de session :** `prompts/sessions/PX-YY-....md`
 - **Environnement utilisé :** ☁️ / 💻 / 📱
 - **Clés utilisées (noms seulement) :**
+- **Rapport de fin de session :** `docs/rapports/PX-YY.md`
 
 ## Objectif
 
@@ -45,5 +46,5 @@
 
 ## Recette
 
-- [ ] Rapport de recette ACCEPTÉ (lien vers le commentaire) :
+- [ ] Rapport de recette ACCEPTÉ : `docs/rapports/PX-YY-recette-cycle-N.md` (et lien vers le commentaire)
 - [ ] Recette manuelle faite (si demandée)

@@ -46,7 +46,7 @@ Tu exécutes la session P0-08 — Revue de la porte 0.
 2. Vérifie que P0-05, P0-06 et P0-07 sont fusionnées et que les fichiers de résultats de H-05, H-06 et H-07 sont remplis. S'il en manque un, arrête-toi et dis lequel.
 3. Vérifie sur le web les conditions et tarifs actuels des opérateurs (OVHcloud, Twilio) et de Brevo pour les SMS. Sources datées.
 4. Rédige PORTE-0.md, ADR-0003 et ADR-0004, puis ajuste ROADMAP.md et les fichiers P1-*.md si nécessaire.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-08 ✅, phase en cours = Phase 1, P1-01 et P1-03 ⏳ si GO), PR vers main, sans fusionner. Précise dans la PR que le fondateur doit remplir « Décision du fondateur » avant de fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-08.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-08 ✅, phase en cours = Phase 1, P1-01 et P1-03 ⏳ si GO), PR vers main, sans fusionner. Précise dans la PR que le fondateur doit remplir « Décision du fondateur » avant de fusionner.
 ```
 
 ## Recette spécifique

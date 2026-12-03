@@ -7,7 +7,7 @@ Ce document décrit comment une session d'agent passe de « Prête » à « Fusi
 | Rôle | Qui | Fait | Ne fait pas |
 | --- | --- | --- | --- |
 | **Agent de développement** | Une session d'agent lancée avec le prompt de la session | Produit les livrables sur une branche, ouvre la PR avec le rapport de session | Ne fusionne pas, ne se recette pas lui-même |
-| **Agent de recette** | Une **autre** session d'agent, neuve, sans le contexte du développeur, lancée avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) | Vérifie la PR, exécute les tests, poste un rapport avec un verdict | Ne modifie pas le code de la PR, ne fusionne pas |
+| **Agent de recette** | Une **autre** session d'agent, neuve, sans le contexte du développeur, lancée avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) | Vérifie la PR, exécute les tests, pousse son rapport dans `docs/rapports/` et le poste en commentaire avec un verdict | Ne modifie rien d'autre que son propre rapport, ne fusionne pas |
 | **Fondateur** | Besnard | Lance les sessions, fait les tâches `H-xx`, la recette téléphonique, et **fusionne** après un verdict ACCEPTÉ | — |
 
 L'indépendance de la recette est le point clé : l'agent de recette part d'un contexte vide, lit seulement le dépôt, la PR et le fichier de session. Il ne fait pas confiance au rapport du développeur, il le vérifie.
@@ -45,6 +45,7 @@ sequenceDiagram
 - Lancer une nouvelle session d'agent et coller le bloc « Prompt à lancer » du fichier de session.
 - Branche : `session/<ID>-<slug>`, par exemple `session/P1-05-urgences`. Si l'environnement impose un autre nom de branche, l'utiliser et l'indiquer dans la PR.
 - Commits en français, petits et lisibles.
+- **Rapport de fin de session** obligatoire : `docs/rapports/<ID>.md` ([modèle](rapports/MODELE.md)), commité et poussé sur la branche avant l'ouverture de la PR. C'est la trace de suivi qui reste dans le dépôt après la fusion.
 - La PR suit [le modèle](../.github/pull_request_template.md) : objectif, livrables, comment vérifier, critères d'acceptation cochés, écarts, suites proposées.
 - Le README est mis à jour **tel qu'il sera après fusion** (la PR fusionnée rend le README vrai).
 
@@ -57,7 +58,7 @@ Lancer une **nouvelle** session d'agent (jamais celle du développeur) avec [pro
 3. vérifie chaque critère d'acceptation avec une preuve (commande, sortie, extrait de fichier) ;
 4. vérifie les invariants de [CLAUDE.md](../CLAUDE.md), l'absence de secret et de donnée personnelle, et la mise à jour du README ;
 5. liste ce qui exige une **recette manuelle** du fondateur (téléphone, compte réel) ;
-6. poste le rapport en commentaire de la PR avec un verdict.
+6. **committe et pousse son rapport** dans `docs/rapports/<ID>-recette-cycle-<N>.md` sur la branche de la PR (c'est le **seul** fichier qu'il a le droit de modifier), puis le poste aussi en commentaire de la PR avec un verdict.
 
 ### Verdicts
 

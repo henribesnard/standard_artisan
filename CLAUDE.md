@@ -15,6 +15,7 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 
 ## Pendant la session
 
+- Commence toujours par synchroniser ta copie locale : `git fetch origin && git checkout main && git pull --ff-only` (voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md)).
 - Travaille sur une branche dédiée `session/<ID>-<slug>` (ou la branche imposée par l'environnement). Jamais de commit direct sur `main`.
 - Reste dans le périmètre de ta session. Ce qui dépasse va dans la section « Suites proposées » de ton rapport.
 - Toute décision technique structurante est consignée dans un ADR (`docs/decisions/ADR-XXXX-titre.md`, modèle dans [docs/decisions/README.md](docs/decisions/README.md)).
@@ -40,6 +41,7 @@ Ils viennent de l'[étude](docs/etude/etude-avant-developpement.md) et sont vér
 
 ## Fin de session
 
+0. **Rédige le rapport de fin de session** `docs/rapports/<ID>.md` au format de [docs/rapports/MODELE.md](docs/rapports/MODELE.md), committe-le et pousse-le sur ta branche. Il est obligatoire, même si la session s'arrête sur un blocage (statut « Interrompue », avec la raison). Ce fichier est toujours dans ton périmètre.
 1. Mets à jour le tableau de bord du [README.md](README.md) **tel qu'il sera après la fusion** : ta session passe à « ✅ Fusionnée », les sessions débloquées passent à « ⏳ Prête », et la section « Où en est-on ? » indique l'étape suivante.
-2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), dont le rapport de session.
+2. Ouvre une PR vers `main` avec le modèle [.github/pull_request_template.md](.github/pull_request_template.md), qui pointe vers le rapport.
 3. Ne fusionne pas toi-même. La PR attend la recette d'un agent distinct ([prompts/recette/RECETTE.md](prompts/recette/RECETTE.md)), puis la fusion par le fondateur.

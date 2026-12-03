@@ -45,7 +45,7 @@ Tu exécutes la session P0-06 — Kit de la matrice de renvoi d'appel.
 2. Recherche sur le web, opérateur par opérateur, les codes de renvoi, le délai maximal avant renvoi, l'effet sur la messagerie et le coût. Privilégie les pages d'aide officielles. Cite chaque source avec la date ; écris « non vérifié » quand tu n'as pas de source fiable.
 3. Rédige les livrables de la fiche. Le protocole doit pouvoir être suivi par une personne non technique, téléphone en main.
 4. Mets à jour docs/TACHES_MANUELLES.md : H-03 et H-05 pointent vers docs/renvoi/.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-06 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-06.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-06 ✅), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

@@ -22,6 +22,8 @@ Documentation : <https://code.claude.com/docs/en/cloud-environments>.
 
 ### Configurer le poste local
 
+Outils à installer une fois : Git, [GitHub CLI](https://cli.github.com/) connecté au compte qui a les droits d'écriture sur le dépôt (`gh auth login`), [uv](https://docs.astral.sh/uv/) (il installe Python 3.12 si besoin), Claude Code. Docker sera nécessaire à partir de P1-01 / P1-03. Le détail et le prompt de démarrage sont dans [prompts/DEMARRAGE_POSTE.md](../prompts/DEMARRAGE_POSTE.md).
+
 1. Cloner le dépôt, copier `.env.example` en `.env`, remplir seulement les clés de la session.
 2. Vérifier que `.env` est bien ignoré : `git check-ignore .env` doit l'afficher.
 3. Le corpus audio vit dans `corpus/` (ignoré par git) ou dans un dossier hors du dépôt.

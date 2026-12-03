@@ -46,7 +46,7 @@ Tu exécutes la session P1-11 — Assistant d'activation du renvoi et messagerie
 2. Vérifie que P1-10 est fusionnée.
 3. Implémente la table des codes, l'écran d'activation, l'appel de test, le diagnostic quotidien et la messagerie de secours, avec tests.
 4. Pousse et ouvre la PR. Écris dans la PR la liste de recette manuelle pour le fondateur (activation, appel de test, annulation, panne simulée).
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-11 ✅), sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-11.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-11 ✅), sans fusionner.
 ```
 
 ## Recette spécifique

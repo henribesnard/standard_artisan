@@ -14,11 +14,11 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | --- | --- |
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
 | **Étape actuelle** | Planification terminée (`P-00`). Quatre sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-01`, `P0-02`, `P0-06`, `P0-07` |
-| **Étape suivante** | Lancer `P0-01` Socle du dépôt et choix techniques (☁️ cloud, aucune clé), puis `P0-02`, `P0-06`, `P0-07` |
+| **Étape suivante** | Lancer `P0-01` Socle du dépôt et choix techniques (☁️ cloud ou 💻 poste avec le [prompt de démarrage](prompts/DEMARRAGE_POSTE.md), aucune clé), puis `P0-02`, `P0-06`, `P0-07` |
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
-**Comment reprendre le travail :** prends la première session « ⏳ Prête » du tableau ci-dessous, ouvre son fichier, vérifie l'environnement et les clés demandés, puis colle le bloc « Prompt à lancer » dans une nouvelle session d'agent. Le détail est dans [`prompts/README.md`](prompts/README.md).
+**Comment reprendre le travail :** prends la première session « ⏳ Prête » du tableau ci-dessous, ouvre son fichier, vérifie l'environnement et les clés demandés, puis colle le bloc « Prompt à lancer » dans une nouvelle session d'agent. Sur le poste local, utilise d'abord le [prompt de démarrage](prompts/DEMARRAGE_POSTE.md). Le détail est dans [`prompts/README.md`](prompts/README.md). Ce qui a été fait, session par session, est dans [`docs/rapports/`](docs/rapports/).
 
 ---
 
@@ -33,7 +33,8 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | ID | Session | Env. | Clés / comptes | Dépend de | Statut | PR |
 | --- | --- | --- | --- | --- | --- | --- |
 | P-00 | [Planification des sessions](docs/ROADMAP.md) | ☁️ | aucune | — | ✅ Fusionnée | #1 |
-| P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P-01 | [Rapports de fin de session et démarrage au poste](docs/rapports/P-01.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #2 |
+| P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ⏳ Prête | |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
 | P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
@@ -78,6 +79,8 @@ Les tâches `H-xx` ne peuvent pas être faites par un agent (téléphone, cartes
 | [docs/decisions/](docs/decisions/) | Décisions d'architecture (ADR) |
 | [docs/portes/](docs/portes/) | Comptes rendus des portes de passage (GO / NO GO) |
 | [docs/resultats/](docs/resultats/) | Résultats des tests terrain (renvoi, entretiens, banc STT) |
+| [docs/rapports/](docs/rapports/) | **Rapports de fin de session et de recette** : le journal de suivi du projet |
+| [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md) | Lancer une session sur le poste local (prérequis, synchronisation, prompt de démarrage) |
 | [prompts/](prompts/) | Un prompt par session d'agent, plus le prompt de recette |
 | [CLAUDE.md](CLAUDE.md) | Règles permanentes lues par chaque agent |
 

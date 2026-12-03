@@ -52,7 +52,7 @@ Tu exécutes la session P0-05 — Banc d'essai STT : exécution et décision.
 3. Lance le banc sur les trois fournisseurs. Surveille les erreurs de quota et relance si besoin.
 4. Rédige le rapport, les CSV agrégés anonymisés et l'ADR-0002. Évalue explicitement le critère de la porte 0.
 5. Avant de committer, vérifie qu'aucun audio, aucune transcription brute nominative et aucune adresse de particulier n'est indexé (git status, git diff --cached).
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-05 ✅, P0-08 ⏳ si H-05, H-06 et H-07 sont faits), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-05 ✅, P0-08 ⏳ si H-05, H-06 et H-07 sont faits), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

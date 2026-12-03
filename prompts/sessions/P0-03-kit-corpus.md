@@ -56,7 +56,7 @@ Tu exécutes la session P0-03 — Kit du corpus d'appels de test.
 3. Vérifie par recherche web les options d'enregistrement d'appels entrants (Twilio, OVHcloud) : étapes, format audio, coût. Date de consultation.
 4. Produis les livrables de la fiche. Le format d'annotation doit être directement exploitable par le banc STT (P0-04) : documente-le précisément.
 5. Mets à jour docs/TACHES_MANUELLES.md : H-04 pointe vers docs/corpus/.
-6. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-03 ✅), PR vers main, sans fusionner.
+6. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-03 ✅), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

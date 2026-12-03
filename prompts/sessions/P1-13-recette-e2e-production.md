@@ -49,7 +49,7 @@ Tu exécutes la session P1-13 — Recette bout en bout et mise en production pil
 4. Guide-moi pour la campagne d'appels par séries de 10. Après chaque série, calcule les indicateurs et analyse les échecs. Corrige uniquement les défauts bloquants.
 5. Rédige resultats-e2e.md, conformite.md et incident.md. Teste le retour arrière.
 6. Mets en production si et seulement si tous les critères d'acceptation sont atteints. Sinon, arrête-toi et présente l'écart.
-7. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-13 ✅, P1-14 ⏳), PR vers main, sans fusionner.
+7. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-13.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-13 ✅, P1-14 ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

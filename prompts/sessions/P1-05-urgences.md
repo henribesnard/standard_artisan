@@ -57,7 +57,7 @@ Tu exécutes la session P1-05 — Règles d'urgence déterministes.
 2. Vérifie que P1-04 est fusionnée.
 3. Implémente le moteur de règles pur dans src/core/urgences/, puis le branchement dans l'agent, l'alerte, la journalisation et la garde « script non validé ».
 4. Écris la suite de tests bloquante et branche-la sur le job CI tests-urgences. Constitue un corpus de phrases pièges et mesure les faux positifs.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-05 ✅), PR vers main, sans fusionner. Indique dans la PR si H-08 (juriste) est fait.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-05.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-05 ✅), PR vers main, sans fusionner. Indique dans la PR si H-08 (juriste) est fait.
 ```
 
 ## Recette spécifique

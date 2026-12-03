@@ -46,7 +46,7 @@ Tu exécutes la session P1-10 — Application web de l'artisan.
 1. Lis CLAUDE.md (invariant 4), README.md, docs/PROCESSUS.md, docs/decisions/ADR-0001-*.md (rendu web), docs/specs/, docs/resultats/entretiens-synthese.md (attentes des artisans), le code de src/backoffice/ et src/providers/agenda/, puis prompts/sessions/P1-10-application-web.md en entier.
 2. Vérifie que P1-03 et P1-07 sont fusionnées.
 3. Implémente les écrans et parcours, mobile d'abord. Utilise Playwright déjà installé pour les tests et les captures (données fictives uniquement).
-4. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-10 ✅, P1-11 ⏳ si P0-08 est fusionnée), PR vers main, sans fusionner.
+4. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-10.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-10 ✅, P1-11 ⏳ si P0-08 est fusionnée), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

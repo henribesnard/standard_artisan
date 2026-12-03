@@ -47,7 +47,7 @@ Tu exécutes la session P1-03 — Back-office : données, API, rétention.
 2. Vérifie que P0-08 est fusionnée avec une décision GO.
 3. Rédige d'abord docs/specs/modele-donnees.md, puis implémente modèles, migrations, API, authentification et rétention.
 4. Lance Postgres dans un conteneur pour les tests. Fais passer lint, typage et tests.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-03 ✅ et sessions débloquées ⏳), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-03.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-03 ✅ et sessions débloquées ⏳), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

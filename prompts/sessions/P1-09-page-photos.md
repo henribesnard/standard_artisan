@@ -46,7 +46,7 @@ Tu exécutes la session P1-09 — Page d'envoi de photos.
 2. Vérifie que P1-03 et P1-08 sont fusionnées.
 3. Implémente jetons, page, traitement serveur et protections. Pour les tests navigateur, utilise Playwright déjà installé (ne le réinstalle pas).
 4. Fais passer les tests, dont ceux sur les EXIF avec une image de test contenant une position GPS fictive.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P1-09 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-09.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P1-09 ✅), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

@@ -46,7 +46,7 @@ Tu exécutes la session P0-07 — Kit entretiens artisans et partenariats édite
 2. Recherche sur le web l'état des API et intégrations d'Obat, Tolteck, Extrabat et Batappli, et les canaux de contact partenaires. Sources datées.
 3. Rédige les livrables de la fiche. N'envoie aucun courriel : ce sont des brouillons pour le fondateur.
 4. Mets à jour docs/TACHES_MANUELLES.md : H-06 et H-07 pointent vers ces documents.
-5. Termine selon CLAUDE.md « Fin de session » : README à jour tel qu'il sera après fusion (P0-07 ✅), PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P0-07.md` au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion (P0-07 ✅), PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique
