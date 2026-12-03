@@ -61,7 +61,7 @@ Lancer une **nouvelle** session d'agent (jamais celle du développeur) avec [pro
 3. vérifie chaque critère d'acceptation avec une preuve (commande, sortie, extrait de fichier) ;
 4. vérifie les invariants de [CLAUDE.md](../CLAUDE.md), l'absence de secret et de donnée personnelle, et la mise à jour du README ;
 5. liste ce qui exige une **recette manuelle** du fondateur (téléphone, compte réel) ;
-6. **committe et pousse son rapport** dans `docs/rapports/<ID>-recette-cycle-<N>.md` sur la branche de la PR (c'est le **seul** fichier qu'il a le droit de modifier), puis le poste aussi en commentaire de la PR avec un verdict.
+6. **committe et pousse son rapport** dans `docs/rapports/<ID>-recette-cycle-<N>.md` sur la branche de la PR, puis le poste aussi en commentaire de la PR avec un verdict. Il ne modifie que ce rapport et `ROADMAP.md` (ou, en session cloud, poste une « Entrée de suivi »), et **fusionne la PR** au verdict ACCEPTÉ si les garde-fous du § 5 sont remplis ;
 
 ### Verdicts
 

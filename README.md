@@ -37,6 +37,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P-00 | [Planification des sessions](docs/ROADMAP.md) | ☁️ | aucune | — | ✅ Fusionnée | #1 |
 | P-01 | [Rapports de fin de session et démarrage au poste](docs/rapports/P-01.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #2 |
 | P-02 | [Journal de suivi commun (ROADMAP.md)](ROADMAP.md) | ☁️ | aucune | P-01 | ✅ Fusionnée | #4 |
+| P-03 | [Ordre de réconciliation du journal et droits de la recette](docs/rapports/P-03.md) | ☁️ | aucune | P-02 | ✅ Fusionnée | #5 |
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ✅ Fusionnée | #3 |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
