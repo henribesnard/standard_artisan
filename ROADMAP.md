@@ -12,14 +12,14 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-03 16:50 UTC, par l'agent de la session P-02 (passe DEV-1).*
+*Dernière mise à jour : 2026-12-03 16:46 UTC, par l'agent de la session P-02 (passe CORR-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | Dernière passe | État | Prochaine action | Qui |
 | --- | --- | --- | --- | --- | --- | --- |
-| P0-01 Socle du dépôt et choix techniques | `session/P0-01-socle` | #3 | RECETTE-2 : ACCEPTÉ (`588e746`) | ✅ Recettée, CI verte, **en attente de fusion** | Fusionner la PR #3 | Fondateur |
-| P-02 Journal de suivi commun (ROADMAP.md) | `claude/project-thread-qrcv38` | #4 | DEV-1 : livré | 🔍 En recette | Recette par un agent distinct, puis fusion | Agent dev, puis agent de recette |
+| P0-01 Socle du dépôt et choix techniques | `session/P0-01-socle` | #3 | RECETTE-2 : ACCEPTÉ (commit recetté `e602493`) | ✅ Recettée, CI verte, **en attente de fusion** | Fusionner la PR #3 | Fondateur |
+| P-02 Journal de suivi commun (ROADMAP.md) | `claude/project-thread-qrcv38` | #4 | CORR-1 : corrigé | 🚧 Corrigée, en attente de RECETTE-2 | Recette cycle 2 par un agent distinct, puis fusion (après #3, conflit README à résoudre) | Agent de recette, puis fondateur | Agent dev, puis agent de recette |
 
 ### Sessions fusionnées dans `main`
 
@@ -37,12 +37,14 @@ Heures en UTC.
 | Tâche | État connu |
 | --- | --- |
 | Fusionner la PR #3 (P0-01) | À faire |
-| Branche par défaut GitHub = `main` | Fait (vérifié le 2026-12-03 16:45) |
+| Branche par défaut GitHub = `main` | Fait (vérifié le 2026-12-03 16:38) |
 | H-02 Commander le numéro 09 + trunk SIP (chemin critique) | Non signalé comme fait |
 | H-01 Comptes Gladia et Deepgram | Non signalé comme fait |
 | H-03 Cartes SIM de test | Non signalé comme fait |
 
 ### Points d'attention
+
+- **Sessions cloud : entrées en commentaire.** Elles ne peuvent pas pousser sur `main` et laissent un commentaire « Entrée de suivi » sur leur PR. Lancer [prompts/SUIVI.md](prompts/SUIVI.md) au poste après chaque fusion pour les reporter ici.
 
 - **Job CI `tests-urgences` toléré à vide.** P0-01 accepte le code 5 de pytest (aucun test collecté) : `|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`. P1-05 **doit retirer cette tolérance** quand elle ajoute les tests d'urgence, sinon le job ne bloquera jamais (consigne ajoutée dans la fiche P1-05).
 - Les PR #1 et #2 ont été fusionnées par un commit de fusion, pas en squash comme le prévoit [docs/PROCESSUS.md](docs/PROCESSUS.md). Les deux modes conviennent ; le journal ci-dessous fait foi pour l'historique.
@@ -69,7 +71,9 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-03 14:52 | P0-01 | DEV-1 | Agent dev · 💻 | `b89b3ca` | #3 | Livré | Socle Python 3.12 + uv, squelettes `src/`, tests de fumée, CI (lint, format, mypy, tests, job urgences), ADR-0001, ARCHITECTURE.md | [P0-01](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01.md) |
 | 2026-12-03 15:08 | P0-01 | RECETTE-1 | Agent de recette · 💻 | `b89b3ca` | #3 | À CORRIGER | 1 bloquant : job CI `tests-urgences` en échec (code 5, aucun test) ; 1 mineur : rapport incohérent sur `uv.lock` | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01-recette-cycle-1.md) |
 | 2026-12-03 16:27 | P0-01 | CORR-1 | Agent dev · 💻 | `e602493` | #3 | Corrigé | Code 5 toléré dans le job urgences (à retirer en P1-05), rapport corrigé | [P0-01](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01.md) |
-| 2026-12-03 16:30 | P0-01 | RECETTE-2 | Agent de recette · 💻 | `588e746` | #3 | ACCEPTÉ | Corrections vérifiées, CI verte (2 jobs), aucun défaut | [cycle 2](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01-recette-cycle-2.md) |
-| 2026-12-03 16:50 | P-02 | DEV-1 | Agent dev · ☁️ | (PR #4) | #4 | Livré | Création de ce journal avec l'historique réel ; règle « Journal de suivi » dans CLAUDE.md, PROCESSUS, prompts de session, recette, correction et démarrage | [P-02](docs/rapports/P-02.md) |
+| 2026-12-03 16:30 | P0-01 | RECETTE-2 | Agent de recette · 💻 | `e602493` (rapport `588e746`) | #3 | ACCEPTÉ | Corrections vérifiées, CI verte (2 jobs), aucun défaut | [cycle 2](https://github.com/henribesnard/standard_artisan/blob/session/P0-01-socle/docs/rapports/P0-01-recette-cycle-2.md) |
+| 2026-12-03 16:41 | P-02 | DEV-1 | Agent dev · ☁️ | `10389ef` | #4 | Livré | Création de ce journal avec l'historique réel ; règle « Journal de suivi » dans CLAUDE.md, PROCESSUS, prompts de session, recette, correction et démarrage | [P-02](docs/rapports/P-02.md) |
+| 2026-12-03 16:44 | P-02 | RECETTE-1 | Agent de recette · ☁️ | `10389ef` | #4 | À CORRIGER | 1 majeur : le repli des sessions cloud recréait des conflits et ne disait pas qui reporte les entrées ; 7 mineurs (commit recetté de P0-01 RECETTE-2, heures, droits et cycle N de la recette, ordre annonce/vérification, ambiguïté des deux ROADMAP) | [cycle 1](docs/rapports/P-02-recette-cycle-1.md) |
+| 2026-12-03 16:46 | P-02 | CORR-1 | Agent dev · ☁️ | (ce commit) | #4 | Corrigé | Repli = commentaire « Entrée de suivi » seulement ; réconciliation des entrées sur toutes les PR ; prompt `prompts/SUIVI.md` pour le fondateur ; 7 mineurs corrigés | [P-02](docs/rapports/P-02.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).

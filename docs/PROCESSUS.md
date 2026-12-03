@@ -86,7 +86,9 @@ Les sessions marquées 📱 exigent un essai réel avant fusion. Le rapport de r
 
 [ROADMAP.md](../ROADMAP.md) donne l'état réel du projet à tout instant, alors que le README ne reflète que `main`. Chaque agent y consigne **chaque passe** (`DEV-n`, `RECETTE-n`, `CORR-n`, `BLOCAGE`) par un commit qui ne touche que ce fichier, poussé directement sur `main`. Les fusions faites par le fondateur sont reportées par le premier agent qui démarre ensuite (réconciliation avec les PR). Règle complète et commandes : [CLAUDE.md](../CLAUDE.md), section « Journal de suivi ».
 
-Pourquoi directement sur `main` : un journal écrit dans les branches n'apparaîtrait qu'à la fusion, se contredirait d'une branche à l'autre et créerait des conflits entre sessions parallèles. Un fichier unique, en ajout seul, sur `main`, reste vrai quel que soit l'état des branches. Si `main` est protégée un jour, autoriser cette exception (ou utiliser le repli décrit dans CLAUDE.md).
+Pourquoi directement sur `main` : un journal écrit dans les branches n'apparaîtrait qu'à la fusion, se contredirait d'une branche à l'autre et créerait des conflits entre sessions parallèles. Un fichier unique, en ajout seul, sur `main`, reste vrai quel que soit l'état des branches. Si `main` est protégée un jour, autoriser cette exception.
+
+Les sessions cloud de ce projet ne peuvent pas pousser sur `main` : elles postent leur entrée en commentaire « Entrée de suivi » sur leur PR, sans toucher `ROADMAP.md` dans la branche. Ces entrées sont reportées sur `main` par le premier agent au poste qui démarre, ou par le fondateur avec [prompts/SUIVI.md](../prompts/SUIVI.md) (à lancer au poste après chaque fusion).
 
 ## Statuts du tableau de bord
 

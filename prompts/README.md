@@ -5,6 +5,7 @@
 - [`sessions/`](sessions/) : un fichier par session, de `P0-01` à `P1-14`. Chaque fichier contient une fiche (environnement, clés, dépendances, tâches manuelles), l'objectif, les livrables, les critères d'acceptation, le **prompt à lancer** et les points de **recette spécifique**.
 - [`recette/RECETTE.md`](recette/RECETTE.md) : le prompt de l'agent de recette, commun à toutes les sessions.
 - [`recette/CORRECTION.md`](recette/CORRECTION.md) : le prompt qui relance un agent de développement sur les défauts d'un rapport de recette.
+- [`SUIVI.md`](SUIVI.md) : prompt court de mise à jour du journal `ROADMAP.md` (fusions et entrées des sessions cloud), à lancer au poste après chaque fusion.
 - [`DEMARRAGE_POSTE.md`](DEMARRAGE_POSTE.md) : prérequis du poste local et prompt de démarrage (synchronisation du dépôt, puis exécution du prompt de session).
 
 ## Lancer une session (pas à pas)

@@ -26,8 +26,11 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 [ROADMAP.md](ROADMAP.md), à la racine, est l'état réel du projet en temps réel, **quel que soit l'état des branches et des PR**. Chaque agent (développement, recette, correction) le tient à jour **à chaque passe** :
 
 - **En début de passe** (après la synchronisation) : réconcilier puis annoncer.
-  - Réconcilier : comparer la section « 1. État actuel » aux PR réelles (`gh api "repos/henribesnard/standard_artisan/pulls?state=all&per_page=30"`). Toute PR fusionnée ou fermée absente du journal y est ajoutée (passe `FUSION`, date = `merged_at`, acteur = Fondateur).
-  - Annoncer : passer sa session à « 🚧 En cours » (ou « 🔍 En recette ») dans « Sessions en vol », avec la passe en cours.
+  - Réconcilier : comparer la section « 1. État actuel » aux PR réelles (`gh api "repos/henribesnard/standard_artisan/pulls?state=all&per_page=30"`).
+    - Toute PR fusionnée ou fermée absente du journal y est ajoutée (passe `FUSION`, date = `merged_at`, acteur = Fondateur).
+    - Sur **toutes** les PR, ouvertes comprises, relever les commentaires intitulés « Entrée de suivi » pas encore reportés et les reporter dans le journal, dans l'ordre chronologique (voir le repli ci-dessous). Retirer ensuite la mention « entrées en attente de report » de « État actuel ».
+    - Après une fusion, remplacer les liens vers `blob/<branche>/...` par des liens relatifs (seule modification autorisée d'une ligne existante, avec les fautes de frappe).
+  - Annoncer : **après** avoir vérifié que la session peut démarrer (dépendances, clés), passer sa session à « 🚧 En cours » (ou « 🔍 En recette ») dans « Sessions en vol », avec la passe en cours. Si elle ne peut pas démarrer, écrire une ligne `BLOCAGE` à la place.
 - **En fin de passe** (après le push de la branche et le rapport) : **ajouter une ligne en bas du « Journal des passes »** et mettre à jour « État actuel » (dernière passe, état, prochaine action, qui), « Prêtes à lancer », « Points d'attention ». Une passe = `DEV-n`, `RECETTE-n`, `CORR-n` ou `BLOCAGE`. Chaque cycle de recette KO puis correction donne donc au moins deux lignes : rien n'est écrasé.
 - **Une passe interrompue** (clé manquante, dépendance non fusionnée, erreur git) donne une ligne `BLOCAGE` avec la raison.
 
@@ -43,9 +46,11 @@ git -C ../suivi-roadmap push origin HEAD:main
 git worktree remove ../suivi-roadmap
 ```
 
-Si le push est refusé parce que `main` a avancé : supprimer l'arbre, recommencer depuis `git fetch` et réappliquer **seulement** sa ligne (3 essais au plus). Jamais de `--force`. Si le push sur `main` est interdit à l'environnement (certaines sessions cloud) : committer la même modification de `ROADMAP.md` sur la branche de la session, poster l'entrée en commentaire de la PR sous le titre « Entrée de suivi », et l'écrire dans le rapport ; l'agent suivant qui peut écrire sur `main` la reporte lors de sa réconciliation.
+Si le push est refusé parce que `main` a avancé : supprimer l'arbre, recommencer depuis `git fetch` et réappliquer sa ligne de journal et ses changements de « État actuel » sur la version à jour, sans écraser ceux des autres (3 essais au plus). Jamais de `--force`.
 
-Les sessions ne modifient jamais `ROADMAP.md` dans leur PR, sauf dans ce cas de repli : cela évite les conflits.
+**Repli si le push sur `main` est interdit à l'environnement** (cas des sessions cloud de ce projet) : ne **pas** toucher `ROADMAP.md` dans la branche. Poster l'entrée (ligne de journal + changements de « État actuel ») en commentaire de la PR, sous le titre exact « Entrée de suivi », et la recopier dans le rapport. Pour une passe sans PR (blocage avant toute PR), la donner dans la réponse au fondateur. Le report sur `main` est fait par le premier agent capable d'écrire sur `main` (réconciliation), **ou par le fondateur avec le prompt [prompts/SUIVI.md](prompts/SUIVI.md)**, à lancer au poste après chaque fusion ou au moins une fois par jour de travail.
+
+Les sessions ne modifient jamais `ROADMAP.md` dans leur PR : cela évite les conflits entre sessions parallèles.
 
 ## Invariants produit (à ne jamais enfreindre)
 
