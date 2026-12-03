@@ -15,8 +15,8 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | | |
 | --- | --- |
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
-| **Étape actuelle** | Planification terminée (`P-00`). Quatre sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-01`, `P0-02`, `P0-06`, `P0-07` |
-| **Étape suivante** | Lancer `P0-01` Socle du dépôt et choix techniques (☁️ cloud ou 💻 poste avec le [prompt de démarrage](prompts/DEMARRAGE_POSTE.md), aucune clé), puis `P0-02`, `P0-06`, `P0-07` |
+| **Étape actuelle** | Socle du dépôt posé (`P0-01`). Trois sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-02`, `P0-06`, `P0-07` |
+| **Étape suivante** | Lancer `P0-02` Spécifications fonctionnelles, `P0-06` Kit matrice de renvoi, `P0-07` Kit entretiens (☁️ cloud, aucune clé) |
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
@@ -37,7 +37,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P-00 | [Planification des sessions](docs/ROADMAP.md) | ☁️ | aucune | — | ✅ Fusionnée | #1 |
 | P-01 | [Rapports de fin de session et démarrage au poste](docs/rapports/P-01.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #2 |
 | P-02 | [Journal de suivi commun (ROADMAP.md)](ROADMAP.md) | ☁️ | aucune | P-01 | ✅ Fusionnée | #4 |
-| P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ⏳ Prête | |
+| P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ✅ Fusionnée | #3 |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
 | P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
@@ -71,11 +71,37 @@ Les tâches `H-xx` ne peuvent pas être faites par un agent (téléphone, cartes
 
 ---
 
+## 🚀 Démarrer en local
+
+Prérequis : Python 3.12+, [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+```bash
+# Cloner le dépôt
+git clone https://github.com/henribesnard/standard_artisan.git
+cd standard_artisan
+
+# Installer les dépendances (dev + tous les extras)
+uv sync --all-extras
+
+# Vérifier le format et le lint
+uv run ruff format --check .
+uv run ruff check .
+
+# Vérifier le typage
+uv run mypy src
+
+# Lancer les tests
+uv run pytest
+```
+
+---
+
 ## 📚 Documentation
 
 | Document | Contenu |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | **État réel du projet et journal de toutes les passes** (développement, recette, correction, fusion), tenu par chaque agent |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture technique, schéma du parcours d'un appel, composants |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Plan : phases, portes de passage, enchaînement des sessions, parallélisme |
 | [docs/PROCESSUS.md](docs/PROCESSUS.md) | Cycle d'une session, recette par un agent distinct, règles de fusion, mise à jour du statut |
 | [docs/ENVIRONNEMENTS.md](docs/ENVIRONNEMENTS.md) | Cloud, poste, téléphone ; catalogue des clés API et comptes ; domaines réseau |

@@ -1,0 +1,63 @@
+[project]
+name = "standard-artisan"
+version = "0.1.0"
+description = "Standard téléphonique IA pour artisans du bâtiment"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+license = "LicenseRef-Proprietary"
+dependencies = []
+
+[project.optional-dependencies]
+agent = [
+    "livekit-agents>=1.8,<2",
+    "livekit-plugins-silero>=1.8,<2",
+]
+backoffice = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0",
+    "alembic>=1.14",
+    "asyncpg>=0.30",
+    "jinja2>=3.1",
+]
+bench = []
+providers = [
+    "livekit-plugins-mistralai>=1.8,<2",
+    "livekit-plugins-deepgram>=1.8,<2",
+]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent", "src/core", "src/providers", "src/backoffice", "src/web"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "bench", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["agent", "core", "providers", "backoffice", "web"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests nécessitant des clés API ou des services externes",
+    "urgences: tests des règles d'urgence déterministes (bloquants en CI)",
+]
+addopts = "-m 'not integration'"
