@@ -12,13 +12,11 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-03 16:50 UTC, par l'agent de la session P-02 (passe CORR-2).*
+*Dernière mise à jour : 2026-12-03 20:19 UTC, par le Fondateur (réconciliation au poste).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
-| Session | Branche | PR | Dernière passe | État | Prochaine action | Qui |
-| --- | --- | --- | --- | --- | --- | --- |
-| P-02 Journal de suivi commun (ROADMAP.md) et fusion par l'agent de recette | `claude/project-thread-qrcv38` | #4 | CORR-2 : corrigé (`main` fusionnée dans la branche, conflit README résolu) | 🚧 Corrigée, en attente de RECETTE-3 | Recette cycle 3 par un agent distinct ; fusion par lui si ACCEPTÉ et garde-fous remplis, sinon par le fondateur | Agent de recette (ou fondateur) |
+Aucune.
 
 ### Sessions fusionnées dans `main`
 
@@ -27,6 +25,9 @@ Heures en UTC.
 | P-00 Planification des sessions | #1 | 2026-12-03 14:04 | DEV-1, RECETTE-1 (À CORRIGER), CORR-1, RECETTE-2 (ACCEPTÉ), CORR-2 |
 | P-01 Rapports de fin de session et démarrage au poste | #2 | 2026-12-03 14:26 | DEV-1, RECETTE-1 (ACCEPTÉ avec mineurs), CORR-1 |
 | P0-01 Socle du dépôt et choix techniques | #3 | 2026-12-03 16:44 | DEV-1, RECETTE-1 (À CORRIGER), CORR-1, RECETTE-2 (ACCEPTÉ) |
+| P-02 Journal de suivi commun (ROADMAP.md) et fusion par l'agent de recette | #4 | 2026-12-03 16:54 | DEV-1, RECETTE-1 (À CORRIGER), CORR-1, RECETTE-2 (À CORRIGER), CORR-2, RECETTE-3 (ACCEPTÉ, fusion par l'agent de recette) |
+| P-03 Ordre de réconciliation du journal et droits de la recette | #5 | 2026-12-03 16:58 | DEV-1, RECETTE-1 (ACCEPTÉ), fusion par l'agent de recette |
+| P-04 Dossier .claude ignoré et vérification du dépôt propre | #6 | 2026-12-03 20:18 | DEV-1, RECETTE-1 (ACCEPTÉ, 1 mineur), fusion par l'agent de recette |
 
 ### Prêtes à lancer
 
@@ -43,11 +44,12 @@ Heures en UTC.
 
 ### Points d'attention
 
-- **Sessions cloud : entrées en commentaire.** Elles ne peuvent pas pousser sur `main` et laissent un commentaire « Entrée de suivi » sur leur PR. Lancer [prompts/SUIVI.md](prompts/SUIVI.md) au poste après chaque fusion pour les reporter ici.
+- **Sessions cloud : entrées en commentaire.** Les entrées des PR #4, #5 et #6 ont été reportées. Les prochaines sessions cloud laisseront un commentaire « Entrée de suivi » sur leur PR, à réconcilier après fusion ou au moins une fois par jour de travail.
 
 - **Job CI `tests-urgences` toléré à vide.** P0-01 accepte le code 5 de pytest (aucun test collecté) : `|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`. P1-05 **doit retirer cette tolérance** quand elle ajoute les tests d'urgence, sinon le job ne bloquera jamais (consigne ajoutée dans la fiche P1-05).
 - Les PR #1 et #2 ont été fusionnées par un commit de fusion, pas en squash comme le prévoit [docs/PROCESSUS.md](docs/PROCESSUS.md). Les deux modes conviennent ; le journal ci-dessous fait foi pour l'historique.
 - **Fusion par l'agent de recette** (décision du fondateur du 2026-12-03, introduite par P-02, en vigueur après la fusion de #4) : verdict ACCEPTÉ et garde-fous remplis (CI verte, pas de conflit, tête inchangée, aucune décision ou recette 📱 du fondateur en attente), sinon le fondateur fusionne. Voir [docs/PROCESSUS.md § 5](docs/PROCESSUS.md).
+- **Suite mineure de P-04** : clarifier dans CLAUDE.md étape 0 que les fichiers non suivis non ignorés sont visibles avec `git status --porcelain`, car `--untracked-files=no` ne les affiche pas.
 - Codex (bot de revue GitHub) échoue sur chaque PR, quota atteint. Sans incidence : la recette officielle est celle de l'agent distinct.
 
 ---
@@ -78,5 +80,13 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-03 16:44 | P0-01 | FUSION | Fondateur | `42e2d2b` | #3 | Fusionnée | Ligne ajoutée par réconciliation (P-02 CORR-2) | — |
 | 2026-12-03 16:48 | P-02 | RECETTE-2 | Agent de recette · ☁️ | `238afb4` | #4 | À CORRIGER | 1 majeur : ROADMAP.md n'avait pas la fusion de #3 survenue pendant le cycle (et conflit README) ; 3 mineurs (heure 16:46, repli absent de CORRECTION.md, description de PR) | [cycle 2](docs/rapports/P-02-recette-cycle-2.md) |
 | 2026-12-03 16:50 | P-02 | CORR-2 | Agent dev · ☁️ | `4a94835` | #4 | Corrigé | `main` fusionnée (conflit README résolu), FUSION P0-01, liens relatifs, heures, repli dans CORRECTION.md ; **nouvelle règle : l'agent de recette fusionne au verdict ACCEPTÉ avec garde-fous** (RECETTE, PROCESSUS, CLAUDE, démarrage, H-14, modèle de PR) | [P-02](docs/rapports/P-02.md) |
+| 2026-12-03 16:53 | P-02 | RECETTE-3 | Agent de recette · ☁️ | `2a5b77e` (rapport `ec09e01`) | #4 | ACCEPTÉ | 0 bloquant, 0 majeur, 2 mineurs : ordre réconciliation/entrées et acteur de FUSION (CLAUDE.md:30), « seul fichier » dans PROCESSUS.md:64. Corrections du cycle 2 vérifiées. Règle de fusion par la recette cohérente partout | [cycle 3](docs/rapports/P-02-recette-cycle-3.md) |
+| 2026-12-03 16:54 | P-02 | FUSION | Agent de recette · ☁️ | `1a72865` | #4 | Fusionnée | Garde-fous remplis : CI verte sur `ec09e01` (2/2 success), `mergeable` clean, tête = rapport de recette, aucune décision du fondateur en attente. `merged_at` 2026-12-03T16:54:42Z | — |
+| 2026-12-03 16:57 | P-03 | DEV-1 | Agent dev · ☁️ | `8904f4f` | #5 | Livré | Mineurs m1 et m2 de P-02 RECETTE-3 : réconciliation dans l'ordre (entrées de suivi d'abord, fusions encore absentes ensuite, jamais deux lignes FUSION) ; droits de la recette au § 4 de PROCESSUS ; attente de la CI avant fusion (RECETTE étape 14) | [P-03](docs/rapports/P-03.md) |
+| 2026-12-03 16:58 | P-03 | RECETTE-1 | Agent de recette · ☁️ | `8904f4f` (rapport `99ca740`) | #5 | ACCEPTÉ | m1, m2 et la remarque CI vérifiés ; 0 bloquant, 0 majeur, 0 mineur ; CI verte (2 jobs) | [cycle 1](docs/rapports/P-03-recette-cycle-1.md) |
+| 2026-12-03 16:58 | P-03 | FUSION | Agent de recette · ☁️ | `8710840` | #5 | Fusionnée | Garde-fous remplis : ACCEPTÉ, CI verte sur `99ca740`, `mergeable` clean, tête = commit du rapport, rien en attente du fondateur | — |
+| 2026-12-03 20:16 | P-04 | DEV-1 | Agent dev · ☁️ | `b22818e` | #6 | Livré | `.claude/` ignoré ; la synchronisation (CLAUDE.md étape 0, SUIVI.md, DEMARRAGE_POSTE.md) ne bloque plus que sur une modification d'un fichier suivi (`git status --porcelain --untracked-files=no`) | [P-04](docs/rapports/P-04.md) |
+| 2026-12-03 20:17 | P-04 | RECETTE-1 | Agent de recette · ☁️ | `b22818e` (rapport `02bf4b8`) | #6 | ACCEPTÉ | 0 bloquant, 0 majeur, 1 mineur (CLAUDE.md:11 demande de signaler les non-suivis non ignorés, que `-uno` ne montre pas) ; comportement git vérifié, CI verte | [cycle 1](docs/rapports/P-04-recette-cycle-1.md) |
+| 2026-12-03 20:18 | P-04 | FUSION | Agent de recette · ☁️ | `d2cb7d3` | #6 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `02bf4b8`, mergeable clean, tête = rapport de recette, rien en attente du fondateur | — |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
