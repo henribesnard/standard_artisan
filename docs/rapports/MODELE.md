@@ -14,7 +14,7 @@ Règles : en français, factuel, sans secret ni donnée personnelle. Tout résul
 | **Environnement** | ☁️ / 💻 / 📱 (préciser : session cloud, poste du fondateur, Remote Control) |
 | **Clés utilisées** | noms des variables seulement, ou « aucune » |
 | **Branche / PR** | `session/<ID>-<slug>` · #<numéro> |
-| **Commit de fin** | `<sha court>` |
+| **Dernier commit de travail** | `<sha court>` (avant le commit du rapport) |
 
 ## Résumé
 Trois à cinq phrases : ce qui a été fait et ce que cela change pour le projet.

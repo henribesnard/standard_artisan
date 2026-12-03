@@ -16,18 +16,20 @@ Clés API : seulement celles indiquées dans la fiche de la session, dans un fic
 
 ## Prompt de démarrage (générique)
 
-Ouvrir Claude Code dans le dossier parent où le dépôt est (ou sera) cloné, remplacer `<ID>` par l'identifiant de la session (par exemple `P0-01`), puis coller :
+Ouvrir Claude Code dans le dossier parent où le dépôt est (ou sera) cloné (après le premier clonage, on peut aussi l'ouvrir directement dans `standard_artisan/` : CLAUDE.md est alors chargé d'office), remplacer `<ID>` par l'identifiant de la session (par exemple `P0-01`), puis coller :
 
 ```text
 Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 
-1. Synchronise le dépôt :
+1. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+2. Synchronise le dépôt :
    - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
    - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
-2. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+   Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
+   Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
 3. Affiche la section « Où en est-on ? » du README et la ligne de la session <ID> du tableau de bord. Si <ID> n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
 4. Ouvre prompts/sessions/<ID>-*.md. Vérifie que l'environnement de la fiche autorise le poste local (💻 ou ☁️), et que les clés listées sont présentes dans .env (sans jamais afficher leur valeur).
-5. Exécute ensuite le bloc « Prompt à lancer » de ce fichier comme si je te l'avais collé, jusqu'au bout, y compris le rapport de fin de session dans docs/rapports/<ID>.md, le push de la branche et l'ouverture de la PR vers main avec gh. Ne fusionne pas.
+5. Exécute ensuite le bloc « Prompt à lancer » de ce fichier comme si je te l'avais collé (s'il y a deux blocs ☁️ puis 💻, exécute le bloc 💻 sur la branche de la PR déjà ouverte : git checkout <branche> puis git pull --ff-only), jusqu'au bout, y compris le rapport de fin de session dans docs/rapports/<ID>.md, le push de la branche et l'ouverture de la PR vers main avec gh. Ne fusionne pas.
 ```
 
 ## Prompt prêt à coller pour P0-01
@@ -35,10 +37,12 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 ```text
 Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 
-1. Synchronise le dépôt :
+1. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+2. Synchronise le dépôt :
    - si le dossier standard_artisan n'existe pas : git clone https://github.com/henribesnard/standard_artisan.git puis cd standard_artisan ;
    - sinon : cd standard_artisan, vérifie avec git status qu'il n'y a pas de modification locale non commitée (s'il y en a, arrête-toi et montre-les-moi), puis git fetch origin, git checkout main, git pull --ff-only.
-2. Vérifie les outils : git, gh (gh auth status doit montrer un compte connecté), uv. S'il en manque un, arrête-toi et dis-moi exactement quoi installer.
+   Si une commande git échoue (pull refusé, branche divergente), arrête-toi et montre-moi l'erreur : jamais de reset, de --force ni de réécriture d'historique.
+   Lis ensuite CLAUDE.md à la racine du dépôt : ses règles s'appliquent à toute la suite.
 3. Affiche la section « Où en est-on ? » du README et la ligne P0-01 du tableau de bord. Si P0-01 n'est pas « ⏳ Prête », arrête-toi et dis-moi ce qui manque.
 4. Ouvre prompts/sessions/P0-01-socle-depot.md. Cette session ne demande aucune clé API.
 5. Crée la branche session/P0-01-socle depuis main, puis exécute le bloc « Prompt à lancer » de ce fichier jusqu'au bout : ADR-0001, socle, CI, docs/ARCHITECTURE.md, lint et tests verts, rapport de fin de session docs/rapports/P0-01.md (modèle docs/rapports/MODELE.md), README à jour tel qu'il sera après fusion, push de la branche et PR vers main avec gh. Ne fusionne pas.
@@ -47,4 +51,4 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local.
 
 ## Recette au poste
 
-La recette peut aussi se faire au poste, dans une **nouvelle** conversation Claude Code (jamais celle du développeur) : utiliser le même prompt de démarrage pour synchroniser le dépôt, puis coller le prompt de [recette/RECETTE.md](recette/RECETTE.md) avec le numéro de la PR.
+La recette peut aussi se faire au poste, dans une **nouvelle** conversation Claude Code (jamais celle du développeur) : utiliser **seulement les étapes 1 et 2** du prompt de démarrage pour synchroniser le dépôt, puis coller le prompt de [recette/RECETTE.md](recette/RECETTE.md) avec le numéro de la PR.

@@ -8,6 +8,7 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 
 ## Avant de commencer
 
+0. **Synchronise ta copie locale** avant toute lecture : `git status` (s'il reste des modifications non commitées, arrête-toi et signale-les), puis `git fetch origin`, puis `git checkout main && git pull --ff-only` pour une nouvelle session, ou `git checkout <branche> && git pull --ff-only` pour reprendre une branche existante (partie 💻 d'une session, correction, recette). Si le pull échoue, arrête-toi : jamais de `reset`, de `--force` ni de réécriture d'historique. Voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md).
 1. Lis [README.md](README.md) (section « Où en est-on ? ») pour connaître l'étape actuelle.
 2. Lis le fichier de ta session dans [`prompts/sessions/`](prompts/sessions/) en entier.
 3. Lis [docs/PROCESSUS.md](docs/PROCESSUS.md) et les ADR de [docs/decisions/](docs/decisions/) qui concernent ton travail.
@@ -15,7 +16,6 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 
 ## Pendant la session
 
-- Commence toujours par synchroniser ta copie locale : `git fetch origin && git checkout main && git pull --ff-only` (voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md)).
 - Travaille sur une branche dédiée `session/<ID>-<slug>` (ou la branche imposée par l'environnement). Jamais de commit direct sur `main`.
 - Reste dans le périmètre de ta session. Ce qui dépasse va dans la section « Suites proposées » de ton rapport.
 - Toute décision technique structurante est consignée dans un ADR (`docs/decisions/ADR-XXXX-titre.md`, modèle dans [docs/decisions/README.md](docs/decisions/README.md)).

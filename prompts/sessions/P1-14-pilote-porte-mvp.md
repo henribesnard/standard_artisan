@@ -46,7 +46,7 @@ Tu exécutes la session P1-14 — Pilote 10 artisans et revue de la porte MVP.
 3. Si c'est le premier lancement : rédige mise-en-service.md et suivi.md, et ouvre la PR.
    Sinon : demande-moi l'export CSV anonymisé de la semaine, rédige docs/resultats/pilote/semaine-N.md et ouvre la PR de la semaine.
 4. Quand j'indique que le pilote est terminé : rédige docs/portes/PORTE-MVP.md et la proposition de phase 2 dans docs/ROADMAP.md.
-5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-14-<objet>.md` (une PR par semaine : `-semaine-N`, puis `-porte-mvp`), au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion, PR vers main, sans fusionner.
+5. Termine selon CLAUDE.md « Fin de session » : rédige et committe le rapport de fin de session `docs/rapports/P1-14-<objet>.md` (`-mise-en-service` pour la première PR, puis une PR par semaine `-semaine-N`, puis `-porte-mvp` ; la recette nomme le sien `P1-14-<objet>-recette-cycle-<N>.md`), au format de docs/rapports/MODELE.md, README à jour tel qu'il sera après fusion, PR vers main, sans fusionner.
 ```
 
 ## Recette spécifique

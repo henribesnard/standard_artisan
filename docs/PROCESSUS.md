@@ -24,7 +24,7 @@ sequenceDiagram
   D->>F: PR vers main + rapport de session (README mis à jour)
   F->>R: Lance RECETTE.md avec le numéro de PR
   R->>R: Lit, exécute, vérifie critères et invariants
-  R->>F: Rapport de recette en commentaire de PR : ACCEPTÉ / À CORRIGER / REFUSÉ
+  R->>F: Rapport de recette poussé dans docs/rapports/ et en commentaire de PR : ACCEPTÉ / À CORRIGER / REFUSÉ
   alt À CORRIGER
     F->>D: Lance CORRECTION.md avec le lien du rapport
     D->>F: Commits de correction sur la même PR
