@@ -1,0 +1,86 @@
+# Standard artisan
+
+Standard téléphonique IA pour artisans du bâtiment : quand l'artisan ne décroche pas, l'appel est renvoyé vers un numéro 09 de la plateforme. Un agent vocal s'annonce comme assistant virtuel, détecte les urgences par règles fixes, qualifie la demande (travaux, adresse vérifiée, créneau), pose un rendez-vous de devis et envoie une fiche à l'artisan.
+
+Le dossier de référence est l'[étude avant développement](docs/etude/etude-avant-developpement.md).
+
+> **Ce dépôt est piloté par sessions d'agents.** Chaque session a un fichier de prompt dans [`prompts/sessions/`](prompts/sessions/), produit une pull request, et n'est fusionnée qu'après une **recette par un agent distinct** ([processus](docs/PROCESSUS.md)).
+
+---
+
+## 📍 Où en est-on ?
+
+| | |
+| --- | --- |
+| **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
+| **Étape actuelle** | Planification terminée (`P-00`). Quatre sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-01`, `P0-02`, `P0-06`, `P0-07` |
+| **Étape suivante** | Lancer `P0-01` Socle du dépôt et choix techniques (☁️ cloud, aucune clé), puis `P0-02`, `P0-06`, `P0-07` |
+| **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram |
+| **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
+
+**Comment reprendre le travail :** prends la première session « ⏳ Prête » du tableau ci-dessous, ouvre son fichier, vérifie l'environnement et les clés demandés, puis colle le bloc « Prompt à lancer » dans une nouvelle session d'agent. Le détail est dans [`prompts/README.md`](prompts/README.md).
+
+---
+
+## 🗺️ Tableau de bord des sessions
+
+Légende des statuts : ✅ Fusionnée · 🔍 En recette · 🚧 En cours · ⏳ Prête (dépendances satisfaites) · 🔒 Bloquée (attend une session ou une tâche manuelle) · ⬜ À venir
+
+Légende des environnements : ☁️ session cloud · 💻 poste local du fondateur · 📱 téléphone réel · 👤 action humaine. Voir [ENVIRONNEMENTS.md](docs/ENVIRONNEMENTS.md).
+
+### Phase 0 — Tests de risque (S1-S3)
+
+| ID | Session | Env. | Clés / comptes | Dépend de | Statut | PR |
+| --- | --- | --- | --- | --- | --- | --- |
+| P-00 | [Planification des sessions](docs/ROADMAP.md) | ☁️ | aucune | — | ✅ Fusionnée | #1 |
+| P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
+| P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (facultatif) | P0-01, P0-03 | ⬜ À venir | |
+| P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-04 | ⬜ À venir | |
+| P0-06 | [Kit de la matrice de renvoi d'appel](prompts/sessions/P0-06-kit-matrice-renvoi.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P0-07 | [Kit entretiens artisans et partenariats éditeurs](prompts/sessions/P0-07-kit-entretiens-partenariats.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P0-08 | [Revue de la porte 0](prompts/sessions/P0-08-revue-porte-0.md) | ☁️ | aucune | P0-05, P0-06, P0-07, H-02, H-05, H-06, H-07 | ⬜ À venir | |
+
+### Phase 1 — MVP (S4-S10)
+
+| ID | Session | Env. | Clés / comptes | Dépend de | Statut | PR |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1-01 | [Infrastructure VPS (LiveKit, SIP, Postgres)](prompts/sessions/P1-01-infrastructure-vps.md) | ☁️ puis 💻 | accès SSH VPS, DNS | P0-08, H-09 | ⬜ À venir | |
+| P1-02 | [Raccordement du trunk SIP et agent écho](prompts/sessions/P1-02-trunk-sip-agent-echo.md) | 💻 + 📱 | trunk SIP, LiveKit | P1-01, H-02 | ⬜ À venir | |
+| P1-03 | [Back-office : données, API, rétention](prompts/sessions/P1-03-back-office-donnees-api.md) | ☁️ | aucune | P0-08 | ⬜ À venir | |
+| P1-04 | [Pipeline vocal multi-fournisseurs et latence](prompts/sessions/P1-04-pipeline-vocal.md) | ☁️ puis 💻 + 📱 | Mistral, STT retenu, LiveKit | P1-02, P0-05 | ⬜ À venir | |
+| P1-05 | [Règles d'urgence déterministes](prompts/sessions/P1-05-urgences.md) | ☁️ | aucune (Brevo en option) | P1-04, P0-02 | ⬜ À venir | |
+| P1-06 | [Qualification, adresse BAN et fiche](prompts/sessions/P1-06-qualification-fiche.md) | ☁️ | Mistral | P1-03, P1-04 | ⬜ À venir | |
+| P1-07 | [Agenda : Google et créneaux types](prompts/sessions/P1-07-agenda.md) | ☁️ puis 💻 | Google OAuth | P1-03 | ⬜ À venir | |
+| P1-08 | [SMS, e-mail et sortie universelle](prompts/sessions/P1-08-sms-email-exports.md) | ☁️ | Brevo | P1-03, P0-08, H-10 | ⬜ À venir | |
+| P1-09 | [Page d'envoi de photos](prompts/sessions/P1-09-page-photos.md) | ☁️ | aucune | P1-03, P1-08 | ⬜ À venir | |
+| P1-10 | [Application web de l'artisan](prompts/sessions/P1-10-application-web.md) | ☁️ | aucune | P1-03, P1-07 | ⬜ À venir | |
+| P1-11 | [Assistant d'activation du renvoi et messagerie de secours](prompts/sessions/P1-11-assistant-renvoi.md) | ☁️ puis 📱 | trunk SIP | P1-10, P0-08 | ⬜ À venir | |
+| P1-12 | [Observabilité, indicateurs et anti-fraude](prompts/sessions/P1-12-observabilite-kpi.md) | ☁️ | aucune | P1-06 | ⬜ À venir | |
+| P1-13 | [Recette bout en bout et mise en production pilote](prompts/sessions/P1-13-recette-e2e-production.md) | 💻 + 📱 | toutes | P1-05 à P1-12, H-08, H-12 | ⬜ À venir | |
+| P1-14 | [Pilote 10 artisans et revue de la porte MVP](prompts/sessions/P1-14-pilote-porte-mvp.md) | ☁️ + 👤 | aucune | P1-13, H-06 | ⬜ À venir | |
+
+### Tâches manuelles du fondateur
+
+Les tâches `H-xx` ne peuvent pas être faites par un agent (téléphone, cartes SIM, entretiens, achats, signatures). Liste complète, ordre et statut : [docs/TACHES_MANUELLES.md](docs/TACHES_MANUELLES.md).
+
+---
+
+## 📚 Documentation
+
+| Document | Contenu |
+| --- | --- |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Phases, portes de passage, enchaînement des sessions, parallélisme |
+| [docs/PROCESSUS.md](docs/PROCESSUS.md) | Cycle d'une session, recette par un agent distinct, règles de fusion, mise à jour du statut |
+| [docs/ENVIRONNEMENTS.md](docs/ENVIRONNEMENTS.md) | Cloud, poste, téléphone ; catalogue des clés API et comptes ; domaines réseau |
+| [docs/TACHES_MANUELLES.md](docs/TACHES_MANUELLES.md) | Ce que le fondateur doit faire lui-même, et quand |
+| [docs/decisions/](docs/decisions/) | Décisions d'architecture (ADR) |
+| [docs/portes/](docs/portes/) | Comptes rendus des portes de passage (GO / NO GO) |
+| [docs/resultats/](docs/resultats/) | Résultats des tests terrain (renvoi, entretiens, banc STT) |
+| [prompts/](prompts/) | Un prompt par session d'agent, plus le prompt de recette |
+| [CLAUDE.md](CLAUDE.md) | Règles permanentes lues par chaque agent |
+
+## 🔐 Règle absolue
+
+Aucun secret (clé API, mot de passe SIP, jeton OAuth, clé SSH) n'est jamais commité. Les secrets vont dans les paramètres de l'environnement cloud ou dans un `.env` local non versionné. Voir [`.env.example`](.env.example).

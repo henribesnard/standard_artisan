@@ -1,0 +1,112 @@
+# Processus : session, recette, fusion
+
+Ce document décrit comment une session d'agent passe de « Prête » à « Fusionnée ». Il s'applique à toutes les sessions, y compris celles de documentation.
+
+## Les rôles
+
+| Rôle | Qui | Fait | Ne fait pas |
+| --- | --- | --- | --- |
+| **Agent de développement** | Une session d'agent lancée avec le prompt de la session | Produit les livrables sur une branche, ouvre la PR avec le rapport de session | Ne fusionne pas, ne se recette pas lui-même |
+| **Agent de recette** | Une **autre** session d'agent, neuve, sans le contexte du développeur, lancée avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) | Vérifie la PR, exécute les tests, poste un rapport avec un verdict | Ne modifie pas le code de la PR, ne fusionne pas |
+| **Fondateur** | Besnard | Lance les sessions, fait les tâches `H-xx`, la recette téléphonique, et **fusionne** après un verdict ACCEPTÉ | — |
+
+L'indépendance de la recette est le point clé : l'agent de recette part d'un contexte vide, lit seulement le dépôt, la PR et le fichier de session. Il ne fait pas confiance au rapport du développeur, il le vérifie.
+
+## Le cycle d'une session
+
+```mermaid
+sequenceDiagram
+  participant F as Fondateur
+  participant D as Agent de développement
+  participant R as Agent de recette
+  F->>D: Lance le prompt de la session (env. + clés prêts)
+  D->>D: Branche session/ID-slug, travail, tests
+  D->>F: PR vers main + rapport de session (README mis à jour)
+  F->>R: Lance RECETTE.md avec le numéro de PR
+  R->>R: Lit, exécute, vérifie critères et invariants
+  R->>F: Rapport de recette en commentaire de PR : ACCEPTÉ / À CORRIGER / REFUSÉ
+  alt À CORRIGER
+    F->>D: Lance CORRECTION.md avec le lien du rapport
+    D->>F: Commits de correction sur la même PR
+    F->>R: Nouvelle recette (session neuve)
+  end
+  F->>F: Recette manuelle si la session l'exige (📱)
+  F->>F: Fusion (squash) dans main
+```
+
+### 1. Préparer (fondateur)
+
+- La session est « ⏳ Prête » dans le README : toutes ses dépendances sont fusionnées.
+- L'environnement indiqué existe (voir [ENVIRONNEMENTS.md](ENVIRONNEMENTS.md)) et les clés listées sont configurées.
+- Les tâches manuelles prérequises (`H-xx`) sont faites.
+
+### 2. Développer (agent de développement)
+
+- Lancer une nouvelle session d'agent et coller le bloc « Prompt à lancer » du fichier de session.
+- Branche : `session/<ID>-<slug>`, par exemple `session/P1-05-urgences`. Si l'environnement impose un autre nom de branche, l'utiliser et l'indiquer dans la PR.
+- Commits en français, petits et lisibles.
+- La PR suit [le modèle](../.github/pull_request_template.md) : objectif, livrables, comment vérifier, critères d'acceptation cochés, écarts, suites proposées.
+- Le README est mis à jour **tel qu'il sera après fusion** (la PR fusionnée rend le README vrai).
+
+### 3. Recetter (agent de recette)
+
+Lancer une **nouvelle** session d'agent (jamais celle du développeur) avec [prompts/recette/RECETTE.md](../prompts/recette/RECETTE.md) et le numéro de PR. L'agent de recette :
+
+1. lit le fichier de session, ses critères d'acceptation et sa section « Recette spécifique » ;
+2. récupère la branche, installe, exécute **tous** les tests et la CI en local ;
+3. vérifie chaque critère d'acceptation avec une preuve (commande, sortie, extrait de fichier) ;
+4. vérifie les invariants de [CLAUDE.md](../CLAUDE.md), l'absence de secret et de donnée personnelle, et la mise à jour du README ;
+5. liste ce qui exige une **recette manuelle** du fondateur (téléphone, compte réel) ;
+6. poste le rapport en commentaire de la PR avec un verdict.
+
+### Verdicts
+
+| Verdict | Signification | Suite |
+| --- | --- | --- |
+| **ACCEPTÉ** | Tous les critères sont prouvés, aucun défaut bloquant | Recette manuelle éventuelle, puis fusion par le fondateur |
+| **À CORRIGER** | Défauts bloquants identifiés et corrigeables dans le périmètre | [CORRECTION.md](../prompts/recette/CORRECTION.md), puis nouvelle recette |
+| **REFUSÉ** | Hors périmètre, approche à revoir, ou risque sur un invariant | Le fondateur décide : relancer la session, la scinder ou revoir le plan |
+
+Les défauts sont classés **bloquant** (empêche la fusion), **majeur** (à corriger dans la PR sauf accord explicite du fondateur), **mineur** (peut devenir une suite proposée).
+
+**Limite :** après 3 cycles « À CORRIGER » sur la même PR, l'agent de recette passe le verdict à REFUSÉ et le fondateur tranche.
+
+### 4. Recette manuelle (fondateur)
+
+Les sessions marquées 📱 exigent un essai réel avant fusion. Le rapport de recette fournit la liste à cocher. Le fondateur coche dans la PR et ajoute ses observations.
+
+### 5. Fusionner (fondateur)
+
+- Condition : dernier rapport de recette ACCEPTÉ, recette manuelle cochée si exigée, CI verte.
+- Fusion en **squash** vers `main`, titre `[ID] Titre de la session`.
+- Après la fusion, rien d'autre à faire : le README est déjà à jour. Si une autre PR a été fusionnée entre-temps et que le tableau est en conflit, le fondateur résout en gardant les deux statuts.
+
+## Statuts du tableau de bord
+
+| Statut | Qui le pose | Quand |
+| --- | --- | --- |
+| ⬜ À venir | Planification | Dépendances non satisfaites |
+| ⏳ Prête | PR qui fusionne la dernière dépendance | Toutes les dépendances sont fusionnées |
+| 🔒 Bloquée | PR qui constate le blocage | Attend une tâche `H-xx` ou une décision |
+| 🚧 En cours / 🔍 En recette | Facultatif (changement hors PR possible directement par le fondateur) | Pendant le travail |
+| ✅ Fusionnée | La PR de la session elle-même | Devient vrai au moment de la fusion |
+
+## Tests et qualité attendus
+
+- Python : `ruff` (lint et format), `pytest`, typage `mypy` sur les modules métier. Décidé dans ADR-0001 (P0-01).
+- Les règles d'urgence ont une suite de tests **bloquante** en CI : aucune fusion si elle échoue.
+- Les appels aux API externes sont isolés derrière des interfaces ; les tests unitaires utilisent des doubles. Les tests d'intégration réels sont marqués et lancés seulement quand les clés sont présentes.
+- Un résultat obtenu avec des doubles n'est **jamais** présenté comme une mesure réelle.
+
+## Décisions d'architecture (ADR)
+
+Toute décision structurante (fournisseur, schéma, protocole) est un fichier `docs/decisions/ADR-XXXX-titre.md`. Les ADR prévus :
+
+| ADR | Sujet | Session |
+| --- | --- | --- |
+| ADR-0001 | Stack et organisation du code | P0-01 |
+| ADR-0002 | Fournisseur de transcription (STT) | P0-05 |
+| ADR-0003 | Opérateur du numéro 09 et trunk SIP | P0-08 |
+| ADR-0004 | Canal SMS et réponses clients | P0-08 |
+| ADR-0005 | Hébergement LiveKit (VPS ou Cloud) | P1-01 |
+| ADR-0006 | Synthèse vocale et voix française | P1-04 |

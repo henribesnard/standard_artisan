@@ -1,0 +1,29 @@
+# Secrets : ne jamais versionner
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials*.json
+token*.json
+
+# Données personnelles et audio (corpus, entretiens) : rester hors du dépôt
+corpus/
+data/
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.m4a
+
+# Outils
+__pycache__/
+.venv/
+node_modules/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.DS_Store
