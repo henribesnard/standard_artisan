@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Lint, format, typage, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Installer Python 3.12
+        run: uv python install 3.12
+
+      - name: Installer les dépendances
+        run: uv sync --all-extras
+
+      - name: Vérifier le format (ruff format)
+        run: uv run ruff format --check .
+
+      - name: Vérifier le lint (ruff check)
+        run: uv run ruff check .
+
+      - name: Vérifier le typage (mypy)
+        run: uv run mypy src
+
+      - name: Lancer les tests
+        run: uv run pytest
+
+  tests-urgences:
+    name: Tests des règles d'urgence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+
+      - name: Installer Python 3.12
+        run: uv python install 3.12
+
+      - name: Installer les dépendances
+        run: uv sync --all-extras
+
+      - name: Lancer les tests d'urgence
+        # Code 5 = aucun test collecté : accepté tant qu'aucun test n'est marqué "urgences".
+        # Ce job deviendra réellement bloquant en P1-05 quand les règles d'urgence seront codées.
+        run: uv run pytest -m urgences --no-header -q || [ $? -eq 5 ]
