@@ -12,7 +12,7 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-03 20:43 UTC, par l'agent dev P0-07 · 💻 (annonce DEV-1).*
+*Dernière mise à jour : 2026-12-03 20:47 UTC, par l'agent dev P0-06 · 💻 (annonce DEV-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
@@ -20,6 +20,7 @@ Heures en UTC.
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 DEV-1 | Rédaction des 8 livrables dans `docs/specs/` |
 | P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 DEV-1 | Rédaction des 6 livrables dans `docs/entretiens/` et `docs/partenariats/` |
+| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 | Recherche web + rédaction des 5 livrables dans `docs/renvoi/` et `docs/resultats/` |
 
 ### Sessions fusionnées dans `main`
 
@@ -34,7 +35,7 @@ Heures en UTC.
 
 ### Prêtes à lancer
 
-`P0-06` (☁️, aucune clé). `P0-04` sera prête quand P0-01 **et** P0-03 seront fusionnées (les deux sont fusionnées : `P0-04` est donc prête aussi).
+`P0-04` sera prête quand P0-01 **et** P0-03 seront fusionnées (les deux sont fusionnées : `P0-04` est donc prête aussi).
 
 ### Tâches du fondateur en attente
 
