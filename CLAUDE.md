@@ -8,7 +8,7 @@ Toute la documentation, les messages de commit, les PR et les rapports de recett
 
 ## Avant de commencer
 
-0. **Synchronise ta copie locale** avant toute lecture : `git status` (s'il reste des modifications non commitées, arrête-toi et signale-les), puis `git fetch origin`, puis `git checkout main && git pull --ff-only` pour une nouvelle session, ou `git checkout <branche> && git pull --ff-only` pour reprendre une branche existante (partie 💻 d'une session, correction, recette). Si le pull échoue, arrête-toi : jamais de `reset`, de `--force` ni de réécriture d'historique. Voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md).
+0. **Synchronise ta copie locale** avant toute lecture : `git status --porcelain --untracked-files=no` (s'il reste des modifications non commitées de fichiers **suivis**, arrête-toi et signale-les ; les fichiers non suivis, comme le dossier `.claude/` de Claude Code, ne bloquent pas : signale-les seulement s'ils ne sont pas ignorés), puis `git fetch origin`, puis `git checkout main && git pull --ff-only` pour une nouvelle session, ou `git checkout <branche> && git pull --ff-only` pour reprendre une branche existante (partie 💻 d'une session, correction, recette). Si le pull échoue, arrête-toi : jamais de `reset`, de `--force` ni de réécriture d'historique. Voir [prompts/DEMARRAGE_POSTE.md](prompts/DEMARRAGE_POSTE.md).
 1. Lis [ROADMAP.md](ROADMAP.md) (état réel, journal des passes) puis [README.md](README.md) (état de `main`), et applique « Journal de suivi » ci-dessous : réconciliation, puis annonce de ta passe.
 2. Lis le fichier de ta session dans [`prompts/sessions/`](prompts/sessions/) en entier.
 3. Lis [docs/PROCESSUS.md](docs/PROCESSUS.md) et les ADR de [docs/decisions/](docs/decisions/) qui concernent ton travail.
