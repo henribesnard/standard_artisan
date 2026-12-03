@@ -22,7 +22,7 @@ Rédiger le compte rendu de la porte 0 avec une proposition GO / NO GO, les ADR 
 
 ## Livrables
 
-1. `docs/portes/PORTE-0.md` : pour chaque critère (adresses < 10 % après BAN, renvoi ≥ 3/4 opérateurs, besoin confirmé, pilotes) : mesure, source (fichier de résultats), atteint ou non ; risques résiduels ; **proposition** GO / GO sous conditions / NO GO ; plan B en cas de NO GO ; case « Décision du fondateur » laissée vide.
+1. `docs/portes/PORTE-0.md` : pour chaque critère (adresses < 10 % après BAN, renvoi ≥ 3/4 opérateurs ; et, en critères complémentaires proposés par la planification et à valider par le fondateur, besoin confirmé et pilotes) : mesure, source (fichier de résultats), atteint ou non ; risques résiduels ; **proposition** GO / GO sous conditions / NO GO ; plan B en cas de NO GO ; case « Décision du fondateur » laissée vide.
 2. `docs/decisions/ADR-0003-operateur-sip.md` : OVHcloud ou Twilio (ou Telnyx), sur la base de H-02, du MAN, du coût et des retours de la matrice.
 3. `docs/decisions/ADR-0004-canal-sms.md` : expéditeur alphanumérique (sans réponse) et canal de réponse (numéro 09, WhatsApp ou lien), selon les entretiens et les règles AF2M.
 4. Ajustement de `docs/ROADMAP.md` et des fichiers `prompts/sessions/P1-*.md` si les résultats l'exigent (par exemple : fournisseur STT retenu inscrit dans P1-04, Outlook retiré ou ajouté dans P1-07 selon la part d'agendas numériques). Chaque modification est listée dans la PR.

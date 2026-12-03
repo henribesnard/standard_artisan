@@ -68,7 +68,7 @@ flowchart TD
   P113 --> P114{{P1-14 Pilote + porte MVP}}
 ```
 
-Le calendrier indique la semaine visée, pas un lancement simultané. Deux sessions ne tournent **en parallèle** que si aucune ne dépend de l'autre (graphe ci-dessus) **et** si leurs périmètres de fichiers sont disjoints. Exemples sûrs : P0-01, P0-02, P0-06 et P0-07 en S1 ; P1-01 et P1-03 en S4. Sinon, on enchaîne dans l'ordre des dépendances.
+Le calendrier indique la semaine visée, pas un lancement simultané. Deux sessions ne tournent **en parallèle** que si aucune ne dépend de l'autre (graphe ci-dessus) **et** si leurs périmètres de fichiers sont disjoints, hors `README.md` et `docs/TACHES_MANUELLES.md` (les conflits de statut dans ces deux fichiers se résolvent à la fusion en gardant les deux mises à jour). Exemples sûrs : P0-01, P0-02, P0-06 et P0-07 en S1 ; P1-01 et P1-03 en S4. Sinon, on enchaîne dans l'ordre des dépendances.
 
 ## Phase 0 — Tests de risque (S1-S3)
 
