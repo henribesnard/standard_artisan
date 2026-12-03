@@ -12,7 +12,7 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-03 16:52 UTC, par l'agent de la session P-02 (passe CORR-2).*
+*Dernière mise à jour : 2026-12-03 16:50 UTC, par l'agent de la session P-02 (passe CORR-2).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
@@ -77,6 +77,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-03 16:45 | P-02 | CORR-1 | Agent dev · ☁️ | `238afb4` | #4 | Corrigé | Repli = commentaire « Entrée de suivi » seulement ; réconciliation des entrées sur toutes les PR ; prompt `prompts/SUIVI.md` pour le fondateur ; 7 mineurs corrigés | [P-02](docs/rapports/P-02.md) |
 | 2026-12-03 16:44 | P0-01 | FUSION | Fondateur | `42e2d2b` | #3 | Fusionnée | Ligne ajoutée par réconciliation (P-02 CORR-2) | — |
 | 2026-12-03 16:48 | P-02 | RECETTE-2 | Agent de recette · ☁️ | `238afb4` | #4 | À CORRIGER | 1 majeur : ROADMAP.md n'avait pas la fusion de #3 survenue pendant le cycle (et conflit README) ; 3 mineurs (heure 16:46, repli absent de CORRECTION.md, description de PR) | [cycle 2](docs/rapports/P-02-recette-cycle-2.md) |
-| 2026-12-03 16:52 | P-02 | CORR-2 | Agent dev · ☁️ | (ce commit) | #4 | Corrigé | `main` fusionnée (conflit README résolu), FUSION P0-01, liens relatifs, heures, repli dans CORRECTION.md ; **nouvelle règle : l'agent de recette fusionne au verdict ACCEPTÉ avec garde-fous** (RECETTE, PROCESSUS, CLAUDE, démarrage, H-14, modèle de PR) | [P-02](docs/rapports/P-02.md) |
+| 2026-12-03 16:50 | P-02 | CORR-2 | Agent dev · ☁️ | `4a94835` | #4 | Corrigé | `main` fusionnée (conflit README résolu), FUSION P0-01, liens relatifs, heures, repli dans CORRECTION.md ; **nouvelle règle : l'agent de recette fusionne au verdict ACCEPTÉ avec garde-fous** (RECETTE, PROCESSUS, CLAUDE, démarrage, H-14, modèle de PR) | [P-02](docs/rapports/P-02.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
