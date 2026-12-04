@@ -41,7 +41,7 @@ L'identification de l'intention est faite par le modèle de langage à l'étape 
 
 ## 3. Urgence (gaz, CO, fumée, électricité)
 
-**Déclencheurs :** détectés par le module déterministe (voir [urgences.md](urgences.md) et [urgences.yaml](urgences.yaml)). Mots-clés : gaz, odeur de gaz, CO, monoxyde de carbone, fumée, étincelles, eau dans le tableau électrique, etc.
+**Déclencheurs :** détectés par le module déterministe (voir [urgences.md](urgences.md) et [urgences.yaml](urgences.yaml)). Expressions (jamais un mot isolé ambigu comme « gaz » ou « fumée ») : odeur ou fuite de gaz, monoxyde, détecteur de CO qui sonne, symptômes avec un appareil à combustion, il y a de la fumée, a pris feu, étincelles, eau dans le tableau électrique, électrocution, etc. Cinq catégories : gaz, CO, incendie / fumée, électrique, électrisation.
 
 **Informations à recueillir :** aucune qualification complémentaire. Le script d'urgence prend le relais immédiatement.
 

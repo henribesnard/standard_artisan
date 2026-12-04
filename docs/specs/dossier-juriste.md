@@ -15,28 +15,46 @@ L'artisan est **responsable de traitement** au sens du RGPD. L'éditeur de la pl
 Texte mot pour mot dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Phrase d'accueil ».
 
 **Variante courte :**
-> « Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM]. Cet appel est transcrit pour traiter votre demande. Vous pouvez vous y opposer à tout moment. Comment puis-je vous aider ? »
+> « Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM]. Cet appel est transcrit pour traiter votre demande. Vous pouvez vous opposer à la conservation de cette transcription à tout moment. Comment puis-je vous aider ? »
 
 **Variante longue (si enregistrement audio activé) :**
-> « Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM]. Je ne suis pas [PRÉNOM], je suis un assistant par intelligence artificielle. Cet appel est enregistré et transcrit pour traiter votre demande et améliorer le service. L'enregistrement est conservé trente jours au maximum. Vous pouvez vous opposer à l'enregistrement à tout moment en me le disant, et je le désactiverai. Pour en savoir plus sur vos droits, vous recevrez un lien par SMS après notre échange. Comment puis-je vous aider ? »
+> « Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM]. Je ne suis pas [PRÉNOM], je suis un assistant par intelligence artificielle. Cet appel est enregistré et transcrit pour traiter votre demande et améliorer le service. L'enregistrement est conservé trente jours au maximum. Vous pouvez vous opposer à l'enregistrement et à la conservation de la transcription à tout moment en me le disant. Pour en savoir plus sur vos droits, vous recevrez un lien par SMS après notre échange. Comment puis-je vous aider ? »
 
-### 2. Script d'urgence gaz / CO
+### 2. Script d'urgence gaz
 
-Texte mot pour mot dans [urgences.md](urgences.md), section « Script d'urgence ».
+Textes mot pour mot, sources officielles et justification de l'ordre des consignes dans [urgences.md](urgences.md), section « Scripts d'urgence ».
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
-> Premièrement : sortez du logement tout de suite. Ne touchez aucun interrupteur électrique, n'allumez rien, n'éteignez rien.
+> Premièrement : sortez du logement tout de suite, avec toutes les personnes présentes. Ne touchez aucun interrupteur électrique, n'allumez rien, n'éteignez rien, ne faites aucune flamme.
 >
-> Deuxièmement : une fois dehors, appelez le numéro Urgence Sécurité Gaz de GRDF : zéro huit cents, quarante-sept, trente-trois, trente-trois. Je répète : zéro huit cents, quarante-sept, trente-trois, trente-trois. L'appel est gratuit, vingt-quatre heures sur vingt-quatre.
+> Deuxièmement : une fois dehors, loin du logement, appelez le numéro Urgence Sécurité Gaz de GRDF : zéro huit cents, quarante-sept, trente-trois, trente-trois. Je répète : zéro huit cents, quarante-sept, trente-trois, trente-trois. L'appel est gratuit, vingt-quatre heures sur vingt-quatre.
 >
-> Si vous ne pouvez pas appeler ce numéro, appelez les pompiers au dix-huit, ou le numéro d'urgence européen au cent douze.
+> Si quelqu'un se sent mal, ou si vous ne pouvez pas joindre ce numéro, appelez le quinze, le dix-huit ou le cent douze.
 >
 > Je préviens l'artisan de votre appel. Ne retournez pas dans le logement avant l'arrivée des secours.
 >
-> Est-ce que vous pouvez sortir du logement maintenant ? »
+> Raccrochez maintenant et sortez. »
 
-### 3. Script d'urgence incendie / fumée
+
+### 3. Script d'urgence CO (monoxyde de carbone)
+
+> « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
+>
+> Premièrement : ouvrez grand les portes et les fenêtres.
+>
+> Deuxièmement : si vous le pouvez, arrêtez la chaudière, le chauffe-eau, le poêle ou tout appareil de chauffage qui brûle du gaz, du fioul, du bois ou du charbon.
+>
+> Troisièmement : sortez du logement avec toutes les personnes présentes.
+>
+> Quatrièmement : une fois dehors, appelez les secours : le quinze, le dix-huit ou le cent douze. Pour une personne sourde ou malentendante : le cent quatorze, par SMS.
+>
+> Je préviens l'artisan de votre appel. Ne retournez pas dans le logement avant l'arrivée des secours.
+>
+> Raccrochez maintenant et sortez. »
+
+
+### 4. Script d'urgence incendie / fumée
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
@@ -46,23 +64,42 @@ Texte mot pour mot dans [urgences.md](urgences.md), section « Script d'urgence 
 >
 > Je préviens l'artisan de votre appel. Ne retournez pas dans le logement.
 >
-> Est-ce que vous pouvez sortir du logement maintenant ? »
+> Raccrochez maintenant et sortez. »
 
-### 4. Script d'urgence électrique
+
+### 5. Script d'urgence électrique (installation dangereuse)
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
-> Premièrement : ne touchez à rien. Éloignez-vous du tableau électrique et de tout fil ou appareil endommagé.
+> Premièrement : ne touchez à rien. N'approchez pas du tableau électrique, des fils ni de l'appareil en cause.
 >
-> Deuxièmement : si vous pouvez le faire en toute sécurité, coupez le disjoncteur général.
+> Deuxièmement : s'il y a de l'eau, de la fumée, des flammes ou une odeur de brûlé, sortez du logement tout de suite et, une fois dehors, appelez les pompiers au dix-huit, ou le cent douze.
 >
-> Troisièmement : s'il y a de l'eau près du tableau électrique ou des fils, sortez du logement et appelez les pompiers au dix-huit, ou le cent douze.
+> Troisièmement : seulement s'il n'y a ni eau ni fumée, et si vous pouvez atteindre le disjoncteur général sans passer près du danger, coupez-le, avec les mains sèches. Sinon, n'y touchez pas.
+>
+> Si quelqu'un a été touché par le courant, ne le touchez pas et appelez le quinze, le dix-huit ou le cent douze.
 >
 > Je préviens l'artisan de votre appel.
 >
 > Est-ce que vous êtes en sécurité ? »
 
-### 5. Information RGPD
+
+### 6. Script d'urgence électrisation (personne touchée par le courant)
+
+> « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
+>
+> Premièrement : ne touchez pas la personne tant qu'elle peut encore être en contact avec le courant.
+>
+> Deuxièmement : seulement si vous pouvez le faire sans danger, sans toucher la personne et sans eau autour de vous, coupez le courant au disjoncteur général.
+>
+> Troisièmement : appelez tout de suite le quinze, le dix-huit ou le cent douze.
+>
+> Restez près de la personne jusqu'à l'arrivée des secours.
+>
+> Je préviens l'artisan de votre appel. Raccrochez maintenant et appelez le quinze. »
+
+
+### 7. Information RGPD
 
 Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Information RGPD complète ».
 
@@ -90,7 +127,7 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 
 ### Sur les scripts d'urgence
 
-8. **L'ordre des consignes du script gaz** est-il sûr ? (1. Sortir, 2. Ne pas toucher aux interrupteurs, 3. Appeler GRDF, 4. Appeler 18/112 en alternative.) Faut-il inverser l'ordre ou ajouter une consigne ?
+8. **L'ordre des consignes des cinq scripts** est-il sûr et suffisant ? Il suit les consignes officielles citées dans [urgences.md](urgences.md) : gaz (GRDF : sortir sans étincelle, appeler à distance), CO (Santé publique France : aérer, arrêter les appareils à combustion si possible, sortir, 15/18/112, 114), électrique (ne toucher à rien, sortir s'il y a eau ou fumée, couper le disjoncteur seulement sans danger), électrisation (INRS : ne pas toucher la victime, couper le courant seulement sans danger, 15/18/112). Faut-il ajouter, retirer ou inverser une consigne ? La consigne « Raccrochez maintenant et sortez » (qui met fin à l'appel) est-elle acceptable ?
 
 9. **Le script d'urgence crée-t-il une obligation de résultat** pour la plateforme (l'appelant doit effectivement sortir et appeler) ou une obligation de moyens (la plateforme a donné les consignes) ? Quelle responsabilité en cas de dommage si l'appelant ne suit pas les consignes ?
 
@@ -106,7 +143,13 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 
 ### Sur le démarchage
 
-14. **Les rappels envoyés par la plateforme** (SMS de confirmation, SMS de suivi) sont-ils qualifiés de « prospection commerciale » au sens de la loi du 11/08/2026 ? Faut-il un consentement supplémentaire ?
+14. **Les rappels envoyés par la plateforme** (SMS de confirmation, SMS de suivi) sont-ils qualifiés de « prospection commerciale » au sens de la loi n° 2025-594 (démarchage téléphonique, article L223-1 du Code de la consommation, en vigueur depuis le 11/08/2026) ? Faut-il un consentement supplémentaire ?
+
+### Sur l'enregistrement audio et la priorité des urgences
+
+15. **Base légale de l'enregistrement audio (option).** Le texte d'accueil annonce l'enregistrement et permet de s'y opposer à tout moment (mécanisme d'opposition). Est-ce compatible avec la base « consentement » (art. 6.1.a, qui suppose un accord préalable et libre), ou faut-il soit demander un accord explicite (« acceptez-vous que l'appel soit enregistré ? »), soit retenir l'intérêt légitime avec droit d'opposition ? Voir [accueil-et-rgpd.md](accueil-et-rgpd.md).
+
+16. **Plusieurs urgences dans le même appel.** Quand plusieurs catégories sont détectées, un seul script est prononcé, selon la priorité gaz, incendie, CO, électrisation, électrique ([urgences.md](urgences.md)). Cette règle est-elle défendable, notamment quand une personne électrisée ou intoxiquée se trouve dans un logement où une odeur de gaz est aussi signalée ?
 
 ---
 
@@ -116,9 +159,12 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 | --- | --- |
 | AI Act, article 50 | [Commission européenne, FAQ](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) |
 | CNIL, enregistrement des appels | [cnil.fr](https://www.cnil.fr/fr/lecoute-et-lenregistrement-des-appels-sur-le-lieu-de-travail) |
-| GRDF, numéro Urgence Sécurité Gaz | [grdf.fr](https://www.grdf.fr/particuliers/urgence-depannage-fuite-gaz) |
-| Loi 2025-594 (démarchage) | [actu-juridique.fr](https://www.actu-juridique.fr/affaires/droit-economique/reforme-du-demarchage-telephonique-mise-en-pratique-depuis-le-11-aout-2026/) |
-| Directive 2024/2853 (produits défectueux) | [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AC_202606005) |
+| GRDF, numéro Urgence Sécurité Gaz | [grdf.fr](https://www.grdf.fr/particuliers/urgence-depannage-fuite-gaz), [brochure de prévention GRDF](https://cegibat.grdf.fr/sites/default/files/assets/brochure-prevention-grdf-particuliers.pdf) |
+| Numéros d'urgence 15, 17, 18, 112, 114 | [service-public.gouv.fr, fiche F33954](https://www.service-public.gouv.fr/particuliers/vosdroits/F33954) |
+| Monoxyde de carbone, conduite à tenir | [Santé publique France](https://www.santepubliquefrance.fr/presse/intoxications-par-le-monoxyde-de-carbone-adopter-les-bons-gestes-peut-sauver-des-vies) |
+| Accident électrique, conduite à tenir | [INRS](https://www.inrs.fr/risques/electriques/accidents-origine-electrique.html), [Enedis](https://www.enedis.fr/aide-contact/depannage-et-urgences) |
+| Loi n° 2025-594 (démarchage téléphonique) | [actu-juridique.fr](https://www.actu-juridique.fr/affaires/droit-economique/reforme-du-demarchage-telephonique-mise-en-pratique-depuis-le-11-aout-2026/) |
+| Directive 2024/2853 (produits défectueux) | [EUR-Lex, ELI](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/fra) (directive (UE) 2024/2853 du 23 octobre 2024) |
 | Étude avant développement | [docs/etude/etude-avant-developpement.md](../etude/etude-avant-developpement.md) |
 
 ---
@@ -126,7 +172,7 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 ## Livrables attendus du juriste
 
 1. **Validation ou correction** de la phrase d'accueil (variantes courte et longue).
-2. **Validation ou correction** des trois scripts d'urgence.
-3. **Réponses aux 14 questions** ci-dessus.
+2. **Validation ou correction** des cinq scripts d'urgence.
+3. **Réponses aux 16 questions** ci-dessus.
 4. **Modèle de CGV** adapté au service, incluant les clauses identifiées dans l'étude.
 5. **Modèle de contrat de sous-traitance RGPD** (art. 28).

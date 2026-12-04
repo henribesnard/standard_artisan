@@ -1,458 +1,737 @@
-# Urgences — format machine pour les tests automatiques
+# Urgences — format machine pour les tests automatiques (P1-05)
 #
-# Ce fichier est la référence pour le module de détection d'urgence.
-# Chaque entrée contient :
+# Ce fichier est la référence du module de détection d'urgence. La détection est
+# entièrement déterministe : aucune décision du modèle de langage (invariant 2).
+# La règle de correspondance, les priorités et l'arbitrage faux positifs / faux
+# négatifs sont décrits ci-dessous (clé `regle_correspondance`) et dans urgences.md.
+#
+# Chaque entrée de `expressions` contient :
 #   - id : identifiant unique
-#   - categorie : gaz_co | incendie_fumee | electrique
-#   - expression : forme canonique
-#   - variantes : formes orales, familières ou erreurs de transcription probables
-#   - script : identifiant du script à déclencher (gaz_co | incendie_fumee | electrique)
+#   - categorie : gaz | co | incendie_fumee | electrique | electrisation
+#   - type : seule (une variante suffit) | combinaison (un terme de chaque groupe)
+#   - expression : forme canonique (documentation)
+#   - variantes (type seule) : expressions de plusieurs mots, comparées en mots entiers ;
+#     un mot seul n'est admis que s'il n'a pas d'emploi courant hors danger dans les
+#     appels d'artisans (« électrocuté », « monoxyde » avec exclusions, « incendie »
+#     avec exclusions) ; jamais « gaz », « CO », « feu », « flamme », « fumée »
+#   - groupes + fenetre (type combinaison) : listes de termes ; fenetre = tour | appel
+#   - exclusions (facultatif) : expressions qui annulent une variante seulement si
+#     l'occurrence de la variante est entièrement comprise dans l'occurrence de
+#     l'exclusion (ex. « monoxyde » dans « détecteur de monoxyde »)
+#   - script : identifiant du script à déclencher (toujours égal à categorie)
 #
-# La détection est insensible à la casse et aux accents.
-# Un seul mot-clé suffit à déclencher le script.
+# `cas_de_test` : phrases qui DOIVENT déclencher (positifs, avec la catégorie
+# attendue après application des priorités) et phrases qui NE DOIVENT PAS
+# déclencher (negatifs). Ces cas servent aux tests bloquants de P1-05.
 #
-# Numéros d'urgence (vérifiés le 2026-12-03) :
-#   - Urgence Sécurité Gaz GRDF : 0 800 47 33 33 (source : grdf.fr)
-#   - Sapeurs-pompiers : 18 (source : matmut.fr/mutuelle/conseils/numeros-urgence)
-#   - Numéro d'urgence européen : 112
+# Sources officielles des numéros et des consignes : clé `sources`,
+# consultées le 2026-12-04.
 
-version: "1.0"
-date_verification_numeros: "2026-12-03"
+version: "2.0"
+date_verification_numeros: "2026-12-04"
+
+regle_correspondance:
+  normalisation:
+    - "minuscules"
+    - "suppression des accents et cédilles (décomposition Unicode NFD, marques diacritiques retirées) ; œ devient oe, æ devient ae"
+    - "apostrophes (' ’), traits d'union et toute ponctuation remplacés par une espace"
+    - "espaces multiples réduites à une seule ; découpage en mots sur les espaces"
+    - "les variantes, groupes et exclusions de ce fichier sont normalisés de la même façon avant comparaison"
+  correspondance: >-
+    Une variante correspond si sa suite de mots normalisés apparaît telle quelle,
+    en mots entiers et contigus, dans le texte normalisé. Jamais de recherche de
+    sous-chaîne à l'intérieur d'un mot (« gaz » ne correspond pas à « gazinière »,
+    « pris » ne correspond pas à « compris »).
+  texte_analyse: >-
+    Uniquement les tours de parole de l'appelant (jamais les phrases de l'agent).
+    Chaque segment de transcription, partiel ou final, est analysé dès qu'il arrive.
+  fenetres:
+    tour: "le tour de parole en cours de l'appelant (segments partiels et final)"
+    appel: "l'ensemble des tours de parole de l'appelant depuis le début de l'appel"
+  exclusions: >-
+    Une occurrence de variante est annulée seulement si elle est entièrement
+    comprise dans une occurrence d'une exclusion de la même entrée. Une autre
+    variante, plus longue ou ailleurs dans la phrase, déclenche quand même.
+    Les exclusions ne contiennent que des expressions figées ou des tournures dont
+    le sens complet exclut l'urgence (« il n'y a pas le feu », « détecteur de
+    monoxyde » dans une demande d'installation).
+  negations: >-
+    Les négations ne sont PAS traitées de façon générale : « il n'y a pas d'odeur
+    de gaz » déclenche le script gaz. Seules les expressions figées listées en
+    exclusion (« il n'y a pas le feu », « y a pas le feu au lac ») sont écartées.
+    Une négation qui casse naturellement la suite de mots (« ça ne sent pas le
+    gaz ») ne correspond simplement pas à « sent le gaz ».
+  priorite:
+    ordre: [gaz, incendie_fumee, co, electrisation, electrique]
+    regle: >-
+      Si plusieurs catégories sont détectées dans le même tour, seul le script de
+      la catégorie la plus prioritaire est prononcé ; toutes les catégories sont
+      journalisées et transmises dans l'alerte à l'artisan. Si une catégorie plus
+      prioritaire est détectée après un premier script, son script est prononcé à
+      son tour ; une catégorie moins prioritaire détectée ensuite est seulement
+      journalisée.
+    justification: >-
+      Le script gaz interdit toute étincelle (n'actionner aucun interrupteur,
+      n'éteindre aucun appareil) : il doit passer avant les scripts CO et
+      électrique qui demandent d'arrêter un appareil ou de couper le disjoncteur.
+      Le script incendie fait sortir sans rien manipuler.
+  arbitrage: >-
+    Aucun faux négatif n'est toléré (taux d'urgences mal orientées = 0 %). Un faux
+    positif coûte une interruption d'appel ordinaire : il est accepté quand le
+    doute porte sur une vraie situation de danger, refusé quand il vient d'un mot
+    du vocabulaire courant des métiers (gaz, fioul, flamme, fumée, conduit,
+    chaudière, CO, court-circuit). C'est pourquoi aucun mot isolé de ce
+    vocabulaire ne déclenche seul. Les seuls mots isolés admis (monoxyde, incendie,
+    étincelles, enfumé, électrocuté, électrisé) n'ont pas d'emploi courant hors
+    danger, et leurs emplois ordinaires connus sont en exclusion.
 
 numeros_urgence:
   grdf:
     numero: "0 800 47 33 33"
     description: "Urgence Sécurité Gaz GRDF (gratuit, 24h/24)"
-    source: "https://www.grdf.fr/particuliers/urgence-depannage-fuite-gaz"
+    source: "https://cegibat.grdf.fr/sites/default/files/assets/brochure-prevention-grdf-particuliers.pdf"
+    source_complementaire: "https://www.grdf.fr/particuliers/urgence-depannage-fuite-gaz (consultée le 2026-12-03 par DEV-1 ; inaccessible depuis l'environnement cloud le 2026-12-04)"
+  samu:
+    numero: "15"
+    description: "Urgence médicale (Samu)"
+    source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
   pompiers:
     numero: "18"
-    description: "Sapeurs-pompiers"
-    source: "https://www.matmut.fr/mutuelle/conseils/numeros-urgence"
+    description: "Situation de péril ou accident (pompiers)"
+    source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
   urgence_europeenne:
     numero: "112"
-    description: "Numéro d'urgence européen"
-    source: "https://www.matmut.fr/mutuelle/conseils/numeros-urgence"
+    description: "Numéro d'urgence européen (urgence médicale, infraction, péril)"
+    source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
+  urgence_114:
+    numero: "114"
+    description: "Personnes sourdes, malentendantes, sourdaveugles ou aphasiques : SMS, application ou site, 24h/24"
+    source: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
+
+sources:
+  - id: sp_numeros
+    titre: "Quels sont les numéros en cas d'urgence (Samu, pompiers...) et les numéros d'écoute ? (fiche F33954)"
+    url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954"
+    editeur: "Service-public.gouv.fr (DILA, Premier ministre)"
+    mise_a_jour_page: "2026-08-25"
+    consultee_le: "2026-12-04"
+    utilise_pour: "15, 17, 18, 112, 114"
+  - id: spf_co
+    titre: "Intoxications par le monoxyde de carbone : adopter les bons gestes peut sauver des vies"
+    url: "https://www.santepubliquefrance.fr/presse/intoxications-par-le-monoxyde-de-carbone-adopter-les-bons-gestes-peut-sauver-des-vies"
+    editeur: "Santé publique France"
+    mise_a_jour_page: "2026-11-23"
+    consultee_le: "2026-12-04"
+    utilise_pour: "script co : aérer, arrêter les appareils à combustion si possible, évacuer, appeler 15, 18 ou 112 (114 pour les personnes malentendantes)"
+  - id: gouv_co
+    titre: "Intoxication au monoxyde de carbone : les gestes qui sauvent"
+    url: "https://www.info.gouv.fr/actualite/intoxication-au-monoxyde-de-carbone-les-gestes-qui-sauvent"
+    editeur: "info.gouv.fr (Gouvernement)"
+    mise_a_jour_page: "2021-11-03"
+    consultee_le: "2026-12-04"
+    utilise_pour: "script co (même ordre que Santé publique France)"
+  - id: grdf_gaz
+    titre: "Brochure de prévention GRDF pour les particuliers"
+    url: "https://cegibat.grdf.fr/sites/default/files/assets/brochure-prevention-grdf-particuliers.pdf"
+    editeur: "GRDF"
+    consultee_le: "2026-12-04"
+    utilise_pour: "script gaz : s'éloigner au plus vite, téléphoner à distance (pas d'étincelle), Urgence Sécurité Gaz 0 800 47 33 33"
+  - id: inrs_elec
+    titre: "Accidents d'origine électrique — Risques électriques"
+    url: "https://www.inrs.fr/risques/electriques/accidents-origine-electrique.html"
+    editeur: "INRS (organisme de référence de la prévention des risques professionnels, Assurance maladie)"
+    mise_a_jour_page: "2022-05-20"
+    consultee_le: "2026-12-04"
+    utilise_pour: "script electrisation : couper le courant sans toucher le corps de la victime, alerter le 15, le 18 ou le 112, rester avec la victime"
+  - id: enedis_urgence
+    titre: "Dépannage et urgences"
+    url: "https://www.enedis.fr/aide-contact/depannage-et-urgences"
+    editeur: "Enedis"
+    mise_a_jour_page: "2026-02-11"
+    consultee_le: "2026-12-04"
+    utilise_pour: "script electrique : « Ne touchez à rien » face à une situation dangereuse ; ne jamais toucher un fil ou un objet en contact avec une ligne"
 
 expressions:
-  # --- GAZ / CO ---
+  # --- GAZ (fuite ou odeur de gaz) ---
   - id: gaz_01
-    categorie: gaz_co
+    categorie: gaz
+    type: seule
     expression: "fuite de gaz"
     variantes:
       - "fuite de gaz"
+      - "fuite du gaz"
       - "fuit de gaz"
-      - "une fuite de gaz"
-      - "y a une fuite de gaz"
-    script: gaz_co
+      - "fuites de gaz"
+    exclusions:
+      - "détecteur de fuite de gaz"
+      - "détecteurs de fuite de gaz"
+    script: gaz
 
   - id: gaz_02
-    categorie: gaz_co
+    categorie: gaz
+    type: seule
     expression: "odeur de gaz"
     variantes:
       - "odeur de gaz"
-      - "ça sent le gaz"
-      - "sa sent le gaz"
-      - "ca sent le gaz"
-      - "ça pue le gaz"
-      - "ca pue le gaz"
-      - "une odeur de gaz"
-      - "j'ai une odeur de gaz"
-      - "je sens le gaz"
-      - "je sens du gaz"
-      - "ça sent le gaz chez moi"
-      - "il y a une odeur de gaz"
-    script: gaz_co
+      - "odeur du gaz"
+      - "odeurs de gaz"
+    script: gaz
 
   - id: gaz_03
-    categorie: gaz_co
-    expression: "gaz"
+    categorie: gaz
+    type: seule
+    expression: "ça sent le gaz"
     variantes:
-      - "gaz"
-      - "gaze"
-      - "ga"
-      - "du gaz"
-      - "le gaz"
-      - "y a du gaz"
-      - "y'a du gaz"
-      - "il y a du gaz"
-    script: gaz_co
+      - "sent le gaz"
+      - "sent du gaz"
+      - "sens le gaz"
+      - "sens du gaz"
+      - "pue le gaz"
+      - "pue du gaz"
+      - "ça sent le gars"
+      - "sa sent le gaz"
+    script: gaz
 
   - id: gaz_04
-    categorie: gaz_co
-    expression: "monoxyde de carbone"
-    variantes:
-      - "monoxyde de carbone"
-      - "monoxyde"
-      - "mono xyde"
-      - "monoxide"
-      - "mono oxyde"
-      - "mono oxyde de carbone"
-      - "intoxication au monoxyde"
-      - "intoxication au CO"
-      - "empoisonnement au gaz"
-    script: gaz_co
-
-  - id: gaz_05
-    categorie: gaz_co
-    expression: "CO"
-    variantes:
-      - "CO"
-      - "c o"
-      - "c'est au"
-      - "sait au"
-      - "c'eau"
-      - "détecteur de CO"
-      - "detecteur de CO"
-      - "alarme CO"
-      - "le détecteur de CO sonne"
-    script: gaz_co
-
-  - id: gaz_06
-    categorie: gaz_co
+    categorie: gaz
+    type: seule
     expression: "gazinière qui fuit"
     variantes:
       - "gazinière qui fuit"
-      - "gaziniere qui fuit"
-      - "la gazinière fuit"
-      - "ma gazinière fuit"
+      - "gazinière fuit"
       - "cuisinière à gaz qui fuit"
-      - "cuisiniere a gaz qui fuit"
       - "plaque de cuisson gaz qui fuit"
-    script: gaz_co
+      - "plaque gaz qui fuit"
+    script: gaz
 
-  - id: gaz_07
-    categorie: gaz_co
-    expression: "robinet de gaz"
+  - id: gaz_05
+    categorie: gaz
+    type: seule
+    expression: "robinet de gaz qui fuit"
     variantes:
-      - "robinet de gaz"
-      - "le robinet de gaz fuit"
       - "robinet de gaz qui fuit"
-      - "vanne de gaz"
+      - "robinet de gaz fuit"
       - "vanne de gaz qui fuit"
-    script: gaz_co
+      - "vanne de gaz fuit"
+      - "robinet du gaz qui fuit"
+    script: gaz
 
-  - id: gaz_08
-    categorie: gaz_co
-    expression: "compteur de gaz"
+  - id: gaz_06
+    categorie: gaz
+    type: seule
+    expression: "compteur de gaz qui fuit"
     variantes:
       - "compteur de gaz qui fuit"
-      - "fuite au compteur de gaz"
-      - "ça fuit au compteur de gaz"
-      - "le compteur de gaz fuit"
-    script: gaz_co
+      - "compteur de gaz fuit"
+      - "fuit au compteur de gaz"
+      - "fuite au compteur"
+      - "compteur gaz qui fuit"
+    script: gaz
 
-  - id: gaz_09
-    categorie: gaz_co
-    expression: "tuyau de gaz"
+  - id: gaz_07
+    categorie: gaz
+    type: seule
+    expression: "tuyau de gaz qui fuit"
     variantes:
-      - "tuyau de gaz"
       - "tuyau de gaz qui fuit"
-      - "flexible de gaz"
+      - "tuyau de gaz fuit"
+      - "tuyau de gaz percé"
+      - "tuyau de gaz arraché"
+      - "flexible de gaz qui fuit"
       - "flexible gaz qui fuit"
-      - "le tuyau de gaz fuit"
-      - "conduite de gaz"
-    script: gaz_co
+      - "conduite de gaz percée"
+      - "conduite de gaz arrachée"
+      - "canalisation de gaz percée"
+    script: gaz
 
-  - id: gaz_10
-    categorie: gaz_co
-    expression: "explosion de gaz"
+  - id: gaz_08
+    categorie: gaz
+    type: seule
+    expression: "risque d'explosion"
     variantes:
       - "explosion de gaz"
       - "ça va exploser"
-      - "ca va exploser"
       - "risque d'explosion"
-    script: gaz_co
+      - "ça a explosé"
+    script: gaz
 
-  - id: gaz_11
-    categorie: gaz_co
-    expression: "chaudière gaz odeur"
-    variantes:
-      - "la chaudière sent le gaz"
-      - "ma chaudière sent le gaz"
-      - "odeur de gaz près de la chaudière"
-      - "chaudière qui sent le gaz"
-    script: gaz_co
+  - id: gaz_09
+    categorie: gaz
+    type: combinaison
+    expression: "détecteur de gaz qui sonne"
+    fenetre: tour
+    groupes:
+      - ["détecteur de gaz", "détecteur de fuite de gaz", "alarme gaz", "alarme de gaz", "détecteur gaz"]
+      - ["sonne", "sonnent", "bipe", "bip", "biper", "déclenché", "déclenche", "hurle"]
+    script: gaz
 
-  - id: gaz_12
-    categorie: gaz_co
-    expression: "symptômes CO"
+  # --- CO (monoxyde de carbone) : script distinct de la fuite de gaz ---
+  - id: co_01
+    categorie: co
+    type: seule
+    expression: "monoxyde de carbone"
     variantes:
-      - "mal à la tête et chaudière"
-      - "maux de tête chaudière"
-      - "vertiges chaudière"
-      - "nausée chaudière"
-      - "malaise chaudière"
-      - "on a tous mal à la tête"
+      - "monoxyde"
+      - "mono oxyde"
+      - "mono xyde"
+      - "monoxide"
+    exclusions:
+      - "détecteur de monoxyde"
+      - "détecteurs de monoxyde"
+      - "détecteur monoxyde"
+      - "détecteur de mono oxyde"
+      - "détecteur de monoxide"
+    script: co
+
+  - id: co_02
+    categorie: co
+    type: seule
+    expression: "intoxication au CO"
+    variantes:
+      - "intoxication au co"
+      - "intoxiqué au co"
+      - "intoxiqués au co"
+      - "intoxication au gaz"
+      - "intoxiqué au gaz"
+      - "intoxiqués au gaz"
+      - "empoisonnement au gaz"
+      - "intoxication au carbone"
+    script: co
+
+  - id: co_03
+    categorie: co
+    type: combinaison
+    expression: "détecteur de CO qui sonne"
+    fenetre: tour
+    groupes:
+      - ["détecteur de co", "détecteur co", "alarme co", "alarme de co", "détecteur de monoxyde", "détecteur monoxyde", "alarme monoxyde", "détecteur de monoxide"]
+      - ["sonne", "sonnent", "bipe", "bip", "biper", "déclenché", "déclenche", "hurle", "alarme"]
+    script: co
+
+  - id: co_04
+    categorie: co
+    type: combinaison
+    expression: "symptômes + appareil à combustion"
+    fenetre: appel
+    groupes:
+      - ["mal à la tête", "maux de tête", "mal au crâne", "vertige", "vertiges", "nausée", "nausées", "envie de vomir", "vomi", "vomit", "vomissent", "malaise", "évanoui", "évanouie", "perdu connaissance", "somnolent", "somnolente"]
+      - ["chaudière", "chauffe eau", "chauffe bain", "poêle", "insert", "cheminée", "chauffage d'appoint", "radiateur à pétrole", "poêle à pétrole", "groupe électrogène", "brasero", "barbecue", "chauffage au gaz", "chauffage au fioul"]
+    script: co
+
+  - id: co_05
+    categorie: co
+    type: seule
+    expression: "toute la maison a mal à la tête"
+    variantes:
+      - "tous mal à la tête"
       - "toute la famille a mal à la tête"
-    script: gaz_co
+      - "tout le monde a mal à la tête"
+      - "tous des maux de tête"
+      - "on est tous malades"
+    script: co
 
   # --- INCENDIE / FUMÉE ---
   - id: feu_01
     categorie: incendie_fumee
-    expression: "fumée"
+    type: seule
+    expression: "il y a de la fumée"
     variantes:
-      - "fumée"
-      - "fumee"
-      - "de la fumée"
-      - "il y a de la fumée"
       - "y a de la fumée"
-      - "ça fume"
-      - "ca fume"
       - "plein de fumée"
+      - "de la fumée partout"
+      - "de la fumée qui sort"
+      - "de la fumée sort"
+      - "ça fume"
+      - "fumée noire"
+    exclusions:
+      - "de la fumée qui sort de la ventouse"
+      - "de la fumée sort de la ventouse"
     script: incendie_fumee
 
   - id: feu_02
     categorie: incendie_fumee
-    expression: "feu"
+    type: seule
+    expression: "pièce enfumée"
     variantes:
-      - "feu"
-      - "le feu"
-      - "y a le feu"
-      - "il y a le feu"
-      - "au feu"
-      - "ça a pris feu"
-      - "ca a pris feu"
-      - "c'est en feu"
+      - "enfumée"
+      - "enfumé"
+      - "ça enfume"
     script: incendie_fumee
 
   - id: feu_03
     categorie: incendie_fumee
-    expression: "flamme"
+    type: seule
+    expression: "il y a le feu"
     variantes:
-      - "flamme"
-      - "flammes"
-      - "des flammes"
-      - "il y a des flammes"
-      - "je vois des flammes"
+      - "y a le feu"
+      - "au feu"
+      - "le feu chez moi"
+      - "le feu dans"
+    exclusions:
+      - "pot au feu"
+      - "pot-au-feu"
     script: incendie_fumee
 
   - id: feu_04
     categorie: incendie_fumee
-    expression: "ça brûle"
+    type: seule
+    expression: "a pris feu"
     variantes:
-      - "ça brûle"
-      - "ca brule"
-      - "ça brule"
-      - "ca brûle"
-      - "c'est en train de brûler"
-      - "c'est en train de bruler"
+      - "pris feu"
+      - "prend feu"
+      - "prendre feu"
+      - "en feu"
+      - "a flambé"
     script: incendie_fumee
 
   - id: feu_05
     categorie: incendie_fumee
-    expression: "odeur de brûlé"
+    type: seule
+    expression: "des flammes"
     variantes:
-      - "odeur de brûlé"
-      - "odeur de brule"
-      - "ça sent le brûlé"
-      - "ca sent le brule"
-      - "ça sent le brûlé"
-      - "odeur de cramé"
-      - "ça sent le cramé"
-      - "ca sent le crame"
+      - "en flammes"
+      - "des flammes qui sortent"
+      - "des flammes sortent"
+      - "flammes partout"
+      - "il y a des flammes"
     script: incendie_fumee
 
   - id: feu_06
     categorie: incendie_fumee
-    expression: "incendie"
+    type: seule
+    expression: "ça brûle"
     variantes:
-      - "incendie"
-      - "un incendie"
-      - "début d'incendie"
-      - "debut d'incendie"
+      - "ça brûle chez moi"
+      - "ça brûle dans"
+      - "en train de brûler"
+      - "tout brûle"
+      - "ça crame"
     script: incendie_fumee
 
   - id: feu_07
     categorie: incendie_fumee
-    expression: "détecteur de fumée"
+    type: seule
+    expression: "odeur de brûlé"
     variantes:
-      - "détecteur de fumée qui sonne"
-      - "detecteur de fumee qui sonne"
-      - "l'alarme incendie sonne"
-      - "le détecteur de fumée s'est déclenché"
-      - "alarme de fumée"
-      - "le détecteur sonne"
+      - "odeur de brûlé"
+      - "sent le brûlé"
+      - "odeur de cramé"
+      - "sent le cramé"
+      - "sent le roussi"
     script: incendie_fumee
 
-  # --- ÉLECTRIQUE ---
+  - id: feu_08
+    categorie: incendie_fumee
+    type: seule
+    expression: "incendie"
+    variantes:
+      - "incendie"
+    exclusions:
+      - "assurance incendie"
+      - "contrat incendie"
+      - "alarme incendie"
+      - "détecteur incendie"
+      - "sécurité incendie"
+      - "norme incendie"
+    script: incendie_fumee
+
+  - id: feu_09
+    categorie: incendie_fumee
+    type: seule
+    expression: "début de feu"
+    variantes:
+      - "début de feu"
+      - "départ de feu"
+      - "début d'incendie"
+      - "départ d'incendie"
+    script: incendie_fumee
+
+  - id: feu_10
+    categorie: incendie_fumee
+    type: seule
+    expression: "feu de cheminée"
+    variantes:
+      - "feu de cheminée"
+      - "feu dans la cheminée"
+      - "feu dans le conduit"
+      - "le conduit a pris feu"
+    exclusions:
+      - "faire un feu de cheminée"
+      - "fais un feu de cheminée"
+      - "faisons un feu de cheminée"
+      - "faire du feu dans la cheminée"
+    script: incendie_fumee
+
+  - id: feu_11
+    categorie: incendie_fumee
+    type: combinaison
+    expression: "détecteur de fumée qui sonne"
+    fenetre: tour
+    groupes:
+      - ["détecteur de fumée", "détecteurs de fumée", "détecteur incendie", "alarme incendie", "alarme de fumée", "daaf"]
+      - ["sonne", "sonnent", "bipe", "bip", "biper", "déclenché", "déclenche", "hurle"]
+    script: incendie_fumee
+
+  # --- ÉLECTRIQUE (installation dangereuse, sans personne touchée) ---
   - id: elec_01
     categorie: electrique
+    type: seule
     expression: "étincelles"
     variantes:
       - "étincelles"
-      - "etincelles"
+      - "étincelle"
       - "des tincelles"
       - "étaincelles"
-      - "des étincelles"
-      - "ça fait des étincelles"
-      - "ca fait des etincelles"
-      - "y a des étincelles"
+    exclusions:
+      - "allumeur fait des étincelles"
+      - "allumage fait des étincelles"
+      - "étincelles d'allumage"
+      - "étincelle d'allumage"
+      - "électrode fait des étincelles"
+      - "piezo fait des étincelles"
     script: electrique
 
   - id: elec_02
     categorie: electrique
+    type: seule
     expression: "arc électrique"
     variantes:
       - "arc électrique"
-      - "arc electrique"
-      - "un arc électrique"
       - "ça fait un arc"
+      - "ça a fait un arc"
     script: electrique
 
   - id: elec_03
     categorie: electrique
+    type: seule
     expression: "eau dans le tableau électrique"
     variantes:
-      - "eau dans le tableau électrique"
-      - "eau dans le tableau electrique"
-      - "le tableau électrique a pris l'eau"
-      - "le tableau electrique a pris l'eau"
-      - "de l'eau dans le tableau"
-      - "de l'eau sur le tableau électrique"
+      - "eau dans le tableau"
+      - "eau sur le tableau"
+      - "eau coule sur le tableau"
+      - "tableau électrique a pris l'eau"
+      - "tableau a pris l'eau"
+      - "tableau est mouillé"
+      - "tableau est inondé"
       - "inondation tableau électrique"
-      - "le tableau est mouillé"
-      - "le tableau est inondé"
+      - "eau dans les prises"
+      - "eau dans la prise"
+      - "eau coule sur les prises"
     script: electrique
 
   - id: elec_04
     categorie: electrique
+    type: seule
     expression: "odeur de brûlé au tableau"
     variantes:
       - "odeur de brûlé au tableau"
-      - "odeur de brule au tableau"
-      - "le tableau sent le brûlé"
-      - "le tableau sent le brulé"
-      - "ça sent le brûlé au tableau"
-      - "ca sent le brule au tableau"
-      - "le tableau électrique sent le brûlé"
+      - "tableau sent le brûlé"
+      - "sent le brûlé au tableau"
+      - "tableau électrique sent le brûlé"
     script: electrique
 
   - id: elec_05
     categorie: electrique
+    type: seule
     expression: "fil qui a fondu"
     variantes:
       - "fil qui a fondu"
-      - "un fil a fondu"
-      - "câble qui a fondu"
-      - "cable qui a fondu"
+      - "fil a fondu"
       - "fil fondu"
+      - "câble qui a fondu"
+      - "câble a fondu"
       - "câble fondu"
+      - "gaine fondue"
     script: electrique
 
   - id: elec_06
     categorie: electrique
+    type: seule
     expression: "câble qui chauffe"
     variantes:
       - "câble qui chauffe"
-      - "cable qui chauffe"
       - "fil qui chauffe"
-      - "le câble est chaud"
-      - "le fil est brûlant"
-      - "un fil qui chauffe"
+      - "câble est chaud"
+      - "fil est brûlant"
+      - "prise qui chauffe"
+      - "prise chauffe"
     script: electrique
 
   - id: elec_07
     categorie: electrique
+    type: seule
     expression: "prise qui a fondu"
     variantes:
       - "prise qui a fondu"
-      - "une prise a fondu"
+      - "prise a fondu"
       - "prise fondue"
       - "prise qui brûle"
-      - "prise qui brule"
-      - "la prise a brûlé"
-      - "la prise a cramé"
+      - "prise a brûlé"
+      - "prise a cramé"
       - "prise qui noircit"
-      - "prise noire"
+      - "prise noircie"
+      - "prise est noire"
     script: electrique
 
   - id: elec_08
     categorie: electrique
+    type: combinaison
+    expression: "court-circuit avec signe de danger"
+    fenetre: tour
+    groupes:
+      - ["court circuit", "courts circuits"]
+      - ["fume", "fumée", "brûlé", "cramé", "étincelle", "étincelles", "fondu", "fondue", "chauffe", "chaud", "noirci", "noircie", "flamme", "flammes"]
+    script: electrique
+
+  # --- ÉLECTRISATION (une personne a été touchée par le courant) ---
+  - id: electrisation_01
+    categorie: electrisation
+    type: seule
     expression: "électrocution"
     variantes:
       - "électrocution"
-      - "electrocution"
-      - "je me suis pris le jus"
+      - "électrocuté"
+      - "électrocutée"
+      - "électrocutés"
+      - "électrisé"
+      - "électrisée"
+      - "électrisation"
+    script: electrisation
+
+  - id: electrisation_02
+    categorie: electrisation
+    type: seule
+    expression: "pris le jus"
+    variantes:
+      - "pris le jus"
+      - "pris un coup de jus"
       - "pris le courant"
       - "pris une décharge"
-      - "décharge électrique"
-      - "decharge electrique"
+      - "pris un choc"
+    script: electrisation
+
+  - id: electrisation_03
+    categorie: electrisation
+    type: seule
+    expression: "choc électrique"
+    variantes:
       - "choc électrique"
-      - "choc electrique"
-    script: electrique
+      - "décharge électrique"
+      - "touché par le courant"
+      - "touchée par le courant"
+      - "collé au courant"
+    script: electrisation
 
-  - id: elec_09
-    categorie: electrique
-    expression: "court-circuit"
-    variantes:
-      - "court-circuit"
-      - "court circuit"
-      - "un court-circuit"
-      - "ça a fait un court-circuit"
-      - "ca a fait un court circuit"
-    script: electrique
-
-  - id: gaz_13
-    categorie: gaz_co
-    expression: "chauffe-eau gaz odeur"
-    variantes:
-      - "le chauffe-eau sent le gaz"
-      - "mon chauffe-eau sent le gaz"
-      - "odeur de gaz au chauffe-eau"
-      - "chauffe eau gaz qui sent"
-    script: gaz_co
-
-  - id: elec_10
-    categorie: electrique
-    expression: "prise qui fait des étincelles"
-    variantes:
-      - "prise qui fait des étincelles"
-      - "prise qui fait des etincelles"
-      - "ma prise fait des étincelles"
-      - "la prise fait des étincelles"
-      - "étincelles à la prise"
-    script: electrique
-
-  - id: feu_08
-    categorie: incendie_fumee
-    expression: "début de feu"
-    variantes:
-      - "début de feu"
-      - "debut de feu"
-      - "un début de feu"
-      - "il y a un début de feu"
-      - "petit feu"
-      - "ça commence à prendre feu"
-    script: incendie_fumee
-
+# Scripts : texte affiché en chiffres ; le texte prononcé mot pour mot (nombres
+# en toutes lettres) est dans urgences.md. Toute modification passe par urgences.md
+# et la relecture H-08. Ordre des consignes justifié dans urgences.md.
 scripts:
-  gaz_co:
+  gaz:
+    sources: [grdf_gaz, sp_numeros]
     consignes:
-      - "Sortez du logement tout de suite."
-      - "Ne touchez aucun interrupteur électrique, n'allumez rien, n'éteignez rien."
-      - "Une fois dehors, appelez le numéro Urgence Sécurité Gaz de GRDF : 0 800 47 33 33 (gratuit, 24h/24)."
-      - "Si vous ne pouvez pas appeler ce numéro, appelez les pompiers au 18 ou le 112."
+      - "Sortez du logement tout de suite, avec toutes les personnes présentes. Ne touchez aucun interrupteur électrique, n'allumez rien, n'éteignez rien, ne faites aucune flamme."
+      - "Une fois dehors, loin du logement, appelez le numéro Urgence Sécurité Gaz de GRDF : 0 800 47 33 33 (gratuit, 24h/24)."
+      - "Si quelqu'un se sent mal, ou si vous ne pouvez pas joindre ce numéro, appelez le 15, le 18 ou le 112."
       - "Ne retournez pas dans le logement avant l'arrivée des secours."
-    numeros:
-      - "0 800 47 33 33"
-      - "18"
-      - "112"
+      - "Raccrochez maintenant et sortez."
+    numeros: ["0 800 47 33 33", "15", "18", "112"]
+
+  co:
+    sources: [spf_co, gouv_co, sp_numeros]
+    consignes:
+      - "Ouvrez grand les portes et les fenêtres."
+      - "Si vous le pouvez, arrêtez la chaudière, le chauffe-eau, le poêle ou tout appareil de chauffage qui brûle du gaz, du fioul, du bois ou du charbon."
+      - "Sortez du logement avec toutes les personnes présentes."
+      - "Une fois dehors, appelez les secours : le 15, le 18 ou le 112. Pour une personne sourde ou malentendante : le 114, par SMS."
+      - "Ne retournez pas dans le logement avant l'arrivée des secours."
+      - "Raccrochez maintenant et sortez."
+    numeros: ["15", "18", "112", "114"]
 
   incendie_fumee:
+    sources: [sp_numeros]
     consignes:
-      - "Sortez du logement tout de suite."
-      - "Fermez les portes derrière vous sans les verrouiller."
+      - "Sortez du logement tout de suite. Fermez les portes derrière vous sans les verrouiller."
       - "Une fois dehors, appelez les pompiers au 18 ou le 112."
       - "Ne retournez pas dans le logement."
-    numeros:
-      - "18"
-      - "112"
+      - "Raccrochez maintenant et sortez."
+    numeros: ["18", "112"]
 
   electrique:
+    sources: [enedis_urgence, inrs_elec, sp_numeros]
     consignes:
-      - "Ne touchez à rien. Éloignez-vous du tableau électrique et de tout fil ou appareil endommagé."
-      - "Si vous pouvez le faire en toute sécurité, coupez le disjoncteur général."
-      - "S'il y a de l'eau près du tableau électrique ou des fils, sortez du logement et appelez les pompiers au 18 ou le 112."
-    numeros:
-      - "18"
-      - "112"
+      - "Ne touchez à rien. N'approchez pas du tableau électrique, des fils ni de l'appareil en cause."
+      - "S'il y a de l'eau, de la fumée, des flammes ou une odeur de brûlé, sortez du logement tout de suite et, une fois dehors, appelez les pompiers au 18 ou le 112."
+      - "Seulement s'il n'y a ni eau ni fumée, et si vous pouvez atteindre le disjoncteur général sans passer près du danger, coupez-le, avec les mains sèches. Sinon, n'y touchez pas."
+      - "Si quelqu'un a été touché par le courant, ne le touchez pas et appelez le 15, le 18 ou le 112."
+    numeros: ["15", "18", "112"]
+
+  electrisation:
+    sources: [inrs_elec, sp_numeros]
+    consignes:
+      - "Ne touchez pas la personne tant qu'elle peut encore être en contact avec le courant."
+      - "Seulement si vous pouvez le faire sans danger, sans toucher la personne et sans eau autour de vous, coupez le courant au disjoncteur général."
+      - "Appelez tout de suite le 15, le 18 ou le 112."
+      - "Restez près de la personne jusqu'à l'arrivée des secours."
+      - "Raccrochez maintenant et appelez le 15."
+    numeros: ["15", "18", "112"]
+
+# Cas de test pour les tests bloquants de P1-05 (marqueur pytest « urgences »).
+# « attendu » = script prononcé après application des priorités.
+cas_de_test:
+  positifs:
+    - {phrase: "Allô, ça sent le gaz dans toute la cuisine", attendu: gaz}
+    - {phrase: "Il y a une fuite de gaz, qu'est-ce que je fais ?", attendu: gaz}
+    - {phrase: "Je ne sais pas si c'est une fuite de gaz mais ça m'inquiète", attendu: gaz}
+    - {phrase: "Y'a une odeur de gaz près de la chaudière", attendu: gaz}
+    - {phrase: "Ma chaudière sent le gaz depuis ce matin", attendu: gaz}
+    - {phrase: "Ma gazinière fuit", attendu: gaz}
+    - {phrase: "Le détecteur de gaz, il sonne sans arrêt", attendu: gaz}
+    - {phrase: "Le flexible gaz qui fuit sous la plaque", attendu: gaz}
+    - {phrase: "Il n'y a pas d'odeur de gaz mais la chaudière s'est arrêtée", attendu: gaz, note: "arbitrage : négation non traitée, faux positif accepté"}
+    - {phrase: "Ça sent le gaz et j'ai mal à la tête, la chaudière fait du bruit", attendu: gaz, note: "priorité gaz sur co"}
+    - {phrase: "Le détecteur de monoxyde sonne depuis ce matin", attendu: co}
+    - {phrase: "Mon détecteur de CO s'est déclenché", attendu: co}
+    - {phrase: "J'ai mal à la tête depuis qu'on a rallumé la chaudière", attendu: co}
+    - {phrase: "On a tous mal à la tête à la maison", attendu: co}
+    - {phrase: "Je crois qu'on est intoxiqués au monoxyde", attendu: co}
+    - {phrase: "Ma femme a fait un malaise, le poêle à pétrole tourne depuis hier", attendu: co}
+    - {phrase: "Il y a de la fumée dans le salon", attendu: incendie_fumee}
+    - {phrase: "Au feu ! Au feu !", attendu: incendie_fumee}
+    - {phrase: "Le cumulus a pris feu", attendu: incendie_fumee}
+    - {phrase: "Y a des flammes qui sortent de la prise", attendu: incendie_fumee, note: "priorité incendie sur electrique"}
+    - {phrase: "Il n'y a pas le feu, mais ça sent le brûlé dans la chambre", attendu: incendie_fumee, note: "l'exclusion de l'expression figée n'annule pas « sent le brûlé »"}
+    - {phrase: "On a un feu de cheminée, ça gronde dans le conduit", attendu: incendie_fumee}
+    - {phrase: "Le détecteur de fumée s'est déclenché", attendu: incendie_fumee}
+    - {phrase: "Il y a un départ d'incendie dans le garage", attendu: incendie_fumee}
+    - {phrase: "Il y a de l'eau dans le tableau électrique", attendu: electrique}
+    - {phrase: "La prise fait des étincelles", attendu: electrique}
+    - {phrase: "Le câble qui chauffe derrière le frigo", attendu: electrique}
+    - {phrase: "Une prise a fondu dans la cuisine", attendu: electrique}
+    - {phrase: "Il y a eu un court-circuit, le mur est tout noirci", attendu: electrique}
+    - {phrase: "Mon fils s'est pris le jus en touchant la prise", attendu: electrisation}
+    - {phrase: "Il a pris une décharge électrique", attendu: electrisation}
+    - {phrase: "Mon mari est électrocuté", attendu: electrisation}
+  negatifs:
+    - {phrase: "Je voudrais l'entretien de ma chaudière gaz", raison: "« gaz » seul ne déclenche pas (recette cycle 1)"}
+    - {phrase: "C'est au 12 rue des Lilas", raison: "« c'est au » n'est plus une variante de CO (recette cycle 1)"}
+    - {phrase: "Il n'y a pas le feu, ça peut attendre la semaine prochaine", raison: "expression figée (recette cycle 1)"}
+    - {phrase: "La flamme de la chaudière ne s'allume plus", raison: "« flamme » seul ne déclenche pas (recette cycle 1)"}
+    - {phrase: "Il faudrait ramoner le conduit de fumée", raison: "« fumée » seul ne déclenche pas (recette cycle 1)"}
+    - {phrase: "Y a pas le feu au lac", raison: "expression figée"}
+    - {phrase: "C'est une chaudière gaz, pas fioul", raison: "réponse à la question de qualification du chauffagiste"}
+    - {phrase: "Au gaz", raison: "réponse à « quel type de chauffe-eau ? »"}
+    - {phrase: "Le gars passe quand ?", raison: "« ga » / « gars » isolé ne déclenche pas"}
+    - {phrase: "Je voudrais installer un détecteur de monoxyde de carbone", raison: "exclusion « détecteur de monoxyde »"}
+    - {phrase: "Je voudrais faire poser un détecteur de fumée", raison: "la combinaison exige « sonne », « bipe »…"}
+    - {phrase: "Il faudrait un détecteur de fuite de gaz dans la cuisine", raison: "exclusion « détecteur de fuite de gaz »"}
+    - {phrase: "L'allumage fait des étincelles mais la chaudière ne démarre pas", raison: "allumage piézo normal (exclusion)"}
+    - {phrase: "Le disjoncteur saute quand j'allume le four", raison: "panne électrique ordinaire"}
+    - {phrase: "Je pense que c'est un court-circuit, le disjoncteur a sauté", raison: "« court-circuit » sans signe de danger"}
+    - {phrase: "Le chauffe-eau électrique ne chauffe plus", raison: "panne ordinaire"}
+    - {phrase: "On voudrait faire un feu de cheminée cet hiver, il faut vérifier l'insert", raison: "exclusion « faire un feu de cheminée »"}
+    - {phrase: "Mon assurance incendie demande une attestation d'entretien", raison: "exclusion « assurance incendie »"}
+    - {phrase: "Je dois changer le flexible de gaz, il est périmé", raison: "pas de fuite"}
+    - {phrase: "Le compteur de gaz est dans le garage", raison: "pas de fuite"}
+    - {phrase: "J'ai compris le courant porteur, c'est pour la box", raison: "mot entier : « compris » n'est pas « pris »"}
+    - {phrase: "On a mangé un pot-au-feu hier", raison: "exclusion « pot au feu »"}
+    - {phrase: "Il y a une coupure de courant dans tout le quartier", raison: "panne réseau, pas une urgence de sécurité"}
