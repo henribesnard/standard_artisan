@@ -49,7 +49,9 @@ CLES_FACULTATIVES = ("relecteur", "remarques")
 
 KindJeton = Literal["mot", "hesitation", "evenement", "mot_coupe"]
 
-# Classes de caractères de l'EBNF. En Python, ``[^\W\d_]`` est « toute lettre Unicode ».
+# Classes de caractères de l'EBNF. ``[^\W\d_]`` accepte aussi les caractères numériques non
+# décimaux (« ² », « ½ », « Ⅻ ») : chaque correspondance est donc revérifiée par
+# :func:`_lettres`, qui n'admet que les catégories Unicode L* (``str.isalpha``).
 _LETTRE = r"[^\W\d_]"
 _CAR_MOT = r"(?:[^\W\d_]|[0-9]|['-])"
 _PONCT = r"[,.?!…]"
@@ -158,6 +160,11 @@ class _Echec(Exception):
         self.message = message
 
 
+def _lettres(chaine: str, autres: str = "") -> bool:
+    """Vrai si chaque caractère est une lettre Unicode (catégorie L*) ou figure dans ``autres``."""
+    return all(c.isalpha() or c in autres for c in chaine)
+
+
 def _unite(texte: str, pos: int, fins: str) -> tuple[Jeton, int]:
     """unite = mot | hesitation | evenement | mot_coupe ; suivie d'un caractère de ``fins``."""
 
@@ -166,6 +173,8 @@ def _unite(texte: str, pos: int, fins: str) -> tuple[Jeton, int]:
 
     m = _RE_HESITATION.match(texte, pos)
     if m:
+        if not _lettres(m.group(1)):
+            raise _Echec(pos, f"hésitation faite de lettres attendue : {m.group(0)!r}")
         if not m.group(1).islower():
             raise _Echec(pos, f"hésitation en minuscules attendue : {m.group(0)!r}")
         if not suivi_correct(m.end()):
@@ -183,6 +192,8 @@ def _unite(texte: str, pos: int, fins: str) -> tuple[Jeton, int]:
         m = motif.match(texte, pos)
         if not m:
             continue
+        if not _lettres(m.group(0), "0123456789',-"):
+            raise _Echec(pos, f"caractère hors des lettres, chiffres, ' et - : {m.group(0)!r}")
         fin = m.end()
         if motif is _RE_LETTRES_MOT and texte.startswith("~", fin):
             if suivi_correct(fin + 1):
@@ -198,6 +209,8 @@ def _unite(texte: str, pos: int, fins: str) -> tuple[Jeton, int]:
 def _segment(texte: str, pos: int, entites: list[Entite], jetons: list[Jeton]) -> int:
     """segment = [ elision ] , entite , [ ponctuation ] | unite."""
     elision = _RE_ELISION.match(texte, pos)
+    if elision and not _lettres(elision.group(0)[:-1]):
+        elision = None
     debut_entite = elision.end() if elision else pos
     if texte.startswith("{", debut_entite):
         if elision:
@@ -396,11 +409,8 @@ def analyser_reference(contenu: str, chemin: Path | str = "<texte>") -> Referenc
         if not m or m.group(1) not in LOCUTEURS:
             raise ReferenceInvalide(chemin, numero, "tour « APP: », « AGT: » ou « NOTE: » attendu")
         locuteur, texte = m.group(1), m.group(2)
-        if locuteur == "NOTE":
-            if not texte or texte != texte.strip() or "  " in texte:
-                raise ReferenceInvalide(chemin, numero, "NOTE vide ou espaces en trop")
-            reference.tours.append(Tour(locuteur, numero, texte, (), ()))
-            continue
+        # tour = locuteur , ": " , texte , FIN : la grammaire de « texte » vaut aussi pour
+        # NOTE (le banc ignore ensuite son contenu).
         try:
             jetons, entites = analyser_texte(texte)
         except _Echec as exc:

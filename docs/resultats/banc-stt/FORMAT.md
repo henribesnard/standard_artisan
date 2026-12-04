@@ -65,8 +65,9 @@ L'audio réel ne transite **jamais** par le dépôt ni par une session cloud.
    uv run python -m bench -v executer --corpus ~/corpus-stt --sortie ~/resultats-stt/2026-12-XX
    ```
 
-   Options : `--fournisseurs mistral,deepgram` pour en lancer certains, `--sans-ban` pour ne
-   pas interroger la BAN, `--config autre.toml` pour une autre configuration.
+   Options d'`executer` : `--fournisseurs mistral,deepgram` pour en lancer certains,
+   `--sans-ban` pour ne pas interroger la BAN. Les options générales `--config` et `-v` se
+   placent **avant** la commande : `uv run python -m bench --config autre.toml executer …`.
 7. Recalculer le rapport (par exemple après une correction de référence) :
 
    ```bash
