@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:01 UTC, par l'agent de recette de P0-03 · ☁️ (début de RECETTE-2, PR #11).*
+*Dernière mise à jour : 2026-12-04 13:06 UTC, par l'agent de recette de P0-03 · ☁️ (fin de RECETTE-2, PR #11 : ACCEPTÉ, fusion après CI).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-03 Kit du corpus (correction des 5 mineurs de RECETTE-1, demandée par le fondateur) | `claude/project-thread-jb6m9t` (repartie de `main`) · PR #11 | 🔍 En recette : RECETTE-2 (agent distinct) | Verdict de RECETTE-2, puis fusion si ACCEPTÉ ; ensuite lancer P0-04 |
+| P0-03 Kit du corpus (correction des 5 mineurs de RECETTE-1, demandée par le fondateur) | `claude/project-thread-jb6m9t` (repartie de `main`) · PR #11 | RECETTE-2 terminée : ACCEPTÉ (3 mineurs) | Fusion par l'agent de recette (étape 14) après CI verte ; ensuite lancer P0-04 |
 
 ### Sessions fusionnées dans `main`
 
@@ -134,5 +134,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 12:49 | P0-03 | RECETTE-1 | Agent de recette · ☁️ | `f39c9a9` (rapport `c1d7d60`) | #10 | ACCEPTÉ | 0 bloquant, 0 majeur, 5 mineurs : décimale « 0,5 bar » refusée par l'EBNF de `ref/1` ; symboles EBNF non définis et ligne vide finale ; option Twilio IE1 (UE) non examinée, « région non documentée » inexact ; rapport de session (Plounéour-Trez, heure) ; chemin console « Voice ». Comptage indépendant : 50 scénarios, 17/17/16, 10 intentions, 8 urgences, 6 pièges, 39 adresses difficiles ; `C001.ref.txt` non ambigu (lecteur du recetteur et § 5.2 : 11 entités) ; 39/39 adresses de mairies recoupées avec les sources ; prix et docs Twilio/OVHcloud relus ; aucun audio ni donnée personnelle ; CI verte | [cycle 1](docs/rapports/P0-03-recette-cycle-1.md) |
 | 2026-12-04 12:50 | P0-03 | FUSION | Agent de recette · ☁️ | `2df0a6b` | #10 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `c1d7d60`, mergeable clean, tête = rapport de recette, rien en attente du fondateur avant fusion (décision Twilio hors UE et vérification BAN dues avant H-04). `merged_at` 2026-12-04T12:50:37Z | — |
 | 2026-12-04 13:00 | P0-03 | CORR-1 | Agent de correction · ☁️ | `4632f77` | #11 | Corrigé | Les 5 mineurs de RECETTE-1, à la demande du fondateur, avant P0-04 : grammaire `ref/1` (nombres décimaux, symboles définis, élision, fin de fichier), stockage Twilio en US1 par défaut et essai de la région Irlande (IE1) à H-04, chemin « Monitor > Logs > Voice > Call recordings », rapport corrigé (Plounéour-Trez, heures). Heure de la ligne DEV-1 corrigée (13:35 → 12:44, faute de frappe) | [P0-03](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-jb6m9t/docs/rapports/P0-03.md) |
+| 2026-12-04 13:06 | P0-03 | RECETTE-2 | Agent de recette · ☁️ | `4632f77` (rapport `9d74977`) | #11 | ACCEPTÉ | 0 bloquant, 0 majeur, 3 mineurs : § 5.2 étape 6 lue à la lettre refuse `C001.ref.txt` (jetons contrôlés avant d'être retirés) et, dans l'autre ordre, ne contrôle plus les jetons ni l'élision (`[brut]`, `(euh),`, `3'{…}`) ; § 5.2 muet sur le LF final ; « région non documentée » restée dans les Écarts du rapport de session (`P0-03.md:53`). m1, m2, m4, m5 corrigés, m3 corrigé dans la procédure et le consentement (source Twilio relue : US1 par défaut, Voice en IE1, enregistrement à confirmer). EBNF complète et non ambiguë : lecteur du recetteur, `C001` 79 mots et 11 entités, `0,5 bar,` valide, `…` isolé refusé, élisions collées, fin de fichier. Tests, ruff, mypy OK ; 164 liens, 0 erreur | [cycle 2](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-jb6m9t/docs/rapports/P0-03-recette-cycle-2.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
