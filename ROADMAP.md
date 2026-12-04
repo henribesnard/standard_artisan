@@ -12,13 +12,52 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 15:41 UTC, par l'agent de recette de P0-04 · ☁️ (RECETTE-2 ACCEPTÉ, PR #13 fusionnée par l'agent de recette).*
+*Dernière mise à jour : 2026-12-04 17:15 UTC, par l'agent de développement de P-05 · ☁️ (DEV-1 : section « Prochaine étape » et tâches du fondateur complétées, PR #14 en recette).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | État | Passe en cours | Qui |
 | --- | --- | --- | --- | --- | --- |
-| Aucune | — | — | — | — | — |
+| P-05 Prochaine étape dans le journal | `claude/project-thread-7y621r` | #14 | 🔍 En recette | DEV-1 livré, RECETTE-1 à lancer | Agent dev · ☁️ |
+
+### Prochaine étape : à faire avant la session suivante
+
+Cette section suffit pour répondre à « que dois-je faire maintenant ? ». Elle est tenue à jour à chaque passe, comme le reste de « État actuel ». Avant de répondre au fondateur, un agent de pilotage lui demande quelles tâches `H-xx` il a faites depuis la date de mise à jour ci-dessus (elles ne sont signalées nulle part ailleurs), puis lui donne les étapes restantes dans l'ordre ci-dessous.
+
+**Session suivante : `P0-05` Banc d'essai STT : exécution et décision** (💻 poste local, [fiche](prompts/sessions/P0-05-banc-stt-execution.md)). Ses dépendances de code sont fusionnées (P0-04, PR #12 et #13). Elle est 🔒 tant que `H-01` et `H-04` ne sont pas faites. Elle débloque `P0-08` (revue de la porte 0) et `P1-04`.
+
+**A. Bloquant pour lancer `P0-05` (fondateur), dans cet ordre :**
+
+1. **`H-01` Comptes Gladia et Deepgram**, et vérifier que la clé Mistral donne accès à Voxtral Realtime. Mettre `MISTRAL_API_KEY`, `GLADIA_API_KEY`, `DEEPGRAM_API_KEY` dans le `.env` local (`H-13`).
+2. **Avant d'enregistrer le corpus**, deux préalables :
+   - vérifier les 50 adresses des [scénarios](docs/corpus/scenarios.md) sur adresse.data.gouv.fr (inaccessible depuis le cloud, donc jamais vérifiées) ;
+   - choisir où passent les enregistrements ([procédure](docs/corpus/procedure-enregistrement.md)) : Twilio avec le numéro routé en Irlande (IE1) si un appel de test y est bien enregistré et téléchargeable ; sinon Twilio US1 (voix traitées hors UE, suppression le jour même) ; ou OVHcloud (option européenne, format à contrôler soi-même sur les premiers fichiers).
+3. **`H-04` Enregistrer le corpus** : consentements signés, 30 à 50 appels (moins de 30 = résultat « indicatif »), stockés hors du dépôt ou dans `corpus/` ignoré par git, annotés selon le [guide d'annotation](docs/corpus/guide-annotation.md). En cas de doute sur l'étape 6 du § 5.2, l'EBNF du § 5.1 fait foi (mineur de P0-03 RECETTE-2 non corrigé).
+
+**B. Au début de `P0-05` (agent), avant de lancer le banc :**
+
+- Corriger les 2 mineurs de [P0-04 RECETTE-2](docs/rapports/P0-04-recette-cycle-2.md) :
+  - m1, couverture perdue : la conversion des instants de réception (`recu_s`) et d'envoi (`fin_envoi_s`) dans `executer_session` (`bench/execution.py:104-125`) n'est plus testée. Ajouter un test avec horloge et attente fictives et le simulateur, qui vérifie les latences exactes (`tests/bench/test_banc.py`) ;
+  - m2 : `(ª)` et `(ʰ)` acceptés comme hésitations, car `str.islower()` au lieu de la catégorie Unicode Ll (`bench/reference.py:178`). Ajouter un cas de test.
+  
+  La fiche autorise des « corrections mineures » de `bench/` ; m1 touche aussi `tests/bench/`, à signaler dans le rapport de P0-05.
+- Confirmer Gladia `solaria-3` en temps réel (`solaria-1` configuré) et le comportement de Mistral à 8 kHz.
+
+**C. En parallèle, sans bloquer `P0-05` (fondateur) :**
+
+- **`H-02` Numéro 09 + trunk SIP** : chemin critique de la phase 0 (plusieurs jours de validation). Débloque `H-05` et `P1-02`.
+- **`H-03` Cartes SIM de test** avec la [liste d'achats](docs/renvoi/liste-achats.md) : forfaits sans engagement, **pas d'Orange Mobicarte** (pas de renvoi d'appel). Puis **`H-05`** matrice de renvoi (après `H-02` et `H-03`).
+- **`H-06` 15 entretiens d'artisans**, après avoir validé la définition du « besoin confirmé » et les deux critères complémentaires de la porte 0 (≥ 8/15, ≥ 5 pilotes). **`H-07`** courriels aux éditeurs.
+- **`H-09` VPS et nom de domaine** avant la fin de S3, pour démarrer la phase 1 sans attendre.
+
+**D. Avant tout test avec du public (pas avant `P0-05`, mais exigé avant `P1-05` et `P1-13`) :**
+
+- Relecture des scripts d'urgence et de la phrase d'accueil par le **juriste** (`H-08`, [dossier](docs/specs/dossier-juriste.md), 21 questions), **puis** par un **SDIS** (dont l'enchaînement gaz puis fumée dans l'escalier) **et GRDF** (dont la flamme jaune ou orange → script CO). Relire la page grdf.fr au poste (inaccessible depuis le cloud).
+- Décider les objectifs chiffrés du critère bloquant de P1-05 (section « Limite connue et critère de P1-05 » d'[`urgences.md`](docs/specs/urgences.md)).
+
+**E. Après `P0-05` :** `P0-08` (revue de la porte 0) quand `P0-05`, `H-02`, `H-05`, `H-06` et `H-07` sont faites.
+
+**Petites passes de documentation possibles à tout moment** (non bloquantes, détail dans « Points d'attention ») : § 5.2 du guide d'annotation (P0-03), 4 mineurs de P0-06, 3 mineurs et caviardage éventuel de P0-07, mineur de P-04 dans CLAUDE.md, `mypy --strict bench` en CI.
 
 ### Sessions fusionnées dans `main`
 
@@ -38,17 +77,22 @@ Heures en UTC.
 
 ### Prêtes à lancer
 
-Aucune session de code. `P0-05` (💻) a toutes ses dépendances de code fusionnées (P0-04, PR #12) et attend `H-01` (comptes Gladia et Deepgram) et `H-04` (corpus) : 🔒 jusque-là ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07. Les 4 mineurs de P0-04 RECETTE-1 sont corrigés (PR #13, fusionnée) ; les 2 mineurs de RECETTE-2 peuvent attendre `P0-05` ou une petite passe.
+Aucune session de code. `P0-05` (💻) a toutes ses dépendances de code fusionnées (P0-04, PR #12) et attend `H-01` (comptes Gladia et Deepgram) et `H-04` (corpus) : 🔒 jusque-là ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07. Les 4 mineurs de P0-04 RECETTE-1 sont corrigés (PR #13, fusionnée) ; les 2 mineurs de RECETTE-2 sont à traiter au début de `P0-05` (voir « Prochaine étape », B).
 
 ### Tâches du fondateur en attente
 
 | Tâche | État connu |
 | --- | --- |
 | Branche par défaut GitHub = `main` | Fait (vérifié le 2026-12-03 16:38) |
-| H-02 Commander le numéro 09 + trunk SIP (chemin critique) | Non signalé comme fait |
-| H-01 Comptes Gladia et Deepgram | Non signalé comme fait |
-| H-03 Cartes SIM de test | Non signalé comme fait ; débloquée par la fusion de P0-06 (liste d'achats sur `main`) |
-| H-04 Enregistrer le corpus | Non signalé comme fait ; débloquée par la fusion de P0-03 (kit dans `docs/corpus/`). Avant d'enregistrer : décider du transfert des voix vers Twilio (US1) ou essayer Twilio IE1 / OVHcloud, vérifier les adresses sur la BAN |
+| H-01 Comptes Gladia et Deepgram (+ accès Voxtral sur la clé Mistral) | Non signalé comme fait. **Bloque P0-05** |
+| H-04 Enregistrer le corpus | Non signalé comme fait ; débloquée par la fusion de P0-03 (kit dans `docs/corpus/`). **Bloque P0-05.** Avant d'enregistrer : vérifier les 50 adresses sur adresse.data.gouv.fr, choisir Twilio IE1 (si l'essai marche), Twilio US1 (hors UE) ou OVHcloud |
+| H-02 Commander le numéro 09 + trunk SIP (chemin critique) | Non signalé comme fait. Bloque H-05, P1-02, P0-08 |
+| H-03 Cartes SIM de test | Non signalé comme fait ; débloquée par la fusion de P0-06 (liste d'achats sur `main`). Pas d'Orange Mobicarte. Bloque H-05 |
+| H-05 Matrice de renvoi d'appel | Non signalé comme fait ; attend H-02 et H-03. Bloque P0-08 |
+| H-06 15 entretiens d'artisans | Non signalé comme fait ; valider d'abord la définition du « besoin confirmé ». Bloque P0-08 |
+| H-07 Contacts éditeurs | Non signalé comme fait. Bloque P0-08 |
+| H-08 Juriste, puis avis SDIS et GRDF sur les scripts d'urgence | Non signalé comme fait. Exigé avant tout test avec du public (P1-05, P1-13) |
+| H-09 VPS et nom de domaine | Non signalé comme fait ; avant la fin de S3. Bloque P1-01 |
 
 ### Points d'attention
 
@@ -144,5 +188,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 14:11 | P0-04 | CORR-1 | Agent de correction · ☁️ | `b296b99` | #13 | Corrigé | 4 mineurs de RECETTE-1, à la demande du fondateur, aucun contesté : m1 lettres = catégories Unicode L* (`²`, `½`, `Ⅻ` refusés) ; m2 tours NOTE analysés selon la grammaire de `texte` ; m3 test de latence instable (accélération x20) remplacé par un calcul sur instants fixés et un contrôle « jamais en avance » de l'envoi réel (10/10 passages) ; m4 place de `--config` dans FORMAT.md ; jeton Gladia masqué dans les erreurs. 108 tests | [P0-04](docs/rapports/P0-04.md) |
 | 2026-12-04 15:38 | P0-04 | RECETTE-2 | Agent de recette · ☁️ | `b296b99` (rapport `4043326`) | #13 | ACCEPTÉ | 0 bloquant, 0 majeur, 2 mineurs : raccordement des instants de `executer_session` plus testé (mutations « `recu_s` + 0,5 s » et « `fin_envoi_s` au début de l'énoncé » non détectées, l'ancienne borne les attrapait ; `tests/bench/test_banc.py:101-115`) ; `(ª)`, `(ʰ)` acceptés comme hésitations (`islower` au lieu de Ll, antérieur, `bench/reference.py:178`). Les 4 mineurs du cycle 1 corrigés : 30 textes et 7 `NOTE` sondés sans écart à l'EBNF, `C001` 80 mots et 11 entités ; `tests/bench` 14/14 verts dont 8 sous charge (8 processus sur 4 processeurs), calcul des latences recalculé à la main (250/420, 300/vide), cadence réelle toujours testée (mutation d'un bloc d'avance détectée) ; `--config` vérifié en ligne de commande ; jeton Gladia masqué. 108 tests, ruff, mypy OK. Aucune clé ni API appelée | [cycle 2](docs/rapports/P0-04-recette-cycle-2.md) |
 | 2026-12-04 15:39 | P0-04 | FUSION | Agent de recette · ☁️ | `a2c25a4` | #13 | Fusionnée | Garde-fous remplis : ACCEPTÉ (0 bloquant, 0 majeur, 2 mineurs), 2 check-runs success sur `4043326`, mergeable clean, tête = rapport de recette, rien en attente du fondateur avant fusion. `merged_at` 2026-12-04T15:39:08Z | — |
+| 2026-12-04 17:15 | P-05 | DEV-1 | Agent dev · ☁️ | *(voir PR)* | #14 | Livré | Section « Prochaine étape : à faire avant la session suivante » (P0-05, préalables H-01 et H-04 avec vérification BAN et choix Twilio IE1 / US1 / OVHcloud, 2 mineurs de P0-04 RECETTE-2 au début de P0-05, H-02, H-03 sans Orange Mobicarte, H-08 puis SDIS et GRDF avant tout test public) ; tableau des tâches du fondateur complété (H-05 à H-09, ce que chacune bloque) | [P-05](docs/rapports/P-05.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).

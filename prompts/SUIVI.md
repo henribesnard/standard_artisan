@@ -23,7 +23,7 @@ Tu travailles en français sur le projet standard_artisan, sur mon poste local. 
    - chaque passe visible dans une PR (commits de développement ou de correction, rapports ou commentaires de recette) qui n'a ni ligne ni entrée de suivi, en la marquant « reconstituée » ;
    - ensuite seulement, chaque fusion ou fermeture qui n'a toujours pas de ligne FUSION (date = merged_at, acteur = Fondateur faute d'entrée qui dise autre chose). Jamais deux lignes FUSION pour la même PR : une fusion faite par l'agent de recette arrive par son « Entrée de suivi », qui fait foi.
    Ne modifie aucune ligne existante, sauf pour rendre relatifs des liens vers une branche fusionnée.
-5. Mets à jour « 1. État actuel » : sessions en vol, sessions fusionnées, prêtes à lancer (d'après docs/ROADMAP.md et le README), tâches du fondateur, points d'attention, date et auteur de la mise à jour.
+5. Mets à jour « 1. État actuel » : sessions en vol, prochaine étape (à faire avant la session suivante, dans l'ordre), sessions fusionnées, prêtes à lancer (d'après docs/ROADMAP.md et le README), tâches du fondateur, points d'attention, date et auteur de la mise à jour.
 6. Committe ROADMAP.md seul (« [suivi] Mise à jour du journal ») et pousse-le sur main avec la méthode worktree de CLAUDE.md. Si le push est refusé, recommence à l'étape 1 (3 essais au plus).
 7. Résume-moi en 5 lignes : ce qui a été ajouté, l'état actuel, la prochaine action et qui doit la faire.
 ```
