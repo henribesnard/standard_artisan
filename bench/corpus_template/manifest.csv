@@ -1,0 +1,4 @@
+id_appel,fichier_audio,fichier_reference,scenario,metier,intention,urgence_attendue,piege,conditions,duree_s,mode,nb_canaux,canal_appelant,frequence_hz,operateur_appelant,terminal,locuteur,accent,tranche_age,consentement,date_enregistrement,statut_annotation,notes
+C001,C001.wav,C001.ref.txt,S01,plombier,2,aucune,non,calme,94.2,dialogue,2,1,8000,orange,smartphone,L01,ile-de-france,40-49,CS-L01,2026-12-12,relue,exemple fictif
+C002,C002.wav,C002.ref.txt,S03,plombier,3,gaz,non,calme+haut-parleur,61.8,dialogue,2,1,8000,free,smartphone,L02,europe-est,30-39,CS-L02,2026-12-12,a_faire,exemple fictif
+C003,C003.wav,C003.ref.txt,S21,chauffagiste,2,aucune,oui,calme,127.5,monologue,1,1,8000,sfr,fixe,L03,bretagne,60-69,CS-L03,2026-12-13,annotee,"exemple fictif, mode monologue"
