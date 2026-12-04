@@ -44,7 +44,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
 | P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
 | P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | ⬜ À venir | |
-| P0-06 | [Kit de la matrice de renvoi d'appel](docs/rapports/P0-06.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | |
+| P0-06 | [Kit de la matrice de renvoi d'appel](docs/rapports/P0-06.md) | 💻 | aucune | P-00 | ✅ Fusionnée | #8 |
 | P0-07 | [Kit entretiens artisans et partenariats éditeurs](prompts/sessions/P0-07-kit-entretiens-partenariats.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
 | P0-08 | [Revue de la porte 0](prompts/sessions/P0-08-revue-porte-0.md) | ☁️ | aucune | P0-05, P0-06, P0-07, H-02, H-05, H-06, H-07 | ⬜ À venir | |
 
