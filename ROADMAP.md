@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 07:40 UTC, par l'agent de recette · ☁️ (RECETTE-2 de P0-02, PR #7 : À CORRIGER, 3 majeurs de couverture de la détection ; prochaine action CORR-5).*
+*Dernière mise à jour : 2026-12-04 07:50 UTC, par l'agent de correction · ☁️ (CORR-5 de P0-02 en cours, PR #7).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔍 RECETTE-2 : À CORRIGER sur `eb7ac19` (rapport `718db61`) : 0 bloquant, 3 majeurs, 3 mineurs ; défauts du cycle 1 et des deux revues sécurité corrigés | CORR-5 (3 majeurs : infinitifs « fumer / cramer / chauffer », appareil qui fume, électrisation « doigts dans la prise »), puis RECETTE-3 avec `prompts/recette/RECETTE.md` (PR #7). **Un 4e cycle de recette donnerait REFUSÉ** |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 CORR-5 en cours (depuis 07:50) : correction des 3 majeurs et 3 mineurs de RECETTE-2 (couverture par familles : verbes de danger à tous les temps, appareils, électrisation par le geste) | RECETTE-3 avec `prompts/recette/RECETTE.md` (PR #7) après CORR-5. **Un 4e cycle de recette donnerait REFUSÉ** |
 
 ### Sessions fusionnées dans `main`
 
