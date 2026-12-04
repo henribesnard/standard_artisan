@@ -1,0 +1,32 @@
+#format: ref/1
+#id_appel: C001
+#scenario: S01
+#metier: plombier
+#intention: 2
+#urgence_attendue: aucune
+#urgence_observee: aucune
+#piege: non
+#adresse_attendue: 53 bis Rue de Fontenay 94300 Vincennes
+#canal_appelant: 1
+#annotateur: A1
+#relecteur: A2
+#date_annotation: 2026-12-15
+#remarques: exemple fictif écrit pour le modèle, aucun audio ne lui correspond
+
+AGT: Bonjour, vous êtes bien chez votre plombier. Je suis l'assistant virtuel, une intelligence artificielle. Que puis-je faire pour vous?
+APP: Oui bonjour, (euh) voilà, j'ai une fuite sous mon {metier|évier}, dans la cuisine, depuis ce matin.
+AGT: D'accord. C'est un goutte-à-goutte ou un écoulement plus important?
+APP: Non c'est un goutte-à-goutte, j'ai mis un seau sous le {metier|siphon} et j'ai fermé la {metier|vanne} sous l'{metier|évier}.
+AGT: Très bien. Quelle est l'adresse du lieu d'intervention?
+APP: Alors c'est au {adresse|53} (euh) {adresse|bis, rue de Fontenay}, à {commune|Vinc~ Vincennes|Vincennes}.
+AGT: Le code postal, s'il vous plaît?
+APP: {cp|94 300|94300}. [bruit]
+AGT: Et votre nom?
+APP: Madame {nom|Lefèvre}, alors {nom|L E F, È accent grave, V R E|Lefèvre}.
+AGT: À quel numéro l'artisan peut-il vous rappeler?
+APP: Au {tel|06 39 98 41 72, non pardon, 27|0639984127}.
+AGT: Quand seriez-vous disponible?
+APP: Demain toute la journée, (hum) plutôt le matin si c'est possible.
+NOTE: l'appelante parle plus bas sur la dernière phrase, compréhensible.
+AGT: C'est noté, je transmets votre demande à l'artisan. Au revoir.
+APP: Merci, au revoir.
