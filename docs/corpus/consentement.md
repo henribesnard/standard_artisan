@@ -17,7 +17,7 @@ Ce texte n'a pas été relu par un juriste. Il est à joindre au dossier de `H-0
 | **Minimisation** | La personne joue un rôle fictif : elle ne donne **jamais** son vrai nom, son vrai numéro ni sa vraie adresse pendant l'appel. Les noms, numéros et adresses dits viennent des [scénarios](scenarios.md). Le corpus ne relie la voix qu'à un pseudonyme (`L01`), un accent décrit par la personne et une tranche d'âge. |
 | **Pseudonymisation** | Le nom réel n'apparaît que sur le formulaire signé, rangé à part de l'audio. Fichiers nommés `C001.wav`, sans nom ni date personnelle. |
 | **Stockage** | Poste du fondateur, disque ou dossier chiffré, une sauvegarde chiffrée hors ligne. Jamais dans le dépôt, jamais dans une session d'agent cloud, jamais en pièce jointe d'un e-mail. Détail : [procédure, § 5](procedure-enregistrement.md#5-nommer-et-stocker-hors-du-dépôt). |
-| **Sous-traitants** | Twilio (États-Unis) reçoit l'appel et produit l'enregistrement, supprimé chez lui **le jour même** après téléchargement, 7 jours au plus. Pendant le banc de transcription (`P0-05`), l'audio est envoyé aux fournisseurs comparés : Mistral (France), Gladia (France), Deepgram (États-Unis). `P0-05` désactive chez chacun la conservation des données et leur usage pour l'entraînement quand l'option existe, et le note dans son rapport. |
+| **Sous-traitants** | Twilio (société américaine ; région de traitement États-Unis par défaut, Irlande si le routage vers l'UE fonctionne, voir la [procédure](procedure-enregistrement.md#comparaison-des-options)) reçoit l'appel et produit l'enregistrement, supprimé chez lui **le jour même** après téléchargement, 7 jours au plus. Pendant le banc de transcription (`P0-05`), l'audio est envoyé aux fournisseurs comparés : Mistral (France), Gladia (France), Deepgram (États-Unis). `P0-05` désactive chez chacun la conservation des données et leur usage pour l'entraînement quand l'option existe, et le note dans son rapport. |
 | **Durée** | Audio, références et manifeste supprimés à la **fin de la phase 0** (revue de la porte 0, `P0-08`), et au plus tard **6 mois** après l'enregistrement. Exception : la personne qui coche l'option de conservation prolongée, pour 12 mois au plus après l'enregistrement (jusqu'à la revue de la porte MVP). |
 | **Ce qui reste** | Les résultats agrégés et anonymes du banc (taux d'erreur, latences par fournisseur) restent dans le dépôt. Les transcriptions texte, qui ne contiennent que des informations fictives, ne sont gardées sans l'audio que si la personne coche l'option correspondante. |
 | **Données réelles dites par erreur** | Si une personne donne une vraie information personnelle pendant un appel, l'enregistrement est supprimé partout (Twilio compris) et refait. |
@@ -30,7 +30,7 @@ Un tableau tenu par le fondateur, rangé avec les formulaires : pseudonyme, réf
 
 ### Suppression de fin de phase 0 (à cocher par le fondateur)
 
-- [ ] Enregistrements Twilio : aucun restant (console, Monitor > Logs > Call recordings).
+- [ ] Enregistrements Twilio : aucun restant (console, Monitor > Logs > Voice > Call recordings).
 - [ ] Audio, références et manifeste de travail supprimés sur le poste et sur la sauvegarde, sauf personnes ayant coché la conservation prolongée.
 - [ ] Données envoyées aux fournisseurs de transcription : suppression demandée ou vérifiée selon leur option de conservation (`P0-05`).
 - [ ] Registre mis à jour (date de suppression par personne).

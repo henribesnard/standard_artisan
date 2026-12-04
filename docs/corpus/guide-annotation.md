@@ -15,7 +15,7 @@ Documents liés : [scénarios](scenarios.md) · [procédure d'enregistrement](pr
 
 ## 2. Structure du fichier (format `ref/1`)
 
-- Encodage **UTF-8 sans BOM**, fins de ligne **LF** (`\n`), une ligne vide finale facultative.
+- Encodage **UTF-8 sans BOM**, fins de ligne **LF** (`\n`) ; chaque ligne, la dernière comprise, se termine par un LF (pas de ligne vide en fin de fichier).
 - Le fichier a deux parties, séparées par **une seule ligne vide** :
   1. un **en-tête** : une ligne `#clé: valeur` par champ ;
   2. un **corps** : un tour de parole par ligne, `LOCUTEUR: texte`.
@@ -78,9 +78,9 @@ Les nombres sont écrits **en chiffres**, dans le groupement prononcé. C'est la
 | « quatre-vingt-quatorze trois cents » | `94300` |
 | « quatre-vingt-quatorze, trois, zéro, zéro » | `94 3 0 0` |
 | « zéro six, trente-neuf, quatre-vingt-dix-huit, quarante et un, vingt-sept » | `06 39 98 41 27` |
-| « zéro six trois neuf… » (chiffre par chiffre) | `0 6 3 9 …` |
+| « zéro six trois neuf neuf huit… » (chiffre par chiffre) | `0 6 3 9 9 8` (un chiffre par mot) |
 | « quatorze heures trente » | `14 heures 30` |
-| « zéro virgule cinq bar » | `0,5 bar` |
+| « zéro virgule cinq bar » | `0,5 bar` (virgule décimale entre deux chiffres, sans espace) |
 | « deux mille vingt-six » | `2026` |
 | « le premier », « le 1er » | `premier` (ordinal en lettres) |
 
@@ -151,27 +151,35 @@ ligne_entete   = "#" , cle , ": " , valeur , FIN ;
 cle            = minuscule , { minuscule | "_" } ;
 valeur         = caractere_non_fin , { caractere_non_fin } ;
 ligne_vide     = FIN ;
-corps          = tour , { tour } ;
+corps          = tour , { tour } ;                       (* le fichier se termine par le FIN du dernier tour *)
 tour           = locuteur , ": " , texte , FIN ;
 locuteur       = "APP" | "AGT" | "NOTE" ;
 texte          = segment , { " " , segment } ;
 segment        = [ elision ] , entite , [ ponctuation ] | unite ;
-elision        = lettres_mot ;                           (* finit par une apostrophe : l' d' qu' *)
+elision        = lettre , { lettre } , "'" ;             (* l' d' qu' collé à l'entité *)
 entite         = "{" , type , "|" , contenu , [ "|" , valeur_canon ] , "}" ;
 type           = "adresse" | "cp" | "commune" | "nom" | "tel" | "metier" ;
 contenu        = unite , { " " , unite } ;
-valeur_canon   = caractere_libre , { caractere_libre } ;   (* sans { } | ni fin de ligne *)
+valeur_canon   = caractere_libre , { caractere_libre } ;
 unite          = mot | hesitation | evenement | mot_coupe ;
-mot            = lettres_mot , [ ponctuation ] ;
+mot            = ( nombre_decimal | lettres_mot ) , [ ponctuation ] ;
+nombre_decimal = chiffre , { chiffre } , "," , chiffre , { chiffre } ;
+lettres_mot    = car_mot , { car_mot } ;
+car_mot        = lettre | chiffre | "'" | "-" ;
 mot_coupe      = lettres_mot , "~" ;
 hesitation     = "(" , minuscule , { minuscule } , ")" ;
 evenement      = "[" , nom_evenement , "]" ;
 nom_evenement  = "bruit" | "rire" | "toux" | "souffle" | "bip" | "inaudible" | "coupure" | "chevauchement" ;
 ponctuation    = "," | "." | "?" | "!" | "…" ;
+lettre         = (* toute lettre Unicode, majuscule ou minuscule, accentuée ou non : catégories L* *) ;
+minuscule      = (* toute lettre Unicode minuscule, accentuée ou non : catégorie Ll *) ;
+chiffre        = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+caractere_non_fin = (* tout caractère sauf FIN *) ;
+caractere_libre   = (* tout caractère sauf FIN, "{", "}" et "|" *) ;
 FIN            = "\n" ;
 ```
 
-`lettres_mot` est une suite de lettres (accents compris), de chiffres, d'apostrophes `'` et de traits d'union, sans espace. Une espace sépare toujours deux segments ; une ponctuation est collée au mot ou à l'entité qui précède. `elision` couvre une élision collée à une entité (`l'{commune|île de Batz|Île-de-Batz}`, `d'{nom|Ormesson}`) : c'est le seul cas où une entité n'est pas précédée d'une espace.
+Une espace (une seule, U+0020) sépare toujours deux segments ; une ponctuation est collée au mot ou à l'entité qui précède, et `…` n'est jamais un mot à lui seul. La virgule n'est permise à l'intérieur d'un mot que dans un nombre décimal (`0,5`) ; partout ailleurs, elle est une ponctuation finale. `elision` couvre une élision collée à une entité (`l'{commune|île de Batz|Île-de-Batz}`, `d'{nom|Ormesson}`) : c'est le seul cas où une entité n'est pas précédée d'une espace. `minuscule` s'applique aux clés d'en-tête (où seules `a`-`z` sont utilisées) et aux hésitations (`(euh)`).
 
 ### 5.2 Algorithme de lecture recommandé (pour `P0-04`)
 
@@ -180,7 +188,7 @@ FIN            = "\n" ;
 3. Chaque ligne suivante doit correspondre à `^(APP|AGT|NOTE): (\S.*\S|\S)$`. Ignorer `NOTE`.
 4. Extraire les entités avec l'expression `\{(adresse|cp|commune|nom|tel|metier)\|([^{}|\n]+?)(?:\|([^{}|\n]+))?\}`. Après extraction, il ne doit plus rester ni `{`, ni `}`, ni `|` : sinon le fichier est invalide.
 5. Remplacer chaque entité par son texte prononcé, en mémorisant la position (rang du premier et du dernier mot) de chaque entité dans le tour.
-6. Découper le texte du tour sur les espaces ; retirer la ponctuation finale de chaque mot ; retirer les jetons `(…)`, `[…]` et `…~` du calcul des erreurs (en les comptant à part).
+6. Découper le texte du tour sur les espaces ; retirer la ponctuation finale de chaque mot (une virgule entre deux chiffres, comme dans `0,5`, reste dans le mot) ; chaque mot restant doit correspondre à `^(\d+,\d+|[\w'-]+)$` (en Unicode, sans `_`) ; retirer les jetons `(…)`, `[…]` et `…~` du calcul des erreurs (en les comptant à part).
 7. Le texte de référence d'un appel est la suite des mots des tours `APP` du canal `canal_appelant`.
 
 Un fichier qui ne passe pas ces étapes est **invalide** : le banc s'arrête et nomme le fichier et la ligne, il ne corrige pas en silence.
