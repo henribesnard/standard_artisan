@@ -20,6 +20,8 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
+**Quoi faire avant la session suivante :** section « Prochaine étape » de [ROADMAP.md](ROADMAP.md).
+
 **Comment reprendre le travail :** prends la première session « ⏳ Prête » du tableau ci-dessous, ouvre son fichier, vérifie l'environnement et les clés demandés, puis colle le bloc « Prompt à lancer » dans une nouvelle session d'agent. Sur le poste local, utilise d'abord le [prompt de démarrage](prompts/DEMARRAGE_POSTE.md). Le détail est dans [`prompts/README.md`](prompts/README.md). Ce qui a été fait, session par session, est dans [`docs/rapports/`](docs/rapports/).
 
 ---
@@ -39,6 +41,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P-02 | [Journal de suivi commun (ROADMAP.md)](ROADMAP.md) | ☁️ | aucune | P-01 | ✅ Fusionnée | #4 |
 | P-03 | [Ordre de réconciliation du journal et droits de la recette](docs/rapports/P-03.md) | ☁️ | aucune | P-02 | ✅ Fusionnée | #5 |
 | P-04 | [Dossier .claude ignoré et vérification du dépôt propre](docs/rapports/P-04.md) | ☁️ | aucune | P-03 | ✅ Fusionnée | #6 |
+| P-05 | [Prochaine étape dans le journal de suivi](docs/rapports/P-05.md) | ☁️ | aucune | P-02 | ✅ Fusionnée | #14 |
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ✅ Fusionnée | #3 |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](docs/rapports/P0-02.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #7 |
 | P0-03 | [Kit du corpus d'appels de test](docs/rapports/P0-03.md) | ☁️ | aucune | P0-02 | ✅ Fusionnée | #10 |
