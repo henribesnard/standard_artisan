@@ -28,7 +28,7 @@ Le canal le plus rapide. Demander à son entourage de recommander un artisan du 
 
 ### 2. CAPEB (Confédération Artisanale des Petites Entreprises du Bâtiment)
 
-La CAPEB compte plus de 62 000 entreprises adhérentes, organisées en fédérations départementales. Les CAPEB locales organisent des réunions, formations et événements.
+La CAPEB est organisée en structures départementales, qui réunissent localement des artisans adhérents. Effectifs d'adhérents : non repris ici (à consulter dans les chiffres clés publiés par la CAPEB si utile).
 
 **Comment procéder :**
 - Contacter la CAPEB départementale la plus proche (annuaire sur [capeb.fr](https://www.capeb.fr)).
@@ -38,12 +38,12 @@ La CAPEB compte plus de 62 000 entreprises adhérentes, organisées en fédérat
 
 ### 3. FFB (Fédération Française du Bâtiment)
 
-La FFB représente plus de 50 000 entreprises, dont 35 000 artisans, organisées en 96 fédérations départementales.
+La FFB a des fédérations départementales, présentées sur ffbatiment.fr dans la rubrique « Organisation FFB » (par exemple [la page de la FFB Sarthe](https://www.ffbatiment.fr/organisation-ffb/federations-departementales-chambres-syndicales/sarthe), consultée le 2026-12-04). Effectifs d'adhérents : non repris ici.
 
 **Comment procéder :**
 - Contacter la FFB départementale (annuaire sur [ffbatiment.fr](https://www.ffbatiment.fr)).
 - Même approche que pour la CAPEB.
-- La FFB regroupe davantage de PME (5 à 50 salariés) : utile pour la diversité de taille.
+- La FFB peut aider à trouver des entreprises de plus de 5 salariés, utiles pour la diversité de taille (à vérifier auprès de la fédération).
 - **Objectif :** 2 à 3 artisans par ce canal.
 
 ### 4. Groupes locaux et réseaux sociaux

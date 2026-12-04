@@ -14,7 +14,7 @@ Ce guide accompagne le fondateur pour mener les 15 entretiens exploratoires avec
 
 > Bonjour, merci d'avoir accepté cet échange. Je travaille sur un projet de standard téléphonique pour les artisans du bâtiment. Je cherche à comprendre comment vous gérez vos appels aujourd'hui — il n'y a pas de bonne ou de mauvaise réponse. L'entretien dure environ 30 minutes. Vos réponses resteront anonymes.
 
-- Confirmer le métier et la taille de l'entreprise (nombre de personnes).
+- Confirmer le métier et la taille de l'entreprise (nombre de salariés, artisan non compris : 0, 1-5, plus de 5).
 - Demander l'autorisation de prendre des notes.
 
 ---
@@ -72,14 +72,17 @@ Ce guide accompagne le fondateur pour mener les 15 entretiens exploratoires avec
 
 ## 7. Démonstration du renvoi et clôture (5 min)
 
-> **Démonstration :** le fondateur montre sur un téléphone de test comment activer le renvoi d'appel conditionnel (code `**61*numéro**30#`), puis passe un appel de test.
+> **Démonstration :** le fondateur montre sur un téléphone de test comment activer le renvoi d'appel sur non-réponse après 20 secondes (code `**61*numéro**20#`, comme le scénario de la section 5 et le test de l'[étude](../etude/etude-avant-developpement.md#prérequis-avant-le-démarrage-du-mvp)), puis passe un appel de test et désactive le renvoi (`##61#`).
+>
+> **Numéro cible :** le numéro 09 de la plateforme s'il est déjà commandé (H-02) ; sinon le numéro d'un second téléphone du fondateur, qu'il fait sonner devant l'artisan. Le renvoi se fait toujours depuis le téléphone de test du fondateur, jamais depuis celui de l'artisan. Le code et le délai réels varient selon l'opérateur : voir le kit de la matrice de renvoi (P0-06).
 
-23. *(Après la démo)* Ce type de manipulation vous semble-t-il faisable au quotidien ?
-24. *(Si la messagerie vocale est écrasée)* Si le renvoi remplaçait votre messagerie vocale habituelle, cela vous poserait-il un problème ?
+23. *(Après la démo)* Qu'est-ce qui vous paraît simple, et qu'est-ce qui vous paraît compliqué, dans cette manipulation ?
+24. *(Si la messagerie vocale est écrasée)* Si le renvoi remplaçait votre messagerie vocale habituelle, qu'est-ce que cela changerait pour vous ?
 
-> **Question pilote :** Seriez-vous intéressé pour tester ce service gratuitement pendant quelques semaines, sur votre propre ligne, et nous donner votre retour ?
+> **Question pilote :** Nous cherchons quelques artisans pour tester ce service gratuitement pendant quelques semaines, sur leur propre ligne. Qu'en pensez-vous, et à quelles conditions le feriez-vous ?
 
-- Si oui : noter le contact pour le recrutement pilote.
+- Noter dans la grille « Oui », « Non » ou « Peut-être » d'après la réponse, et les conditions dans « Remarques ».
+- Si oui : noter le contact pour le recrutement pilote (hors dépôt).
 - Remercier l'artisan pour son temps.
 
 ---
