@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 12:31 UTC, par l'agent de développement de P0-03 · ☁️ (annonce de DEV-1).*
+*Dernière mise à jour : 2026-12-04 13:35 UTC, par l'agent de développement de P0-03 · ☁️ (fin de DEV-1, PR #10).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) | 🚧 DEV-1 en cours | PR, puis recette par un agent distinct |
+| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) · PR #10 | DEV-1 terminée | RECETTE-1 par un agent distinct |
 
 ### Sessions fusionnées dans `main`
 
@@ -36,7 +36,7 @@ Heures en UTC.
 
 ### Prêtes à lancer
 
-**`P0-03` Kit du corpus d'appels de test** (☁️, aucune clé) est prête : P0-02 est fusionnée. `P0-04` attend P0-03 ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07.
+**`P0-03`** est en recette (PR #10). `P0-04` attend la fusion de P0-03 ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07.
 
 ### Tâches du fondateur en attente
 
@@ -49,6 +49,7 @@ Heures en UTC.
 
 ### Points d'attention
 
+- **P0-03 (PR #10) : deux points pour le fondateur avant `H-04`.** Les 50 adresses (mairies, sources publiques) sont à vérifier sur adresse.data.gouv.fr, inaccessible depuis le cloud ; l'enregistrement recommandé passe par Twilio (stockage probablement hors UE, suppression le jour même) : accepter ou prendre l'option OVHcloud.
 - **Sessions cloud : entrées en commentaire.** Les entrées des PR #4, #5 et #6 ont été reportées. Les prochaines sessions cloud laisseront un commentaire « Entrée de suivi » sur leur PR, à réconcilier après fusion ou au moins une fois par jour de travail.
 
 - **Job CI `tests-urgences` toléré à vide.** P0-01 accepte le code 5 de pytest (aucun test collecté) : `|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`. P1-05 **doit retirer cette tolérance** quand elle ajoute les tests d'urgence, sinon le job ne bloquera jamais (consigne ajoutée dans la fiche P1-05).
@@ -126,5 +127,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 08:14 | P0-02 | RECETTE-3 | Agent de recette · ☁️ | `32b521c` (rapport `5dcfa6c`) | #7 | À CORRIGER | 0 bloquant, 4 majeurs : flamme sur un élément électrique (0/15, dont l'exclusion « fait des flammes bleues » de CORR-5) ; fumée vue sans mot de lieu et « a mis le feu » (0/10) ; « se sentir mal » + appareil à combustion (0/9) ; gazinière qui fuit, mots non collés (0/9). 5 mineurs (« gas », formulations rares, faux positif du détecteur de fumée à pile, flammes jaunes qui sortent → CO, en-tête de la PR périmé). Défauts du cycle 2 corrigés (36/36) ; scripts inchangés depuis `eb7ac19` ; choix de CORR-5 sûrs sauf les flammes bleues ; 576/576 au détecteur du recetteur ; 48/50 urgences et 1/30 faux positif à l'aveugle ; CI verte. Non fusionnée (verdict) ; un cycle 4 serait REFUSÉ, décision du fondateur | [cycle 3](docs/rapports/P0-02-recette-cycle-3.md) |
 | 2026-12-04 10:58 | P0-02 | CORR-6 | Agent de correction · ☁️ | `7a921ce` | #7 | Corrigé | Correction de RECETTE-3 (À CORRIGER sur `32b521c`) : 4 majeurs et 5 mineurs, aucun contesté. M1 flamme ou arc sur un élément électrique (`elec_15`), exclusions de couleur de `feu_05` limitées aux appareils à combustion ; M2 fumée vue ou qui entre (`feu_20`), « mettre le feu » à tous les temps (`feu_04`) ; M3 « se sentir mal », « pas bien », « mal au cœur », « mal de crâne » + appareils à combustion (`co_04` à `co_07`) ; M4 appareil à gaz + fuite ou odeur, mots non collés (`gaz_14`) ; m1 « gas » ; m2 intoxiqués, 220 volts, foudroyé, à nu, ventilo, clou, refoule (`co_09`) ; m3 détecteur de fumée à pile accepté par écrit ; m4 flammes qui sortent → incendie (`feu_19`) ; m5 en-tête de la PR. Règles (`62461f3`), cas de test (`e2fa836`), `urgences.md` et lemmatisation pour P1-05 (`e8cedf2`), rapport (`7a921ce`). v6 : 963/963 ; sondes recette 3 84/84 ; produit croisé 2 982/2 982 ; faux positifs 1/60 et 2/25 (acceptés par écrit). Scripts inchangés. CI verte, `mergeable` clean. Prochaine action : décision de fusion par le fondateur (pas de 4e recette, cycle 4 = REFUSÉ) | [P0-02](docs/rapports/P0-02.md) |
 | 2026-12-04 12:24 | P0-02 | FUSION | Fondateur | `bb8a40a` | #7 | Fusionnée | Sans 4e recette (cycle 4 = REFUSÉ), sur décision du fondateur après CORR-6 ; CI verte sur `7a921ce` | — |
+| 2026-12-04 13:35 | P0-03 | DEV-1 | Agent dev · ☁️ | `f39c9a9` | #10 | Livré | Kit du corpus : 50 scénarios (17 plombier, 17 chauffagiste, 16 électricien ; 10 intentions ; 8 urgences ; 6 pièges ; 39 adresses difficiles de mairies sourcées), procédure Twilio recommandée (mode dialogue, WAV 8 kHz, appelant canal 1, ~11 $ / 50 appels) comparée à OVHcloud CCS et softphone, format d'annotation `ref/1` (EBNF, lecture, exemple validé), consentement et conservation, modèle de manifeste. Écarts : adresses à vérifier sur la BAN au poste (bloquée depuis le cloud), stockage Twilio hors UE à valider par le fondateur | [P0-03](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-jb6m9t/docs/rapports/P0-03.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
