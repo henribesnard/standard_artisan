@@ -12,14 +12,14 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 06:58 UTC, par l'agent de correction · ☁️ (annonce de CORR-3 de P0-02, PR #7).*
+*Dernière mise à jour : 2026-12-04 06:59 UTC, par l'agent de recette · ☁️ (annonce de RECETTE-3 de P0-06, PR #8).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 CORR-3 en cours (depuis 06:58) : correction de la revue sécurité indépendante des scripts d'urgence (NON CONFORME : 2 bloquants, 4 majeurs, 6 mineurs, `docs/rapports/P0-02-revue-securite-urgences.md`) | Fin de CORR-3, puis RECETTE-2 avec `prompts/recette/RECETTE.md` (PR #7) |
-| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🔍 RECETTE-2 : ACCEPTÉ (0 bloquant, 0 majeur, 4 mineurs), tête `17809c9`, CI verte ; **non fusionnée : conflit** (README.md, docs/TACHES_MANUELLES.md) depuis la fusion de #9 | Fusion de `main` dans la branche (CORR-2, conflits seulement), puis fusion par le fondateur (PR #8) |
+| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🔍 En recette : RECETTE-3 (limitée à la fusion de `main`, CORR-2 `f9068f9`) | Rapport de recette cycle 3, puis fusion par l'agent de recette si ACCEPTÉ (PR #8) |
 
 ### Sessions fusionnées dans `main`
 
