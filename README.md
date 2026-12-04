@@ -15,8 +15,8 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | | |
 | --- | --- |
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
-| **Étape actuelle** | Socle du dépôt posé (`P0-01`). Trois sessions cloud sans clé sont prêtes et peuvent tourner en parallèle : `P0-02`, `P0-06`, `P0-07` |
-| **Étape suivante** | Lancer `P0-02` Spécifications fonctionnelles, `P0-06` Kit matrice de renvoi, `P0-07` Kit entretiens (☁️ cloud, aucune clé) |
+| **Étape actuelle** | Kit entretiens artisans et partenariats éditeurs livré (`P0-07`). Le fondateur peut recruter les artisans (`H-06`) et contacter les éditeurs (`H-07`) |
+| **Étape suivante** | Lancer `P0-02` Spécifications fonctionnelles, `P0-06` Kit matrice de renvoi (☁️ cloud, aucune clé). Exécuter `H-06` (15 entretiens) et `H-07` (contacts éditeurs) |
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
@@ -45,7 +45,7 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
 | P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | ⬜ À venir | |
 | P0-06 | [Kit de la matrice de renvoi d'appel](prompts/sessions/P0-06-kit-matrice-renvoi.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
-| P0-07 | [Kit entretiens artisans et partenariats éditeurs](prompts/sessions/P0-07-kit-entretiens-partenariats.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
+| P0-07 | [Kit entretiens artisans et partenariats éditeurs](docs/rapports/P0-07.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #9 |
 | P0-08 | [Revue de la porte 0](prompts/sessions/P0-08-revue-porte-0.md) | ☁️ | aucune | P0-05, P0-06, P0-07, H-02, H-05, H-06, H-07 | ⬜ À venir | |
 
 ### Phase 1 — MVP (S4-S10)
