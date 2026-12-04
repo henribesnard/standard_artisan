@@ -1,0 +1,62 @@
+# Configuration du banc d'essai STT (P0-04). Format : docs/resultats/banc-stt/FORMAT.md § 2.
+# Aucune clé ici : seulement le NOM de la variable d'environnement qui la contient.
+# Documentation et tarifs vérifiés le 2026-12-04 (sources dans FORMAT.md § 7).
+
+[banc]
+langue = "fr"
+frequence_hz = 8000          # audio envoyé aux fournisseurs : PCM 16 bits mono à 8 kHz
+duree_bloc_ms = 20           # cadence d'envoi en temps réel
+attente_apres_audio_s = 15   # délai maximal sans message après la fin de l'audio
+
+[detection_parole]           # découpage en énoncés de l'appelant, base des latences
+seuil_dbfs = -40.0
+silence_min_ms = 500
+parole_min_ms = 100
+
+[ban]                        # API de géocodage de la Géoplateforme (ex-API Adresse)
+url = "https://data.geopf.fr/geocodage/search"
+index = "address"
+score_min = 0.0              # en dessous, le résultat BAN est rejeté (0 = toujours accepté)
+pause_s = 0.05               # pause entre deux requêtes (rester sous la limite d'usage)
+
+[fournisseurs.mistral]
+adaptateur = "providers.stt.mistral:fabrique"
+cle_env = "MISTRAL_API_KEY"
+modele = "voxtral-mini-transcribe-realtime-3"
+prix_minute = 0.008
+devise = "USD"
+source_prix = "docs.mistral.ai, fiche Voxtral Mini Transcribe Realtime 3, consultée le 2026-12-04"
+[fournisseurs.mistral.options]
+target_streaming_delay_ms = 480   # multiple de 80 entre 80 et 1200, ou 2400
+
+[fournisseurs.gladia]
+adaptateur = "providers.stt.gladia:fabrique"
+cle_env = "GLADIA_API_KEY"
+modele = "solaria-1"              # seul modèle temps réel documenté ; essayer "solaria-3" en P0-05
+prix_minute = 0.0078              # Solaria-1 temps réel, 0,47 €/h (0-100 h/mois)
+devise = "EUR"
+source_prix = "gladia.io/pricing, offre Self-serve, consultée le 2026-12-04"
+[fournisseurs.gladia.options]
+region = "eu-west"                # traitement dans l'UE (invariant 4)
+endpointing = 0.3                 # secondes de silence qui terminent un énoncé
+
+[fournisseurs.deepgram]
+adaptateur = "providers.stt.deepgram:fabrique"
+cle_env = "DEEPGRAM_API_KEY"
+modele = "nova-3"
+prix_minute = 0.0048              # Nova-3 monolingue en flux, tarif promotionnel affiché
+devise = "USD"
+source_prix = "deepgram.com/pricing, paiement à l'usage, consultée le 2026-12-04"
+[fournisseurs.deepgram.options.parametres]
+endpointing = 300                 # ms de silence avant de finaliser
+punctuate = true
+smart_format = false              # la normalisation du banc convertit déjà les nombres
+
+# Fournisseur simulé, sans réseau ni clé : sert aux tests et à la répétition à blanc.
+[fournisseurs.simulation]
+actif = false
+adaptateur = "bench.simulation:fabrique"
+modele = "simulation-1"
+prix_minute = 0.0
+devise = "EUR"
+source_prix = "fournisseur simulé"
