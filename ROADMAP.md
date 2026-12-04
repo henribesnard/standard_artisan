@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 08:06 UTC, par l'agent de correction · ☁️ (CORR-5 de P0-02, PR #7 : 3 majeurs et 3 mineurs de RECETTE-2 corrigés ; prochaine action RECETTE-3).*
+*Dernière mise à jour : 2026-12-04 08:07 UTC, par l'agent de recette · ☁️ (RECETTE-3 de P0-02, PR #7, en cours sur `32b521c`).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔧 CORR-5 terminée sur `32b521c` : 3 majeurs et 3 mineurs de RECETTE-2 corrigés, aucun contesté ; CI verte | RECETTE-3 avec `prompts/recette/RECETTE.md` (PR #7). **Un 4e cycle de recette donnerait REFUSÉ** |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔍 En recette : RECETTE-3 sur `32b521c` (après CORR-5), démarrée le 2026-12-04 08:07 UTC | Verdict de RECETTE-3, puis fusion si ACCEPTÉ. **Un 4e cycle de recette donnerait REFUSÉ** |
 
 ### Sessions fusionnées dans `main`
 
