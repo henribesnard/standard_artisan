@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 08:14 UTC, par l'agent de recette · ☁️ (RECETTE-3 de P0-02, PR #7 : À CORRIGER, 4 majeurs ; prochaine action : décision du fondateur, un 4e cycle de recette donnerait REFUSÉ).*
+*Dernière mise à jour : 2026-12-04 08:20 UTC, par l'agent de correction · ☁️ (CORR-6 de P0-02, PR #7 : en cours, voie 1 choisie par le fondateur ; prochaine action : décision de fusion par le fondateur, pas de 4e recette).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔍 RECETTE-3 terminée sur `32b521c` (rapport `5dcfa6c`) : **À CORRIGER**, 0 bloquant, 4 majeurs, 5 mineurs ; CI verte ; non fusionnée | **Décision du fondateur** : voie 1, CORR-6 sur les 4 majeurs (petits, dans le périmètre), puis la recette du cycle 4 rend REFUSÉ d'office et le fondateur décide de la fusion ; ou voie 2, accord explicite sur les 4 majeurs, reportés en entrée bloquante de P1-05. Voir le [rapport cycle 3](https://github.com/henribesnard/standard_artisan/blob/session/P0-02-specifications/docs/rapports/P0-02-recette-cycle-3.md) |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 CORR-6 en cours (correction des 4 majeurs et 5 mineurs de RECETTE-3, familles entières) | Décision de fusion par le fondateur (pas de 4e recette, cycle 4 = REFUSÉ). Voir le [rapport cycle 3](https://github.com/henribesnard/standard_artisan/blob/session/P0-02-specifications/docs/rapports/P0-02-recette-cycle-3.md) |
 
 ### Sessions fusionnées dans `main`
 
