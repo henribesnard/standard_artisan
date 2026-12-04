@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:35 UTC, par l'agent de développement de P0-03 · ☁️ (fin de DEV-1, PR #10).*
+*Dernière mise à jour : 2026-12-04 13:45 UTC, par l'agent de recette de P0-03 · ☁️ (début de RECETTE-1, PR #10).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) · PR #10 | DEV-1 terminée | RECETTE-1 par un agent distinct |
+| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) · PR #10 | 🔍 En recette : RECETTE-1 | Verdict de RECETTE-1 |
 
 ### Sessions fusionnées dans `main`
 
