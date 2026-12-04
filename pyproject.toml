@@ -20,10 +20,15 @@ backoffice = [
     "asyncpg>=0.30",
     "jinja2>=3.1",
 ]
-bench = []
+bench = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "websockets>=14",
+]
 providers = [
     "livekit-plugins-mistralai>=1.8,<2",
     "livekit-plugins-deepgram>=1.8,<2",
+    "websockets>=14",
 ]
 dev = [
     "ruff>=0.8",

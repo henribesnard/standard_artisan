@@ -15,8 +15,8 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | | |
 | --- | --- |
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
-| **Étape actuelle** | Spécifications fonctionnelles et scripts d'urgence rédigés (`P0-02`) ; kits de la phase 0 livrés : renvoi d'appel (`P0-06`), entretiens artisans et partenariats éditeurs (`P0-07`), corpus d'appels de test (`P0-03` : 50 scénarios, procédure d'enregistrement, format d'annotation, consentement, dans [docs/corpus/](docs/corpus/)). `P0-04` Banc d'essai STT est débloquée. Le fondateur peut enregistrer le corpus (`H-04`) avec la [procédure](docs/corpus/procedure-enregistrement.md) |
-| **Étape suivante** | Lancer `P0-04` Banc d'essai STT : outillage (☁️, clés facultatives). Exécuter `H-04` (corpus : compte Twilio, consentements, 30 à 50 appels), `H-03` (SIM) puis `H-05` (tests de renvoi), `H-06` (15 entretiens) et `H-07` (contacts éditeurs). Envoyer le dossier juriste (`H-08`) |
+| **Étape actuelle** | Spécifications fonctionnelles et scripts d'urgence rédigés (`P0-02`) ; kits de la phase 0 livrés : renvoi d'appel (`P0-06`), entretiens artisans et partenariats éditeurs (`P0-07`), corpus d'appels de test (`P0-03` : 50 scénarios, procédure d'enregistrement, format d'annotation, consentement, dans [docs/corpus/](docs/corpus/)) ; outil du banc d'essai STT (`P0-04` : adaptateurs Mistral, Gladia, Deepgram, métriques, rapport, dans [bench/](bench/) et la [procédure d'exécution](docs/resultats/banc-stt/FORMAT.md)). Le fondateur peut enregistrer le corpus (`H-04`) avec la [procédure](docs/corpus/procedure-enregistrement.md) |
+| **Étape suivante** | Exécuter `H-01` (comptes Gladia et Deepgram) et `H-04` (corpus : compte Twilio, consentements, 30 à 50 appels), `H-03` (SIM) puis `H-05` (tests de renvoi), `H-06` (15 entretiens) et `H-07` (contacts éditeurs). Envoyer le dossier juriste (`H-08`). Puis lancer `P0-05` (💻, banc STT sur le corpus réel) |
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
@@ -42,8 +42,8 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ✅ Fusionnée | #3 |
 | P0-02 | [Spécifications fonctionnelles et scripts d'appel](docs/rapports/P0-02.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #7 |
 | P0-03 | [Kit du corpus d'appels de test](docs/rapports/P0-03.md) | ☁️ | aucune | P0-02 | ✅ Fusionnée | #10 |
-| P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⏳ Prête | |
-| P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | ⬜ À venir | |
+| P0-04 | [Banc d'essai STT : outillage](docs/rapports/P0-04.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ✅ Fusionnée | #12 |
+| P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | 🔒 Bloquée (H-01, H-04) | |
 | P0-06 | [Kit de la matrice de renvoi d'appel](docs/rapports/P0-06.md) | 💻 | aucune | P-00 | ✅ Fusionnée | #8 |
 | P0-07 | [Kit entretiens artisans et partenariats éditeurs](docs/rapports/P0-07.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #9 |
 | P0-08 | [Revue de la porte 0](prompts/sessions/P0-08-revue-porte-0.md) | ☁️ | aucune | P0-05, P0-06, P0-07, H-02, H-05, H-06, H-07 | ⬜ À venir | |
