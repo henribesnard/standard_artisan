@@ -24,8 +24,10 @@ L'agent vocal décroche et prononce la phrase d'accueil (voir [accueil-et-rgpd.m
 ### Étape 3 — Détection d'urgence
 
 **Pendant toute la durée de l'appel**, un module déterministe (règles fixes, sans modèle de langage) surveille les tours de parole de l'appelant dans la transcription et les compare aux règles d'urgence (expressions en mots entiers, règles de proximité, combinaisons, exclusions : voir [urgences.md](urgences.md) et [urgences.yaml](urgences.yaml)). Si une règle correspond :
-- le script de la catégorie détectée (gaz, incendie / fumée, électrisation, CO, électrique, selon la priorité) est déclenché immédiatement ; une autre catégorie détectée ensuite déclenche aussi son script, sauf si un script déjà prononcé la couvre (table d'enchaînement de [urgences.md](urgences.md)) ;
+- le script de la catégorie détectée (gaz, incendie / fumée, électrisation, CO, électrique, selon la priorité) est déclenché immédiatement ; une autre catégorie détectée ensuite déclenche aussi son script, sauf si un script déjà prononcé la couvre, ou sous forme de variante (table d'enchaînement de [urgences.md](urgences.md)) ;
 - le parcours nominal est interrompu.
+
+Si aucune règle ne correspond mais que l'appelant emploie un terme d'inquiétude ou de danger (liste fixe `repli_doute`), l'agent prononce une fois la phrase de repli (« Si vous pensez qu'il y a un danger, n'attendez pas : appelez les pompiers au dix-huit, ou le cent douze. ») puis reprend le parcours (section « Limite connue et critère de P1-05 » d'[urgences.md](urgences.md)).
 
 **Entrée :** transcription en continu.
 **Sortie :** soit le parcours continue normalement, soit le script d'urgence prend le relais.
