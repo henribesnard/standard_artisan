@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:42 UTC, par l'agent de recette de P0-04 · ☁️ (RECETTE-1 ACCEPTÉ, PR #12 fusionnée par l'agent de recette).*
+*Dernière mise à jour : 2026-12-04 14:10 UTC, par l'agent de correction de P0-04 · ☁️ (annonce de CORR-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | État | Passe en cours | Qui |
 | --- | --- | --- | --- | --- | --- |
-| Aucune | — | — | — | — | — |
+| P0-04 Banc d'essai STT : outillage (correction des mineurs) | `claude/project-thread-fjujbi` | *(à créer)* | 🚧 En cours | CORR-1 : 4 mineurs de RECETTE-1, à la demande du fondateur | Agent de correction · ☁️ |
 
 ### Sessions fusionnées dans `main`
 
