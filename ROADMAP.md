@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 12:51 UTC, par l'agent de recette de P0-03 · ☁️ (FUSION de P0-03, PR #10).*
+*Dernière mise à jour : 2026-12-04 12:59 UTC, par l'agent de correction de P0-03 · ☁️ (annonce de CORR-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| — | — | — | Aucune session en vol |
+| P0-03 Kit du corpus (correction des 5 mineurs de RECETTE-1, demandée par le fondateur) | `claude/project-thread-jb6m9t` (repartie de `main`) | 🚧 CORR-1 en cours | Nouvelle PR, puis RECETTE-2 |
 
 ### Sessions fusionnées dans `main`
 
