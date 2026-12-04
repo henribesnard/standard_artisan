@@ -20,7 +20,7 @@ Heures en UTC.
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔧 RECETTE-1 : À CORRIGER (5 majeurs) | CORR-2 avec `prompts/recette/CORRECTION.md` (agent dev), puis recette cycle 2 |
 | P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔍 En recette : RECETTE-1 (agent de recette · ☁️, démarrée 2026-12-04 06:25) | Verdict de la recette cycle 1 (PR #9) |
-| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 livré | PR #8 ouverte, en attente de recette |
+| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🔍 En recette : RECETTE-1 (agent de recette · ☁️, démarrée 2026-12-04 06:25) | Verdict de la recette cycle 1 (PR #8) |
 
 ### Sessions fusionnées dans `main`
 
