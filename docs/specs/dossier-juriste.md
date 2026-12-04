@@ -22,21 +22,21 @@ Texte mot pour mot dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Phr
 
 ### 2. Script d'urgence gaz
 
-Textes mot pour mot, sources officielles et justification de l'ordre des consignes dans [urgences.md](urgences.md), section « Scripts d'urgence ». Scripts corrigés le 2026-12-04 après la [revue sécurité indépendante](../rapports/P0-02-revue-securite-urgences.md) (passe CORR-3).
+Textes mot pour mot, sources officielles et justification de l'ordre des consignes dans [urgences.md](urgences.md), section « Scripts d'urgence ». Scripts corrigés le 2026-12-04 après la [première](../rapports/P0-02-revue-securite-urgences.md) (passe CORR-3) et la [deuxième revue sécurité indépendante](../rapports/P0-02-revue-securite-urgences-2.md) (passe CORR-4 : script incendie fondé sur l'origine du feu, variantes « électrisation après incendie » et « après CO », scripts raccourcis, phrase de repli).
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
-> Premièrement : sortez du logement tout de suite, avec toutes les personnes présentes. Ne touchez à aucun interrupteur ni appareil électrique : n'allumez pas et n'éteignez pas la lumière. Ne faites aucune flamme.
+> Premièrement : sortez tout de suite, avec tout le monde. Vous pouvez m'écouter en sortant. Aucun interrupteur, même pour éteindre la lumière, aucun appareil électrique, aucune flamme.
 >
-> Deuxièmement : en sortant, seulement si c'est sur votre passage, fermez le robinet de gaz ou le bouton de la cuisinière, et ouvrez une fenêtre.
+> Deuxièmement : en sortant, seulement si c'est sur votre passage, fermez le gaz et ouvrez une fenêtre.
 >
 > Troisièmement : une fois dehors, loin du logement, appelez les pompiers au dix-huit, ou le cent douze.
 >
-> Pour le gaz de ville, appelez aussi Urgence Sécurité Gaz : zéro huit cents, quarante-sept, trente-trois, trente-trois. Je répète : zéro huit cents, quarante-sept, trente-trois, trente-trois.
+> Pour le gaz de ville, appelez aussi GRDF : zéro huit cents, quarante-sept, trente-trois, trente-trois. Je répète : zéro huit cents, quarante-sept, trente-trois, trente-trois.
 >
 > Personne sourde ou malentendante : le cent quatorze, par SMS.
 >
-> Je préviens l'artisan de votre appel. Ne retournez pas dans le logement avant l'arrivée des secours.
+> Je préviens l'artisan. Ne revenez pas avant l'arrivée des secours.
 >
 > Raccrochez maintenant et sortez. »
 
@@ -54,7 +54,7 @@ Textes mot pour mot, sources officielles et justification de l'ordre des consign
 >
 > Personne sourde ou malentendante : le cent quatorze, par SMS.
 >
-> Je préviens l'artisan de votre appel. Ne retournez pas dans le logement avant l'arrivée des secours.
+> Je préviens l'artisan. Ne retournez pas dans le logement avant l'arrivée des secours.
 >
 > Raccrochez maintenant et sortez. »
 
@@ -62,15 +62,17 @@ Textes mot pour mot, sources officielles et justification de l'ordre des consign
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
-> Si le feu ou la fumée est chez vous, ou si l'escalier est sans fumée : sortez tout de suite avec toutes les personnes présentes. Fermez la porte de la pièce en feu et la porte d'entrée. Ne prenez pas l'ascenseur. Une fois dehors, appelez les pompiers au dix-huit, ou le cent douze.
+> Si le feu est chez vous : sortez tout de suite, avec tout le monde. Fermez la porte de la pièce en feu et la porte d'entrée. Pas d'ascenseur.
 >
-> Si la fumée est dans l'escalier ou sur le palier : ne sortez pas. Fermez votre porte, mouillez-la, et mettez des linges mouillés en bas. Allez à la fenêtre pour qu'on vous voie, et appelez tout de suite le dix-huit ou le cent douze.
+> Si le feu est ailleurs dans l'immeuble, ou s'il y a de la fumée dans l'escalier : restez chez vous. Fermez la porte, mouillez-la, mettez des linges mouillés en bas, et montrez-vous à la fenêtre. Ne sortez que si le feu ou la fumée entre chez vous et que l'escalier est sans fumée.
 >
-> S'il y a de la fumée dans la pièce où vous êtes, baissez-vous près du sol.
+> Dans la fumée, baissez-vous.
+>
+> Dès que vous êtes dehors ou à l'abri, appelez les pompiers au dix-huit, ou le cent douze.
 >
 > Personne sourde ou malentendante : le cent quatorze, par SMS.
 >
-> Je préviens l'artisan de votre appel. Une fois sorti, ne retournez pas à l'intérieur.
+> Je préviens l'artisan. Une fois sorti, ne rentrez pas.
 >
 > Raccrochez maintenant et appelez le dix-huit. »
 
@@ -78,17 +80,17 @@ Textes mot pour mot, sources officielles et justification de l'ordre des consign
 
 > « ATTENTION. J'ai détecté une situation qui peut être dangereuse. Voici ce que vous devez faire immédiatement :
 >
-> Premièrement : ne touchez à rien. N'approchez pas du tableau électrique, des fils ni de l'appareil en cause.
+> Premièrement : ne touchez à rien, et n'approchez pas du tableau, des fils ni de l'appareil.
 >
-> Deuxièmement : s'il y a de l'eau, de la fumée, des flammes ou une odeur de brûlé, sortez du logement tout de suite et, une fois dehors, appelez les pompiers au dix-huit, ou le cent douze.
+> Deuxièmement : s'il y a de l'eau, de la fumée, des flammes ou une odeur de brûlé, sortez tout de suite et appelez de dehors le dix-huit ou le cent douze.
 >
-> Troisièmement : s'il n'y a ni eau ni fumée, et si le disjoncteur général est loin du danger, vous pouvez le couper, les mains sèches. Dans le doute, n'y touchez pas.
+> Troisièmement : sinon, et seulement si le disjoncteur général est loin du danger, coupez-le, les mains sèches. Dans le doute, n'y touchez pas.
 >
-> Si quelqu'un a été touché par le courant, ne le touchez pas et appelez le quinze, le dix-huit ou le cent douze.
+> Si quelqu'un a été touché par le courant, ne le touchez pas et appelez le quinze.
 >
 > Personne sourde ou malentendante : le cent quatorze, par SMS.
 >
-> Je préviens l'artisan de votre appel. Ne remettez pas le courant avant qu'un électricien ait vérifié l'installation.
+> Je préviens l'artisan. Ne remettez pas le courant avant la vérification d'un électricien.
 >
 > Raccrochez maintenant. S'il y a de l'eau ou de la fumée, sortez. »
 
@@ -102,15 +104,15 @@ Textes mot pour mot, sources officielles et justification de l'ordre des consign
 >
 > Troisièmement : appelez tout de suite le quinze, le dix-huit ou le cent douze.
 >
-> Restez près de la personne jusqu'à l'arrivée des secours.
+> Si vous n'êtes pas en danger, restez près de la personne jusqu'à l'arrivée des secours.
 >
 > Personne sourde ou malentendante : le cent quatorze, par SMS.
 >
-> Je préviens l'artisan de votre appel. Raccrochez maintenant et appelez le quinze. »
+> Je préviens l'artisan. Raccrochez maintenant et appelez le quinze. »
 
 ### 6 bis. Variante « électrisation après gaz » (urgences successives)
 
-Prononcée seulement quand une électrisation est signalée dans un appel où le script gaz a été prononcé (table d'enchaînement de [urgences.md](urgences.md)).
+Prononcée quand une électrisation est signalée dans un appel où le script gaz a été prononcé, et pas le script incendie (table d'enchaînement de [urgences.md](urgences.md)).
 
 > « ATTENTION, autre danger. Voici ce que vous devez faire :
 >
@@ -118,7 +120,49 @@ Prononcée seulement quand une électrisation est signalée dans un appel où le
 >
 > Sortez et, une fois dehors, appelez tout de suite le dix-huit ou le cent douze : dites qu'il y a une odeur de gaz et une personne touchée par le courant.
 >
+> Personne sourde ou malentendante : le cent quatorze, par SMS.
+>
 > Raccrochez maintenant et sortez. »
+
+### 6 ter. Variante « électrisation après incendie » (ajoutée par CORR-4)
+
+Prononcée quand une électrisation est signalée dans un appel où le script incendie a été prononcé : ni disjoncteur, ni « restez près de la personne » dans un logement en feu ou enfumé.
+
+> « ATTENTION, autre danger. Voici ce que vous devez faire :
+>
+> Ne touchez pas la personne. Ne touchez ni au tableau électrique ni à aucun interrupteur.
+>
+> Protégez-vous d'abord du feu et de la fumée, comme je viens de vous le dire : sortez si le feu est chez vous, sinon restez porte fermée.
+>
+> Appelez tout de suite les pompiers au dix-huit, ou le cent douze : dites qu'il y a un feu et une personne touchée par le courant.
+>
+> Personne sourde ou malentendante : le cent quatorze, par SMS.
+>
+> Raccrochez maintenant et appelez le dix-huit. »
+
+### 6 quater. Variante « électrisation après CO » (ajoutée par CORR-4)
+
+Prononcée quand une électrisation est signalée dans un appel où le script CO a été prononcé (et ni le gaz ni l'incendie).
+
+> « ATTENTION, autre danger. Voici ce que vous devez faire :
+>
+> Ne touchez pas la personne tant qu'elle peut encore être en contact avec le courant.
+>
+> Seulement si c'est sans danger, sans la toucher et sans eau autour de vous, coupez le courant au disjoncteur général.
+>
+> Laissez les portes et les fenêtres ouvertes, et appelez tout de suite le quinze ou le cent douze : dites qu'il y a une personne touchée par le courant et peut-être du monoxyde de carbone.
+>
+> Restez près de la personne seulement si vous vous sentez bien ; sinon, sortez.
+>
+> Personne sourde ou malentendante : le cent quatorze, par SMS.
+>
+> Raccrochez maintenant et appelez le quinze. »
+
+### 6 quinquies. Phrase de repli (ajoutée par CORR-4)
+
+Prononcée une fois par appel quand aucune règle d'urgence ne correspond mais que l'appelant emploie un terme d'inquiétude ou de danger (liste fixe `repli_doute` de [urgences.yaml](urgences.yaml)), et seule réponse permise quand l'appelant demande si sa situation est dangereuse :
+
+> « Si vous pensez qu'il y a un danger, n'attendez pas : appelez les pompiers au dix-huit, ou le cent douze. »
 
 ### 7. Information RGPD
 
@@ -151,9 +195,9 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 8. **L'ordre des consignes des cinq scripts et de la variante** est-il sûr et suffisant ? Il suit les consignes officielles citées dans [urgences.md](urgences.md) :
    - **gaz** (GRDF, fiche 13 du Carnet de santé habitat, service-public) : sortir sans étincelle ; fermer le robinet ou le bouton de la cuisinière et ouvrir une fenêtre **seulement en sortant et sur le passage** (la fiche 13 les place avant la sortie, GRDF ne les cite pas : nous avons choisi de ne pas retarder la sortie) ; appeler le **18 ou le 112** une fois dehors, et **aussi** GRDF pour le gaz de ville ;
    - **CO** (Santé publique France) : aérer, arrêter les appareils à combustion si possible, sortir, 15 / 18 / 112, 114 ;
-   - **incendie** (FNSPF, ministère du Logement, dépliant interministériel) : deux branches données d'emblée, sans question à l'appelant : **sortir** si le feu ou la fumée est chez lui (ou si l'escalier est libre), **rester enfermé**, porte fermée et mouillée, linges en bas, à la fenêtre, si la fumée est dans l'escalier ou sur le palier ; appeler le 18 tout de suite dans ce second cas ;
+   - **incendie** (FNSPF, ministère du Logement, dépliant interministériel, Ville de Paris) : deux branches fondées sur **l'origine du feu**, données d'emblée, sans question à l'appelant : **sortir** si le feu est chez lui ; **rester chez soi**, porte fermée et mouillée, linges en bas, à la fenêtre, si le feu est ailleurs dans l'immeuble ou si la fumée est dans l'escalier, et ne sortir que si le feu ou la fumée entre dans le logement et que l'escalier est sans fumée ; appeler le 18 dès que l'on est dehors ou à l'abri. Le feu **au-dessus** avec un escalier libre (le dépliant du ministère du Logement conseille alors de sortir) est traité comme un feu ailleurs (rester), comme le font la FNSPF et la Ville de Paris : ce choix est-il validé ?
    - **électrique** (INRS, Santé.fr, fiche 12, guide de remise en état) : ne toucher à rien, sortir s'il y a eau ou fumée, couper le disjoncteur seulement sans eau ni fumée, loin du danger, mains sèches, ne pas remettre le courant avant vérification par un électricien ;
-   - **électrisation** (INRS) : ne pas toucher la victime, couper le courant seulement sans danger, 15 / 18 / 112, rester près d'elle.
+   - **électrisation** (INRS) : ne pas toucher la victime, couper le courant seulement sans danger, 15 / 18 / 112, rester près d'elle si l'on n'est pas en danger.
    Faut-il ajouter, retirer ou inverser une consigne ? La dernière phrase « Raccrochez maintenant… » (qui met fin à l'appel pour que l'appelant sorte ou appelle les secours) est-elle acceptable dans les cinq scripts ? Le 114 est cité dans chaque script : est-ce utile, ou faut-il le réserver au SMS récapitulatif (question 18) ?
 
 9. **Le script d'urgence crée-t-il une obligation de résultat** pour la plateforme (l'appelant doit effectivement sortir et appeler) ou une obligation de moyens (la plateforme a donné les consignes) ? Quelle responsabilité en cas de dommage si l'appelant ne suit pas les consignes ?
@@ -176,11 +220,11 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 
 15. **Base légale de l'enregistrement audio (option).** Le texte d'accueil annonce l'enregistrement et permet de s'y opposer à tout moment (mécanisme d'opposition). Est-ce compatible avec la base « consentement » (art. 6.1.a, qui suppose un accord préalable et libre), ou faut-il soit demander un accord explicite (« acceptez-vous que l'appel soit enregistré ? »), soit retenir l'intérêt légitime avec droit d'opposition ? Voir [accueil-et-rgpd.md](accueil-et-rgpd.md).
 
-16. **Plusieurs urgences dans le même appel.** Depuis CORR-3, chaque catégorie détectée déclenche son script une fois, dans le même tour (priorité gaz, incendie, électrisation, CO, électrique) ou plus tard, sauf si un script déjà prononcé la **couvre** (ses consignes y sont, ou elles le contrediraient : après le gaz, ni le CO ni l'électrique, qui font manipuler ; après l'incendie, ni le CO, qui fait ouvrir les fenêtres, ni l'électrique). L'ancienne règle « une urgence moins prioritaire détectée ensuite est seulement journalisée » a été abandonnée : elle privait une victime électrisée des consignes qui la protègent. Après le gaz, l'électrisation reçoit une **variante** sans disjoncteur qui fait sortir l'appelant et appeler le 18 de dehors, alors que l'INRS demande de rester avec la victime. Cette table d'enchaînement ([urgences.md](urgences.md)) est-elle défendable ? L'arbitrage de la variante doit-il être validé par un professionnel de la sécurité ?
+16. **Plusieurs urgences dans le même appel.** Depuis CORR-3, chaque catégorie détectée déclenche son script une fois, dans le même tour (priorité gaz, incendie, électrisation, CO, électrique) ou plus tard, sauf si un script déjà prononcé la **couvre** (ses consignes y sont, ou elles le contrediraient : après le gaz, ni le CO ni l'électrique, qui font manipuler ; après l'incendie, ni le CO, qui fait ouvrir les fenêtres, ni l'électrique). L'ancienne règle « une urgence moins prioritaire détectée ensuite est seulement journalisée » a été abandonnée : elle privait une victime électrisée des consignes qui la protègent. Après le gaz, l'électrisation reçoit une **variante** sans disjoncteur qui fait sortir l'appelant et appeler le 18 de dehors, alors que l'INRS demande de rester avec la victime. Depuis CORR-4 (deuxième revue sécurité), deux autres variantes existent : **après l'incendie** (ni tableau ni interrupteur, se protéger du feu d'abord, 18 en signalant le feu et la victime, sans « restez près de la personne ») et **après le CO** (portes et fenêtres ouvertes, rester près de la victime seulement si l'on se sent bien). Reste un enchaînement sans variante : **gaz puis fumée dans l'escalier**, où l'appelant entend « sortez » (gaz) puis « restez chez vous » (incendie) ; le second script tranche (la fumée tue plus sûrement qu'une odeur de gaz). Cette table d'enchaînement ([urgences.md](urgences.md)) est-elle défendable ? Les arbitrages des variantes et l'ordre « gaz puis incendie » doivent-ils être validés par un professionnel de la sécurité (SDIS) ?
 
 ### Sur la détection et ses limites (ajoutées après la revue sécurité du 2026-12-04)
 
-17. **Faux négatifs résiduels.** La détection est déterministe : règles de mots, de proximité et de combinaison. La revue sécurité a montré qu'avant correction 21 formulations orales réalistes sur 29 ne déclenchaient rien. Après correction, les 83 cas positifs du YAML passent, mais ils ont été écrits par les auteurs des règles ; une urgence formulée autrement, ou mal transcrite, peut encore ne pas être détectée. Quelle est la responsabilité de la plateforme dans ce cas, au regard des questions 9 et 10 ? Que faut-il en dire à l'appelant (par exemple dans la phrase d'accueil : « en cas de danger, appelez le 18 ou le 112 ») et dans les CGV de l'artisan ?
+17. **Faux négatifs résiduels.** La détection est déterministe : règles de mots, de proximité et de combinaison. La revue sécurité a montré qu'avant correction 21 formulations orales réalistes sur 29 ne déclenchaient rien. Une deuxième revue, sur 76 formulations écrites sans connaître le lexique, en a encore trouvé 16 (21 %) ; CORR-4 les a ajoutées et couvre désormais les temps verbaux et les formes familières (140 cas positifs). Mais une liste de règles ne peut pas être exhaustive : une urgence formulée autrement, ou mal transcrite, peut encore ne pas être détectée. Le critère bloquant proposé pour P1-05 est un taux de rappel mesuré sur un jeu écrit sans connaître le lexique, et une phrase de repli fixe invite l'appelant inquiet à appeler le 18 ou le 112 (section « Limite connue et critère de P1-05 » d'[urgences.md](urgences.md)). Quelle est la responsabilité de la plateforme dans ce cas, au regard des questions 9 et 10 ? Que faut-il en dire à l'appelant (par exemple dans la phrase d'accueil : « en cas de danger, appelez le 18 ou le 112 ») et dans les CGV de l'artisan ?
 
 18. **SMS récapitulatif des numéros.** Après un script, l'appelant raccroche en ayant entendu les numéros une ou deux fois, sous stress. Envoyer automatiquement un SMS qui reprend les numéros (18, 112, 15, GRDF, 114), sans lien raccourci (invariant 7), est-il compatible avec l'interdiction de la prospection (loi n° 2025-594, question 14) et avec l'information RGPD (base légale, numéro de l'appelant traité pour un motif de sécurité) ?
 
@@ -205,6 +249,7 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 | Incendie domestique, conduite à tenir | [FNSPF, « Incendie domestique »](https://www.pompiers.fr/sites/default/files/publications/file/sqv_incendiedom.pdf), [ministère du Logement (DGALN), dépliant « Détecteur de fumée »](https://www.centre-val-de-loire.developpement-durable.gouv.fr/IMG/pdf/DGALN_Depliant_detecteur_de_fumee_mars_2013_cle08fae1.pdf), [dépliant interministériel « Incendie »](https://www.indre-et-loire.gouv.fr/contenu/telechargement/2269/10860/file/incendie.pdf), [Ville de Paris](https://www.paris.fr/pages/prevention-des-incendies-2530) |
 | Fuite de gaz, conduite à tenir (toute énergie gaz) | [Carnet de santé habitat, fiche 13 « Installation intérieure gaz »](https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/Fiche_13_-_Pages_de_carnet_de_sante_2015_web.pdf) |
 | Revue sécurité indépendante des scripts (2026-12-04) | [docs/rapports/P0-02-revue-securite-urgences.md](../rapports/P0-02-revue-securite-urgences.md) |
+| Deuxième revue sécurité indépendante (2026-12-04) | [docs/rapports/P0-02-revue-securite-urgences-2.md](../rapports/P0-02-revue-securite-urgences-2.md) |
 | Loi n° 2025-594 (démarchage téléphonique) | [actu-juridique.fr](https://www.actu-juridique.fr/affaires/droit-economique/reforme-du-demarchage-telephonique-mise-en-pratique-depuis-le-11-aout-2026/) |
 | Directive 2024/2853 (produits défectueux) | [EUR-Lex, ELI](https://eur-lex.europa.eu/eli/dir/2024/2853/oj/fra) (directive (UE) 2024/2853 du 23 octobre 2024) |
 | Étude avant développement | [docs/etude/etude-avant-developpement.md](../etude/etude-avant-developpement.md) |
@@ -214,7 +259,7 @@ Texte complet dans [accueil-et-rgpd.md](accueil-et-rgpd.md), section « Informat
 ## Livrables attendus du juriste
 
 1. **Validation ou correction** de la phrase d'accueil (variantes courte et longue).
-2. **Validation ou correction** des cinq scripts d'urgence, de la variante « électrisation après gaz » et de la table d'enchaînement.
+2. **Validation ou correction** des cinq scripts d'urgence, des trois variantes « électrisation après gaz, après incendie, après CO », de la phrase de repli et de la table d'enchaînement.
 3. **Réponses aux 21 questions** ci-dessus.
 4. **Modèle de CGV** adapté au service, incluant les clauses identifiées dans l'étude.
 5. **Modèle de contrat de sous-traitance RGPD** (art. 28).
