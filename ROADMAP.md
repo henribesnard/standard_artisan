@@ -12,7 +12,7 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 05:50 UTC, par l'agent dev P0-02 · 💻 (fin DEV-1).*
+*Dernière mise à jour : 2026-12-04 06:10 UTC, par l'agent dev P0-06 · 💻 (fin DEV-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
@@ -20,7 +20,7 @@ Heures en UTC.
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 DEV-1 livré | PR #7 ouverte, en attente de recette |
 | P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 DEV-1 livré | Branche prête, PR à créer (l'ancienne PR #7 a été réattribuée à P0-02 suite à une confusion de branches) |
-| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 | Recherche web + rédaction des 5 livrables dans `docs/renvoi/` et `docs/resultats/` |
+| P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 livré | PR #8 ouverte, en attente de recette |
 
 ### Sessions fusionnées dans `main`
 
@@ -95,5 +95,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-03 20:18 | P-04 | FUSION | Agent de recette · ☁️ | `d2cb7d3` | #6 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `02bf4b8`, mergeable clean, tête = rapport de recette, rien en attente du fondateur | — |
 | 2026-12-04 05:39 | P0-07 | DEV-1 | Agent dev · 💻 | `728fe19` | *(PR à créer)* | Livré | 6 livrables : guide d'entretien 30 min, plan de recrutement 15 artisans, grille de synthèse anonymisée (porte 0), courriels Obat/Tolteck/Extrabat/Batappli, fiches éditeurs sourcées, tableau de suivi. TACHES_MANUELLES H-06 et H-07 à jour | [P0-07](docs/rapports/P0-07.md) |
 | 2026-12-04 05:50 | P0-02 | DEV-1 | Agent dev · 💻 | `424a675` | #7 | Livré | 8 livrables dans `docs/specs/` : parcours d'appel (8 étapes + cas d'erreur), 10 intentions V1, qualification plombier/chauffagiste/électricien, script d'urgence mot pour mot (gaz/CO, incendie, électrique), urgences.yaml (31 expr., 202 var.), accueil + RGPD (AI Act art. 50), fiche type, critères MVP, dossier juriste H-08 (14 questions). Numéros vérifiés : GRDF 0 800 47 33 33, 18, 112 | [P0-02](docs/rapports/P0-02.md) |
+| 2026-12-04 06:10 | P0-06 | DEV-1 | Agent dev · 💻 | `5ee64ad` | #8 | Livré | 5 livrables : codes GSM par opérateur avec sources datées (4 réseaux + 6 MVNO), protocole de tests pas à pas (12 cas), grille de résultats vide + règle de décision porte 0 (seuil 3/4), liste d'achats SIM prépayées (30-60 €). H-03 et H-05 débloqués | [P0-06](docs/rapports/P0-06.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
