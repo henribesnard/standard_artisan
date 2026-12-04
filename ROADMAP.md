@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 06:35 UTC, par l'agent de correction · ☁️ (CORR-1 de P0-02 et P0-07, PR #9 ouverte).*
+*Dernière mise à jour : 2026-12-04 06:45 UTC, par l'agent de recette · ☁️ (annonce de RECETTE-1 de P0-02, PR #7).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 CORR-1 livré | PR #7, en attente de recette (cycle 1) |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔍 En recette (RECETTE-1) | PR #7 : verdict de l'agent de recette, puis fusion si ACCEPTÉ |
 | P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 CORR-1 livré | PR #9 ouverte, en attente de recette (cycle 1) |
 | P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 livré | PR #8 ouverte, en attente de recette |
 
