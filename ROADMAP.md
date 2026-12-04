@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 14:05 UTC, par l'agent de recette de P0-04 · ☁️ (début de RECETTE-1, PR #12).*
+*Dernière mise à jour : 2026-12-04 13:41 UTC, par l'agent de recette de P0-04 · ☁️ (fin de RECETTE-1, PR #12 : ACCEPTÉ, fusion en attente de la CI).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | État | Passe en cours | Qui |
 | --- | --- | --- | --- | --- | --- |
-| P0-04 Banc d'essai STT : outillage | `claude/project-thread-fjujbi` | #12 | 🔍 En recette | RECETTE-1 en cours sur `5c26cf3` (DEV-1 `982aa33` + rapport) | Agent de recette · ☁️ |
+| P0-04 Banc d'essai STT : outillage | `claude/project-thread-fjujbi` | #12 | 🔍 En recette | RECETTE-1 : ACCEPTÉ (4 mineurs) sur `5c26cf3`, rapport `3382d21` ; prochaine action : fusion par l'agent de recette après la CI (étape 14) | Agent de recette · ☁️ |
 
 ### Sessions fusionnées dans `main`
 
@@ -138,5 +138,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 13:06 | P0-03 | RECETTE-2 | Agent de recette · ☁️ | `4632f77` (rapport `9d74977`) | #11 | ACCEPTÉ | 0 bloquant, 0 majeur, 3 mineurs : § 5.2 étape 6 lue à la lettre refuse `C001.ref.txt` (jetons contrôlés avant d'être retirés) et, dans l'autre ordre, ne contrôle plus les jetons ni l'élision (`[brut]`, `(euh),`, `3'{…}`) ; § 5.2 muet sur le LF final ; « région non documentée » restée dans les Écarts du rapport de session (`P0-03.md:53`). m1, m2, m4, m5 corrigés, m3 corrigé dans la procédure et le consentement (source Twilio relue : US1 par défaut, Voice en IE1, enregistrement à confirmer). EBNF complète et non ambiguë : lecteur du recetteur, `C001` 79 mots et 11 entités, `0,5 bar,` valide, `…` isolé refusé, élisions collées, fin de fichier. Tests, ruff, mypy OK ; 164 liens, 0 erreur | [cycle 2](docs/rapports/P0-03-recette-cycle-2.md) |
 | 2026-12-04 13:06 | P0-03 | FUSION | Agent de recette · ☁️ | `0e91b7a` | #11 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `9d74977`, mergeable clean, tête = rapport de recette, rien en attente du fondateur avant fusion (vérification BAN et choix IE1 / US1 / OVHcloud dus avant H-04). `merged_at` 2026-12-04T13:06:30Z | — |
 | 2026-12-04 13:50 | P0-04 | DEV-1 | Agent dev · ☁️ | `982aa33` | #12 | Livré | Interface `StreamingSTT` et adaptateurs Mistral Voxtral Realtime, Gladia Live v2 (`eu-west`), Deepgram Nova-3, modèles et tarifs en configuration ; banc : lecteur `ref/1` (EBNF § 5.1), audio 8 kHz cadencé à 20 ms, WER normalisé, erreurs par entité, adresse avant / après BAN et plafond, latences p50 / p95, coût, CSV + rapport reproductibles ; corpus synthétique et fournisseur simulé ; `FORMAT.md` (API vérifiées le 2026-12-04). 93 tests sans clé ni réseau. Test réel non exécuté | [P0-04](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-fjujbi/docs/rapports/P0-04.md) |
+| 2026-12-04 13:40 | P0-04 | RECETTE-1 | Agent de recette · ☁️ | `5c26cf3` (rapport `3382d21`) | #12 | ACCEPTÉ | 0 bloquant, 0 majeur, 4 mineurs : `bench/reference.py:52-54` prend `²`, `½`, `Ⅻ` pour des lettres (EBNF : L*) ; `NOTE` non analysées selon `texte` (`reference.py:399-403`) ; `test_latences_mesurees` sensible à la charge (accélération ×20, 1 échec sur 34 passages, `tests/bench/test_banc.py:62,108`) ; `--config` est une option globale, pas d'`executer` (`FORMAT.md:68-69`). Lecteur `ref/1` conforme à l'EBNF du § 5.1 sur 47 cas (`C001` : 80 mots, 11 entités recomptés) ; WER et adresse recalculés à la main sur 2 cas (3/83, 2/83) ; envoi à 20 ms en temps réel mesuré (retard max 1,4 ms) ; `src/core/` sans import d'adaptateur ; clés jamais journalisées. Aucune clé ni API appelée : test réel non exécuté (P0-05). CI verte sur `5c26cf3` | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-fjujbi/docs/rapports/P0-04-recette-cycle-1.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
