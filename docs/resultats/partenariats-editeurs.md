@@ -11,9 +11,9 @@ Les fiches détaillées par éditeur sont dans [`docs/partenariats/fiches-editeu
 
 | Éditeur | Canal utilisé | Date 1er contact | Interlocuteur | Réponse reçue | Date RDV | Résultat RDV | API possible | Partenariat envisageable | Prochaine action | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Extrabat | | | | | | | | | Envoyer le courriel | Priorité 1 — API ouverte |
-| Obat | | | | | | | | | Envoyer le courriel | Priorité 2 — base CAPEB |
-| Tolteck | | | | | | | | | Envoyer le courriel | Priorité 3 — 30 000 artisans |
+| Extrabat | | | | | | | | | Envoyer le courriel | Priorité 1 — marketplace avec téléphonie, API à confirmer |
+| Obat | | | | | | | | | Envoyer le courriel | Priorité 2 — programme « Partenaires technologiques » |
+| Tolteck | | | | | | | | | Envoyer le courriel | Priorité 3 — 33 581 entreprises revendiquées |
 | Batappli | | | | | | | | | Envoyer le courriel | Priorité 4 — groupe ISAGRI |
 
 ### Légende
@@ -22,7 +22,7 @@ Les fiches détaillées par éditeur sont dans [`docs/partenariats/fiches-editeu
 | --- | --- |
 | **Canal utilisé** | E-mail, LinkedIn, formulaire web, téléphone |
 | **Date 1er contact** | Date d'envoi du premier message |
-| **Interlocuteur** | Nom et fonction de la personne contactée |
+| **Interlocuteur** | Fonction seulement (ex. « responsable partenariats ») : le nom reste dans les notes personnelles du fondateur, hors dépôt |
 | **Réponse reçue** | Oui / Non / Relance envoyée |
 | **Date RDV** | Date du rendez-vous téléphonique ou visio |
 | **Résultat RDV** | Résumé en une phrase |
@@ -53,6 +53,6 @@ Chaque rendez-vous doit couvrir au minimum :
 | Question | Réponse |
 | --- | --- |
 | Au moins un éditeur accepterait-il un partenariat ou une API privée ? | |
-| Extrabat confirme-t-il l'ouverture de son API pour notre cas d'usage ? | |
+| Extrabat confirme-t-il une API accessible à un nouveau partenaire pour notre cas d'usage ? | |
 | La sortie universelle (e-mail, PDF, CSV) est-elle suffisante en attendant ? | |
 | Un éditeur envisage-t-il un modèle marque blanche ? | |
