@@ -23,8 +23,8 @@ L'agent vocal décroche et prononce la phrase d'accueil (voir [accueil-et-rgpd.m
 
 ### Étape 3 — Détection d'urgence
 
-**Pendant toute la durée de l'appel**, un module déterministe (règles fixes, sans modèle de langage) surveille les mots-clés d'urgence dans la transcription (voir [urgences.md](urgences.md) et [urgences.yaml](urgences.yaml)). Si un mot-clé est détecté :
-- le script d'urgence est déclenché immédiatement ;
+**Pendant toute la durée de l'appel**, un module déterministe (règles fixes, sans modèle de langage) surveille les tours de parole de l'appelant dans la transcription et les compare aux règles d'urgence (expressions en mots entiers, combinaisons, exclusions : voir [urgences.md](urgences.md) et [urgences.yaml](urgences.yaml)). Si une règle correspond :
+- le script de la catégorie détectée (gaz, CO, incendie / fumée, électrique, électrisation, selon la priorité) est déclenché immédiatement ;
 - le parcours nominal est interrompu.
 
 **Entrée :** transcription en continu.
@@ -138,5 +138,5 @@ L'appelant indique vouloir joindre l'artisan à titre personnel (intention « ap
 1. **L'agent ne donne jamais de prix, de délai d'intervention ni de diagnostic.** Si l'appelant insiste : « C'est l'artisan qui vous donnera ces informations lors du rendez-vous de devis. »
 2. **L'agent ne divulgue jamais l'agenda ni l'adresse de l'artisan.**
 3. **Le script d'urgence (étape 3) est prioritaire** sur toutes les autres étapes : s'il se déclenche, il interrompt immédiatement le parcours en cours.
-4. **L'appelant peut s'opposer à l'enregistrement** à tout moment pendant l'appel. L'agent désactive alors l'enregistrement audio (la transcription continue pour le fonctionnement du service, mais n'est pas conservée au-delà de l'appel).
+4. **L'appelant peut s'opposer** à tout moment pendant l'appel, par un simple mot (« je m'oppose », « je ne veux pas être enregistré »). L'agent confirme (« C'est noté. ») et : l'enregistrement audio, s'il était activé, s'arrête et la partie déjà enregistrée est supprimée ; la transcription continue pendant l'appel, car elle est nécessaire pour établir la fiche, puis elle est **supprimée à la fin de l'appel** au lieu d'être conservée 30 jours. La fiche transmise à l'artisan est conservée normalement. Mêmes règles dans [accueil-et-rgpd.md](accueil-et-rgpd.md).
 5. **Journalisation :** chaque appel est journalisé avec un identifiant unique, l'horodatage, la durée, l'intention identifiée, le résultat (fiche complète, fiche partielle, raccroché, urgence, hors sujet, hostilité, prospection, appel personnel).

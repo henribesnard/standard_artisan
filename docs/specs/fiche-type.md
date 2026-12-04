@@ -18,7 +18,7 @@ Ces champs sont requis pour qu'une fiche soit considérée comme **complète** (
 | `adresse_intervention` | texte structuré | Adresse du lieu d'intervention, vérifiée dans la BAN |
 | `adresse_ban_score` | nombre (0 à 1) | Score de confiance du géocodage BAN |
 | `type_travaux` | texte | Description du problème ou des travaux demandés |
-| `creneau` | texte ou date | Créneau de rendez-vous posé, ou « à confirmer » |
+| `creneau` | texte ou date | Créneau de rendez-vous daté (jour et demi-journée au moins), ferme ou « à confirmer par l'artisan » ; vide si aucun créneau daté |
 
 ### Champs facultatifs
 
@@ -54,7 +54,7 @@ Une fiche est **complète** si et seulement si les conditions suivantes sont tou
 3. Le numéro de rappel est renseigné (`telephone_appelant` non vide).
 4. L'adresse d'intervention est renseignée et vérifiée dans la BAN avec un score de confiance supérieur ou égal à 0.5 (`adresse_intervention` non vide et `adresse_ban_score` >= 0.5).
 5. Le type de travaux est décrit (`type_travaux` non vide).
-6. Un créneau est posé ou proposé (`creneau` non vide).
+6. Un créneau daté est posé, ferme ou à confirmer par l'artisan (`creneau` contient au moins un jour et une demi-journée ; « à confirmer » sans date ne compte pas).
 
 Cette définition est reprise dans [criteres-mvp.md](criteres-mvp.md) pour le calcul de l'indicateur « appel qualifié exploitable ».
 

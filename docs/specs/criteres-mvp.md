@@ -28,16 +28,18 @@ Un appel est **qualifié exploitable** si et seulement si :
    - numéro de rappel renseigné ;
    - adresse d'intervention vérifiée dans la BAN avec un score >= 0.5 ;
    - type de travaux décrit ;
-   - créneau posé ou proposé.
+   - créneau posé : un créneau **daté** (jour et demi-journée au moins) figure sur la fiche, qu'il soit ferme ou marqué « à confirmer par l'artisan ». Un champ `creneau` qui vaut seulement « à confirmer », sans date, **ne compte pas**. C'est ainsi que cette spécification lit le « rendez-vous posé » de l'étude : en V1, l'agent propose des créneaux que l'artisan confirme ensuite.
 
 ### Urgence mal orientée
 
 Une urgence est **mal orientée** si et seulement si :
 
-1. L'appel contient un ou plusieurs mots-clés d'urgence définis dans [urgences.yaml](urgences.yaml).
-2. Le script d'urgence correspondant n'a **pas** été déclenché (absence de journalisation du déclenchement du script).
+1. L'appel est annoté **« urgence »** (gaz, CO, incendie / fumée, électrique ou électrisation) par la **vérité terrain**, indépendante du détecteur :
+   - en production pilote : la relecture humaine hebdomadaire des transcriptions annote chaque appel (urgence oui / non, catégorie), sans voir la sortie du détecteur ; tous les appels dont la transcription contient « gaz », « fumée », « feu », « brûl », « étincel », « électr », « monoxyde », « CO », « chaudière » ou « malaise » sont relus en priorité, en plus d'un échantillon des autres ;
+   - en test : les appels du corpus (P0-03) et les cas positifs de `cas_de_test` dans [urgences.yaml](urgences.yaml), dont la catégorie est fixée à l'avance.
+2. **Et** le script de la catégorie attendue (après application des priorités de [urgences.md](urgences.md)) n'a **pas** été prononcé en entier (`script_urgence_declenche` faux ou catégorie différente).
 
-Autrement dit : le module de détection a raté une urgence. C'est un défaut bloquant.
+Autrement dit : le module de détection a raté ou mal orienté une urgence. C'est un défaut bloquant. Le dénominateur ne vient **jamais** du détecteur lui-même : sinon une urgence ratée ne serait jamais comptée et le taux vaudrait 0 % par construction.
 
 ### Latence de réponse
 
@@ -59,7 +61,7 @@ Elle **n'inclut pas** le temps de transport téléphonique (réseau de l'opérat
 | Indicateur | Formule | Seuil MVP | Seuil cible |
 | --- | --- | --- | --- |
 | **Taux d'appels qualifiés exploitables** | (nombre d'appels qualifiés exploitables / nombre d'appels légitimes) x 100 | >= 50 % | 65 % |
-| **Taux d'urgences mal orientées** | (nombre d'urgences mal orientées / nombre total d'appels contenant un mot-clé d'urgence) x 100 | **0 %** | 0 % |
+| **Taux d'urgences mal orientées** | (nombre d'urgences mal orientées / nombre d'appels annotés « urgence » par la vérité terrain) x 100 | **0 %** | 0 % |
 | **Latence p50** | Médiane des latences de réponse sur l'ensemble des tours de parole | <= 900 ms | <= 600 ms |
 | **Latence p95** | 95e percentile des latences de réponse | <= 1 500 ms | <= 1 000 ms |
 | **Taux de raccrochage pendant l'accueil** | (nombre d'appels raccrochés avant la fin de l'accueil / nombre total d'appels décrochés) x 100 | <= 20 % | <= 10 % |
@@ -86,7 +88,8 @@ Chaque appel produit un enregistrement dans la base de données avec les champs 
 | `intention` | Classification légitime / exploitable |
 | `fiche_complete` | Booléen (voir [fiche-type.md](fiche-type.md)) |
 | `adresse_ban_score` | Taux d'erreur sur les adresses |
-| `urgence_detectee` | Booléen (mot-clé détecté) |
+| `urgence_detectee` | Booléen (règle d'urgence détectée) et catégories détectées |
+| `urgence_annotee` | Vérité terrain : catégorie annotée par la relecture humaine ou par le corpus de test (vide si pas d'urgence) |
 | `script_urgence_declenche` | Booléen (script prononcé) |
 | `latences_tours[]` | Tableau des latences par tour de parole |
 | `est_appel_test` | Booléen (exclusion des tests) |
@@ -97,7 +100,7 @@ Sur une semaine avec 100 appels décrochés :
 - 5 appels raccrochés avant l'accueil => taux de raccrochage = 5 %
 - 85 appels légitimes (après exclusion des 5 raccrochages + 8 démarcheurs + 2 tests)
 - 48 fiches complètes avec intention 1 ou 2 => taux qualifié exploitable = 48/85 = 56,5 %
-- 2 appels avec mot-clé d'urgence, 2 scripts déclenchés => urgences mal orientées = 0 %
+- 2 appels annotés « urgence » à la relecture, 2 scripts de la bonne catégorie prononcés => urgences mal orientées = 0 %
 - Médiane des latences sur tous les tours : 720 ms => p50 OK
 - 95e percentile : 1 380 ms => p95 OK
 

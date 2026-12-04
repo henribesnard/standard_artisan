@@ -29,15 +29,15 @@ La conservation des enregistrements audio est limitée (la CNIL retient jusqu'à
 
 ### Variante courte (par défaut)
 
-> **« Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM DE L'ENTREPRISE]. Cet appel est transcrit pour traiter votre demande. Vous pouvez vous y opposer à tout moment. Comment puis-je vous aider ? »**
+> **« Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM DE L'ENTREPRISE]. Cet appel est transcrit pour traiter votre demande. Vous pouvez vous opposer à la conservation de cette transcription à tout moment. Comment puis-je vous aider ? »**
 
-Durée estimée : 8 à 10 secondes.
+Durée estimée : 10 à 12 secondes.
 
 ### Variante longue (si l'enregistrement audio est activé)
 
 > **« Bonjour, vous êtes en ligne avec l'assistant virtuel de l'entreprise [NOM DE L'ENTREPRISE]. Je ne suis pas [PRÉNOM DE L'ARTISAN], je suis un assistant par intelligence artificielle.**
 >
-> **Cet appel est enregistré et transcrit pour traiter votre demande et améliorer le service. L'enregistrement est conservé trente jours au maximum. Vous pouvez vous opposer à l'enregistrement à tout moment en me le disant, et je le désactiverai.**
+> **Cet appel est enregistré et transcrit pour traiter votre demande et améliorer le service. L'enregistrement est conservé trente jours au maximum. Vous pouvez vous opposer à l'enregistrement et à la conservation de la transcription à tout moment en me le disant.**
 >
 > **Pour en savoir plus sur vos droits, vous recevrez un lien par SMS après notre échange.**
 >
@@ -72,15 +72,16 @@ L'information complète est accessible sur la page web de l'artisan (ou une page
 ### Base légale
 
 - **Intérêt légitime** (art. 6.1.f du RGPD) pour la qualification et la transmission de la fiche : l'artisan a un intérêt légitime à ne pas perdre les appels de ses clients ; le client a un intérêt à voir sa demande traitée.
-- **Consentement** (art. 6.1.a) pour l'enregistrement audio, si activé. Le droit d'opposition est exercé par un simple mot pendant l'appel.
+- **Enregistrement audio, si activé : base légale à confirmer par le juriste** ([dossier-juriste.md](dossier-juriste.md), question 15). Le texte d'accueil annonce l'enregistrement et permet de s'y opposer : c'est un mécanisme d'opposition, qui correspond à l'intérêt légitime (art. 6.1.f) plutôt qu'au consentement (art. 6.1.a, accord préalable). Si le juriste retient le consentement, l'accueil devra demander un accord explicite avant d'enregistrer.
+- **Opposition pendant l'appel** (par un simple mot) : l'enregistrement audio s'arrête et la partie déjà enregistrée est supprimée ; la transcription sert encore à établir la fiche pendant l'appel, puis elle est supprimée à la fin de l'appel. Même règle dans [parcours-appel.md](parcours-appel.md), règle transversale 4.
 
 ### Durée de conservation
 
 | Donnée | Durée | Justification |
 | --- | --- | --- |
-| Transcription de l'appel | 30 jours | Suivi de la demande et amélioration |
+| Transcription de l'appel | 30 jours ; supprimée à la fin de l'appel si l'appelant s'y est opposé | Suivi de la demande et amélioration |
 | Fiche transmise à l'artisan | Durée de la relation commerciale + 3 ans (prescription) | Suivi client |
-| Enregistrement audio (si activé) | 30 jours maximum | Amélioration de la transcription |
+| Enregistrement audio (si activé) | 30 jours maximum ; supprimé dès l'opposition de l'appelant | Amélioration de la transcription |
 | Journaux techniques (logs) | 12 mois | Sécurité et débogage |
 
 ### Droits des personnes
