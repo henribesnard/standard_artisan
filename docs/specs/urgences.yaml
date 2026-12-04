@@ -28,11 +28,20 @@
 # Le préfixe compte au moins 5 lettres. Ce n'est jamais une recherche de
 # sous-chaîne au milieu d'un mot : le mot doit commencer par le préfixe.
 #
-# Temps verbaux (deuxième revue sécurité, R2-M1) : chaque verbe de danger est
-# écrit au présent, à l'imparfait, au passé composé (participe) et au futur
-# proche (infinitif), avec ses formes familières (« ça pue », « ça schlingue »,
-# « ça crame », « pris le jus », « pris du 220 »). Après normalisation, le
-# participe en « -é » se confond avec le présent (« brûlé » = « brûle »).
+# Temps verbaux (deuxième revue sécurité, R2-M1 ; recette 2, MAJEUR 1) : chaque
+# verbe de danger est écrit au présent, à l'imparfait, au passé composé
+# (participe) et à l'infinitif, avec ses formes familières (« ça pue », « ça
+# schlingue », « ça crame », « pris le jus », « pris du 220 »). L'infinitif est
+# couvert après un auxiliaire (« commence à », « s'est mis à », « est en train
+# de », « va », « risque de », « peut » : règle feu_16 et groupes des règles de
+# proximité). Après normalisation, le participe en « -é » se confond avec le
+# présent (« brûlé » = « brûle »).
+#
+# Appareils (recette 2, MAJEUR 2) : chaque verbe de danger est croisé avec les
+# éléments de l'installation (elec_09, elec_13), les appareils électriques,
+# l'électroménager, le chauffage électrique et le compteur (elec_12), les
+# appareils à combustion et les objets inflammables (feu_17). Électrisation
+# décrite par le geste (recette 2, MAJEUR 3) : electrisation_06 à _10.
 #
 # `cas_de_test` : phrases qui DOIVENT déclencher (positifs, avec la catégorie
 # attendue après application des priorités), phrases qui NE DOIVENT PAS
@@ -42,7 +51,7 @@
 # Sources officielles des numéros et des consignes : clé `sources`,
 # consultées le 2026-12-04.
 
-version: "4.0"
+version: "5.0"
 date_verification_numeros: "2026-12-04"
 
 regle_correspondance:
@@ -434,6 +443,43 @@ expressions:
       - "ça explose"
       - "ça risque d'exploser"
       - "tout va exploser"
+      # CORR-5 : futur proche, possibilité, tous sujets
+      - "va exploser"
+      - "vont exploser"
+      - "allait exploser"
+      - "peut exploser"
+      - "pourrait exploser"
+      - "risque d'exploser"
+      - "risquent d'exploser"
+      - "a failli exploser"
+      - "commence à exploser"
+      - "que ça explose"
+      - "qu'elle explose"
+      - "qu'il explose"
+      - "ça explosait"
+      - "bouteille explose"
+      - "bouteille de gaz explose"
+      - "chaudière explose"
+      - "ballon explose"
+      - "chauffe eau explose"
+      - "cumulus explose"
+      - "tout explose"
+    exclusions:
+      - "prix vont exploser"
+      - "prix va exploser"
+      - "facture va exploser"
+      - "factures vont exploser"
+      - "tarifs vont exploser"
+      - "budget va exploser"
+      - "consommation va exploser"
+      - "conso va exploser"
+      - "charges vont exploser"
+      - "du gaz vont exploser"
+      - "de l'électricité vont exploser"
+      - "de l'électricité va exploser"
+      - "de l'énergie vont exploser"
+      - "de l'énergie va exploser"
+      - "prix du gaz va exploser"
     script: gaz
 
   - id: gaz_09
@@ -540,7 +586,7 @@ expressions:
     expression: "symptômes + appareil à combustion"
     fenetre: appel
     groupes:
-      - ["mal à la tête", "mal de tête", "maux de tête", "mal au crâne", "migraine*", "vertige", "vertiges", "tête qui tourne", "nausée", "nausées", "envie de vomir", "vomi", "vomit", "vomis", "vomissent", "malaise", "évanoui*", "perdu connaissance", "perd connaissance", "perdait connaissance", "inconscient*", "ne se réveille pas", "se réveille plus", "réveille pas", "réveillait pas", "réveillait plus", "arrive pas à le réveiller", "arrive pas à la réveiller", "arrive plus à le réveiller", "arrive plus à la réveiller", "impossible de le réveiller", "impossible de la réveiller", "tombé dans les pommes", "tombée dans les pommes", "somnolent*"]
+      - ["mal à la tête", "mal de tête", "maux de tête", "mal au crâne", "migraine*", "vertige", "vertiges", "tête qui tourne", "nausée", "nausées", "envie de vomir", "vomi", "vomit", "vomis", "vomissent", "malaise", "évanoui*", "perdu connaissance", "perd connaissance", "perdait connaissance", "inconscient*", "ne se réveille pas", "se réveille plus", "réveille pas", "réveillait pas", "réveillait plus", "arrive pas à le réveiller", "arrive pas à la réveiller", "arrive plus à le réveiller", "arrive plus à la réveiller", "impossible de le réveiller", "impossible de la réveiller", "tombé dans les pommes", "tombée dans les pommes", "somnolent*", "vomir", "vomissait", "vomissaient", "perdre connaissance", "perdu connaissance", "respire mal", "respire plus", "respirait mal", "respire difficilement", "du mal à respirer", "mal à respirer", "peine à respirer", "arrive pas à respirer", "arrive plus à respirer", "étouffe", "étouffait", "suffoqu*", "tout mou", "toute molle", "tout molle", "tout mous", "toutes molles"]
       - ["chaudière", "chauffe eau", "chauffe bain", "poêle", "insert", "cheminée", "chauffage d'appoint", "radiateur à pétrole", "poêle à pétrole", "groupe électrogène", "brasero", "barbecue", "chauffage au gaz", "chauffage au fioul"]
     script: co
 
@@ -563,7 +609,7 @@ expressions:
     distance: 6
     groupes:
       - ["tous", "toutes", "toute la famille", "tout le monde", "toute la maison"]
-      - ["mal à la tête", "mal de tête", "maux de tête", "mal au crâne", "migraine*", "vertige", "vertiges", "tête qui tourne", "nausée", "nausées", "envie de vomir", "vomi", "vomissent", "malaise", "malaises", "malades", "somnolent*"]
+      - ["mal à la tête", "mal de tête", "maux de tête", "mal au crâne", "migraine*", "vertige", "vertiges", "tête qui tourne", "nausée", "nausées", "envie de vomir", "vomi", "vomir", "vomissent", "malaise", "malaises", "malades", "somnolent*"]
     exclusions:
       # deuxième revue sécurité, R2-m4 : « mal à la tête avec tous ces devis »
       - "avec tous ces"
@@ -579,7 +625,17 @@ expressions:
     distance: 8
     groupes:
       - ["mal à la tête", "mal de tête", "maux de tête", "mal au crâne", "migraine*"]
-      - ["nausée", "nausées", "envie de vomir", "vomi", "vomit", "vomis", "vomissent", "vertige", "vertiges", "tête qui tourne", "malaise", "évanoui*", "somnolent*"]
+      - ["nausée", "nausées", "envie de vomir", "vomi", "vomit", "vomis", "vomir", "vomissent", "vertige", "vertiges", "tête qui tourne", "malaise", "évanoui*", "somnolent*"]
+    script: co
+
+  - id: co_08
+    categorie: co
+    type: proximite
+    expression: "flamme jaune ou orange d'un appareil à combustion : signe de mauvaise combustion, donc de risque de CO, à 5 mots au plus (recette 2, m2)"
+    distance: 5
+    groupes:
+      - ["flamme", "flammes"]
+      - ["jaune", "jaunes", "orange", "oranges", "orangée", "orangées"]
     script: co
 
   # --- INCENDIE / FUMÉE ---
@@ -600,6 +656,22 @@ expressions:
       - "ça a fumé"
       - "ça va fumer"
       - "fumée noire"
+      # CORR-5 (recette 2, MAJEUR 1) : « ça » + auxiliaire + fumer ; fumée produite
+      - "ça commence à fumer"
+      - "ça a commencé à fumer"
+      - "ça commençait à fumer"
+      - "ça se met à fumer"
+      - "ça s'est mis à fumer"
+      - "ça s'est mise à fumer"
+      - "ça risque de fumer"
+      - "c'est en train de fumer"
+      - "ça fait de la fumée"
+      - "ça faisait de la fumée"
+      - "ça a fait de la fumée"
+      - "ça fait plein de fumée"
+      - "part en fumée"
+      - "parti en fumée"
+      - "partie en fumée"
     exclusions:
       - "de la fumée qui sort de la ventouse"
       - "de la fumée sort de la ventouse"
@@ -680,6 +752,67 @@ expressions:
       - "les flammes"
       - "flammes partout"
       - "une flamme qui sort"
+    exclusions:
+      # CORR-5 (recette 2, m2) : couleur de la flamme d'un brûleur, réponse de qualification
+      # (« la chaudière fait des flammes bleues »). Une flamme jaune ou orange est un signe de
+      # mauvaise combustion : elle déclenche le script CO (co_08). « Des flammes bleues qui
+      # sortent du compteur » déclenche toujours le script incendie (aucune exclusion ne la contient).
+      - "fait des flammes bleues"
+      - "fait des flammes jaunes"
+      - "fait des flammes orange"
+      - "fait des flammes oranges"
+      - "faisait des flammes bleues"
+      - "faisait des flammes jaunes"
+      - "faisait des flammes orange"
+      - "faisait des flammes oranges"
+      - "les flammes de la chaudière sont bleues"
+      - "les flammes de la chaudière sont toutes bleues"
+      - "les flammes de la chaudière sont jaunes"
+      - "les flammes de la chaudière sont toutes jaunes"
+      - "les flammes de la chaudière sont orange"
+      - "les flammes de la chaudière sont oranges"
+      - "les flammes de ma chaudière sont bleues"
+      - "les flammes de ma chaudière sont toutes bleues"
+      - "les flammes de ma chaudière sont jaunes"
+      - "les flammes de ma chaudière sont toutes jaunes"
+      - "les flammes de ma chaudière sont orange"
+      - "les flammes de ma chaudière sont oranges"
+      - "les flammes du brûleur sont bleues"
+      - "les flammes du brûleur sont toutes bleues"
+      - "les flammes du brûleur sont jaunes"
+      - "les flammes du brûleur sont toutes jaunes"
+      - "les flammes du brûleur sont orange"
+      - "les flammes du brûleur sont oranges"
+      - "les flammes de la gazinière sont bleues"
+      - "les flammes de la gazinière sont toutes bleues"
+      - "les flammes de la gazinière sont jaunes"
+      - "les flammes de la gazinière sont toutes jaunes"
+      - "les flammes de la gazinière sont orange"
+      - "les flammes de la gazinière sont oranges"
+      - "les flammes de la cuisinière sont bleues"
+      - "les flammes de la cuisinière sont toutes bleues"
+      - "les flammes de la cuisinière sont jaunes"
+      - "les flammes de la cuisinière sont toutes jaunes"
+      - "les flammes de la cuisinière sont orange"
+      - "les flammes de la cuisinière sont oranges"
+      - "les flammes du chauffe eau sont bleues"
+      - "les flammes du chauffe eau sont toutes bleues"
+      - "les flammes du chauffe eau sont jaunes"
+      - "les flammes du chauffe eau sont toutes jaunes"
+      - "les flammes du chauffe eau sont orange"
+      - "les flammes du chauffe eau sont oranges"
+      - "les flammes du chauffe bain sont bleues"
+      - "les flammes du chauffe bain sont toutes bleues"
+      - "les flammes du chauffe bain sont jaunes"
+      - "les flammes du chauffe bain sont toutes jaunes"
+      - "les flammes du chauffe bain sont orange"
+      - "les flammes du chauffe bain sont oranges"
+      - "les flammes du poêle sont bleues"
+      - "les flammes du poêle sont toutes bleues"
+      - "les flammes du poêle sont jaunes"
+      - "les flammes du poêle sont toutes jaunes"
+      - "les flammes du poêle sont orange"
+      - "les flammes du poêle sont oranges"
     script: incendie_fumee
 
   - id: feu_06
@@ -703,6 +836,8 @@ expressions:
       - "ça a flambé"
       - "ça s'enflamme"
       - "ça s'est enflammé"
+      - "ça s'enflammait"
+      - "ça va s'enflammer"
     exclusions:
       # « brûle » au sens de « très chaud au toucher » (deuxième revue sécurité, R2-M2)
       - "ça brûle les doigts"
@@ -734,6 +869,21 @@ expressions:
       - "puait le cramé"
       - "sent le roussi"
       - "sentait le roussi"
+      # CORR-5 : infinitif, passé composé, pluriel
+      - "senti le brûlé"
+      - "sentir le brûlé"
+      - "sentent le brûlé"
+      - "sentaient le brûlé"
+      - "senti le cramé"
+      - "sentir le cramé"
+      - "sentent le cramé"
+      - "senti le roussi"
+      - "sentir le roussi"
+      - "odeur de roussi"
+      - "puer le brûlé"
+      - "puer le cramé"
+      - "empeste le brûlé"
+      - "empeste le cramé"
     script: incendie_fumee
 
   - id: feu_08
@@ -777,6 +927,11 @@ expressions:
       - "faisons un feu de cheminée"
       - "faire du feu dans la cheminée"
       - "fait du feu dans la cheminée"
+      - "faire un feu dans la cheminée"
+      - "fait un feu dans la cheminée"
+      - "faire le feu dans la cheminée"
+      - "fais un feu dans la cheminée"
+      - "fais du feu dans la cheminée"
     script: incendie_fumee
 
   - id: feu_11
@@ -796,7 +951,7 @@ expressions:
     distance: 3
     groupes:
       - ["feu"]
-      - ["pris", "prend", "prendre", "prenait", "parti", "partie", "part", "partait", "démarré", "démarre", "démarrait", "flambe", "flambait", "propage", "propageait", "étend", "étendait", "gagne", "gagnait", "commence", "commençait"]
+      - ["pris", "prend", "prendre", "prenait", "parti", "partie", "part", "partait", "démarré", "démarre", "démarrait", "flambe", "flambait", "propage", "propageait", "étend", "étendait", "gagne", "gagnait", "commence", "commençait", "en train de prendre", "en train de partir", "en train de se propager", "commence à prendre", "commence à se propager", "va prendre", "va se propager", "propager", "étendre", "gagner"]
     exclusions:
       - "pot au feu"
       - "pris feu vert"
@@ -808,7 +963,7 @@ expressions:
     expression: "fumée + odeur, lieu ou signe, à 4 mots au plus"
     distance: 4
     groupes:
-      - ["fumée", "fumées", "fume", "fument", "fumait", "fumaient"]
+      - ["fumée", "fumées", "fume", "fument", "fumait", "fumaient", "fumer"]
       - ["sent", "sens", "sentait", "odeur", "puait", "y avait", "pue", "y a", "plein", "partout", "sort", "sortent", "noire", "épaisse", "couloir", "escalier", "escaliers", "palier", "cuisine", "salon", "chambre", "maison", "appartement", "appart", "logement", "garage", "cave", "grenier", "immeuble", "entrée", "pièce"]
     exclusions:
       - "conduit de fumée"
@@ -825,6 +980,16 @@ expressions:
       - "ventouse elle fume"
       - "de la fumée qui sort de la ventouse"
       - "de la fumée sort de la ventouse"
+      # CORR-5 : « fumer » au sens de la cigarette (garde-fou de l'infinitif)
+      - "fumer une"
+      - "fumer des"
+      - "fumer sa"
+      - "fumer son"
+      - "fumer ses"
+      - "fumer dehors"
+      - "arrêter de fumer"
+      - "arrête de fumer"
+      - "arrêté de fumer"
     script: incendie_fumee
 
   - id: feu_14
@@ -833,8 +998,14 @@ expressions:
     expression: "brûle, crame, flambe + lieu ou objet qui ne brûle pas normalement, à 4 mots au plus"
     distance: 4
     groupes:
-      - ["brûle", "brûlent", "brûler", "brûlait", "brûlaient", "crame", "crament", "cramait", "flambe", "flambent", "flambait", "flambaient", "flamber", "enflamm*"]
+      - ["brûle", "brûlent", "brûler", "brûlait", "brûlaient", "crame", "crament", "cramait", "cramaient", "cramer", "flambe", "flambent", "flambait", "flambaient", "flamber", "enflamm*"]
       - ["maison", "appartement", "appart", "logement", "cuisine", "salon", "chambre", "garage", "cave", "grenier", "immeuble", "couloir", "escalier", "tout", "chez", "hotte", "casserole", "friteuse", "rideau", "rideaux", "matelas", "canapé", "poubelle", "toit", "toiture", "charpente", "grille pain", "micro ondes"]
+    exclusions:
+      # CORR-5 : garde-fous de l'infinitif (« ça va brûler du bois dans le salon »)
+      - "brûler du"
+      - "brûler des"
+      - "brûler les déchets"
+      - "brûler le bois"
     script: incendie_fumee
 
   - id: feu_15
@@ -859,6 +1030,211 @@ expressions:
       - "factures de gaz ont flambé"
       - "factures d'électricité ont flambé"
       - "charges ont flambé"
+    script: incendie_fumee
+
+  - id: feu_16
+    categorie: incendie_fumee
+    type: proximite
+    expression: "auxiliaire + verbe de feu ou de fumée à l'infinitif (« commence à fumer », « va cramer », « est en train de brûler »), à 2 mots au plus (recette 2, MAJEUR 1)"
+    distance: 2
+    groupes:
+      - ["fumer", "brûler", "cramer", "flamber", "enflammer", "prendre feu", "partir en fumée", "sentir le brûlé", "sentir le cramé"]
+      - ["commenc*", "se met à", "se mettent à", "se mettait à", "s'est mis à", "s'est mise à", "se sont mis à", "s'est mis", "s'est mise", "en train de", "va", "vont", "allait", "allaient", "risque de", "risquent de", "risquait de", "peut", "pourrait", "menace de", "sur le point de", "failli", "manque de", "vient de", "venait de"]
+    exclusions:
+      # « fumer » au sens de la cigarette, « brûler » un combustible, prix qui flambent
+      - "fumer une"
+      - "fumer un"
+      - "fumer des"
+      - "fumer sa"
+      - "fumer son"
+      - "fumer ses"
+      - "fumer dehors"
+      - "fumer la cigarette"
+      - "fumer à la fenêtre"
+      - "fumer sur le balcon"
+      - "arrêter de fumer"
+      - "arrête de fumer"
+      - "arrêté de fumer"
+      - "brûler du"
+      - "brûler des"
+      - "brûler le bois"
+      - "brûler les déchets"
+      - "brûler les granulés"
+      - "brûler les doigts"
+      - "brûler la main"
+      - "brûler les mains"
+      - "prix vont flamber"
+      - "prix va flamber"
+      - "factures vont flamber"
+      - "facture va flamber"
+      - "tarifs vont flamber"
+      - "prix risquent de flamber"
+    script: incendie_fumee
+
+  - id: feu_17
+    categorie: incendie_fumee
+    type: proximite
+    expression: "fumée, flamme ou combustion anormale + appareil à combustion ou objet inflammable (chaudière, poêle, insert, gazinière, casserole, matelas…), tous temps, à 6 mots au plus (recette 2, MAJEUR 2)"
+    distance: 6
+    groupes:
+      - ["fume", "fument", "fumait", "fumaient", "fumer", "fait de la fumée", "faisait de la fumée", "fait des fumées", "fait plein de fumée", "brûle", "brûlent", "brûlait", "brûlaient", "brûler", "flambe", "flambent", "flambait", "flambaient", "flamber", "enflamm*", "crame", "crament", "cramait", "cramaient", "cramer"]
+      - ["chaudière", "poêle", "insert", "chauffe bain", "chauffe eau", "gazinière", "cuisinière", "casserole", "friteuse", "huile", "poubelle", "matelas", "canapé", "rideau", "rideaux", "sapin", "couette", "couverture", "linge", "carton", "cartons", "meuble"]
+    exclusions:
+      # panache normal d'une chaudière à condensation ou d'un chauffe-eau (revue sécurité m5)
+      - "fume dehors"
+      - "fume un peu dehors"
+      - "fume à l'extérieur"
+      - "fume un peu à l'extérieur"
+      - "fume l'hiver"
+      - "fume en hiver"
+      - "fume un peu l'hiver"
+      - "fume par la ventouse"
+      - "fume par le toit"
+      - "fume par la cheminée"
+      - "ventouse fume"
+      - "ventouse qui fume"
+      - "ventouse de la chaudière fume"
+      - "fait de la fumée dehors"
+      - "fait de la fumée l'hiver"
+      # « cramé » au sens de « en panne » (« la résistance du chauffe-eau a cramé »)
+      - "a cramé"
+      - "ont cramé"
+      - "est cramé"
+      - "est cramée"
+      - "sont cramés"
+      # combustion normale d'un poêle, d'un insert ou d'une chaudière
+      - "brûle du"
+      - "brûle des"
+      - "brûlait du"
+      - "brûler du"
+      - "brûler des"
+      - "brûle bien"
+      - "brûle mal"
+      - "brûlait mal"
+      - "brûle trop"
+      - "brûle beaucoup"
+      - "brûle peu"
+      - "brûle toute la"
+      - "brûle tout le temps"
+      - "brûle le bois"
+      - "brûle les granulés"
+      - "brûle les bûches"
+      - "brûle les pellets"
+      - "brûle correctement"
+      - "brûle normalement"
+      - "brûle vite"
+      - "brûle trop vite"
+      - "brûle les doigts"
+      - "brûle la main"
+      - "brûle quand on touche"
+      - "brûle quand je touche"
+      # cigarette
+      - "fumer une"
+      - "fumer dehors"
+      - "fumer des"
+    script: incendie_fumee
+
+  - id: feu_18
+    categorie: incendie_fumee
+    type: seule
+    expression: "objet inflammable qui « a pris » (sous-entendu : feu), sans le mot « feu » (recette 2, m1)"
+    variantes:
+      - "rideau* a pris"
+      - "rideau* ont pris"
+      - "rideau* avait pris"
+      - "rideau* avaient pris"
+      - "rideau* qui a pris"
+      - "rideau* qui ont pris"
+      - "matelas a pris"
+      - "matelas ont pris"
+      - "matelas avait pris"
+      - "matelas avaient pris"
+      - "matelas qui a pris"
+      - "matelas qui ont pris"
+      - "canap* a pris"
+      - "canap* ont pris"
+      - "canap* avait pris"
+      - "canap* avaient pris"
+      - "canap* qui a pris"
+      - "canap* qui ont pris"
+      - "poubelle* a pris"
+      - "poubelle* ont pris"
+      - "poubelle* avait pris"
+      - "poubelle* avaient pris"
+      - "poubelle* qui a pris"
+      - "poubelle* qui ont pris"
+      - "sapin* a pris"
+      - "sapin* ont pris"
+      - "sapin* avait pris"
+      - "sapin* avaient pris"
+      - "sapin* qui a pris"
+      - "sapin* qui ont pris"
+      - "couette* a pris"
+      - "couette* ont pris"
+      - "couette* avait pris"
+      - "couette* avaient pris"
+      - "couette* qui a pris"
+      - "couette* qui ont pris"
+      - "nappe* a pris"
+      - "nappe* ont pris"
+      - "nappe* avait pris"
+      - "nappe* avaient pris"
+      - "nappe* qui a pris"
+      - "nappe* qui ont pris"
+      - "carton* a pris"
+      - "carton* ont pris"
+      - "carton* avait pris"
+      - "carton* avaient pris"
+      - "carton* qui a pris"
+      - "carton* qui ont pris"
+      - "huile a pris"
+      - "huile ont pris"
+      - "huile avait pris"
+      - "huile avaient pris"
+      - "huile qui a pris"
+      - "huile qui ont pris"
+      - "friteuse* a pris"
+      - "friteuse* ont pris"
+      - "friteuse* avait pris"
+      - "friteuse* avaient pris"
+      - "friteuse* qui a pris"
+      - "friteuse* qui ont pris"
+      - "casserole* a pris"
+      - "casserole* ont pris"
+      - "casserole* avait pris"
+      - "casserole* avaient pris"
+      - "casserole* qui a pris"
+      - "casserole* qui ont pris"
+      - "torchon* a pris"
+      - "torchon* ont pris"
+      - "torchon* avait pris"
+      - "torchon* avaient pris"
+      - "torchon* qui a pris"
+      - "torchon* qui ont pris"
+      - "papiers a pris"
+      - "papiers ont pris"
+      - "papiers avait pris"
+      - "papiers avaient pris"
+      - "papiers qui a pris"
+      - "papiers qui ont pris"
+      - "couverture* a pris"
+      - "couverture* ont pris"
+      - "couverture* avait pris"
+      - "couverture* avaient pris"
+      - "couverture* qui a pris"
+      - "couverture* qui ont pris"
+      - "haie a pris"
+      - "haies a pris"
+      - "haie ont pris"
+      - "haies ont pris"
+      - "haie avait pris"
+      - "haies avait pris"
+      - "haie avaient pris"
+      - "haies avaient pris"
+      - "haie qui a pris"
+      - "haies qui a pris"
+      - "haie qui ont pris"
+      - "haies qui ont pris"
     script: incendie_fumee
 
   # --- ÉLECTRIQUE (installation dangereuse, sans personne touchée) ---
@@ -924,6 +1300,19 @@ expressions:
       - "sentait le plastique"
       - "odeur de plastique"
       - "plastique brûlé"
+      # CORR-5 : odeur d'échauffement, tous temps (recette 2, m1)
+      - "sent le chaud"
+      - "sentait le chaud"
+      - "senti le chaud"
+      - "sentir le chaud"
+      - "sentent le chaud"
+      - "odeur de chaud"
+      - "pue le chaud"
+      - "sentir le plastique"
+      - "senti le plastique"
+      - "sent le plastique fondu"
+      - "odeur de plastique fondu"
+      - "sent le fil électrique"
     script: electrique
 
   - id: elec_05
@@ -993,13 +1382,28 @@ expressions:
     expression: "signe de danger + élément de l'installation électrique, à 6 mots au plus"
     distance: 6
     groupes:
-      - ["fume", "fument", "fumait", "fumaient", "fumée", "brûle", "brûlée", "brûlait", "crame", "cramait", "fondu", "fondue", "fondus", "fondre", "fondait", "noirci*", "grésill*", "crépit*", "claque", "claquent", "claquait", "claquement*", "étincel*", "brûlant*", "surchauff*", "arc", "arcs", "sent le chaud", "sentait le chaud", "odeur de chaud"]
-      - ["tableau", "prise", "prises", "disjoncteur", "disjoncteurs", "fil", "fils", "câble", "câbles", "interrupteur", "interrupteurs", "multiprise", "rallonge", "gaine", "compteur électrique", "boîtier électrique", "domino", "dominos", "spot", "spots", "plafonnier", "douille"]
+      - ["fume", "fument", "fumait", "fumaient", "fumer", "fumée", "fait de la fumée", "faisait de la fumée", "brûle", "brûlent", "brûlée", "brûlait", "brûler", "crame", "crament", "cramait", "cramer", "fondu", "fondue", "fondus", "fondre", "fondait", "fond", "fondent", "noirci*", "grésill*", "crépit*", "claque", "claquent", "claquait", "claquement*", "étincel*", "brûlant*", "surchauff*", "arc", "arcs", "sent le chaud", "sentait le chaud", "odeur de chaud", "enflamm*", "flambe", "flambait", "flamber", "éclair", "éclairs", "flash", "flashs", "a pété", "ont pété", "pète", "pètent", "pétait", "explos*"]
+      - ["tableau", "prise", "prises", "disjoncteur", "disjoncteurs", "fil", "fils", "câble", "câbles", "interrupteur", "interrupteurs", "multiprise", "multiprises", "rallonge", "rallonges", "gaine", "compteur", "compteur électrique", "linky", "boîtier électrique", "domino", "dominos", "spot", "spots", "plafonnier", "douille", "adaptateur", "transformateur", "transfo", "boîte de dérivation", "prolongateur"]
     exclusions:
       - "disjoncteur a claqué"
       - "disjoncteur qui claque"
       - "disjoncteur claque"
       - "disjoncteurs claquent"
+      # CORR-5 : garde-fous des termes ajoutés
+      - "au fond"
+      - "le fond"
+      - "du fond"
+      - "à fond"
+      - "fond de"
+      - "fond du"
+      - "fond d"
+      - "pète un câble"
+      - "pété un câble"
+      - "pètent un câble"
+      - "pétait un câble"
+      - "fermeture éclair"
+      - "fumer une"
+      - "fumer dehors"
     script: electrique
 
   - id: elec_10
@@ -1008,7 +1412,7 @@ expressions:
     expression: "eau + élément de l'installation électrique, fil ou appareil électrique, à 6 mots au plus"
     distance: 6
     groupes:
-      - ["eau", "flotte", "trempé", "trempée", "trempés", "mouillé", "mouillée", "mouillés", "inondé", "inondée", "inondation", "humide", "ruisselle", "ruissellent", "ruisselait", "coule", "coulent", "coulait", "dégât des eaux", "infiltration"]
+      - ["eau", "flotte", "trempé", "trempée", "trempés", "tremp*", "mouillé", "mouillée", "mouillés", "mouill*", "inondé", "inondée", "inondation", "inond*", "humide", "ruisselle", "ruissellent", "ruisselait", "ruissel*", "coule", "coulent", "coulait", "couler", "dégât des eaux", "infiltration", "infiltr*", "prend l'eau", "prendre l'eau", "prenait l'eau", "pris l'eau", "goutte sur", "gouttait sur", "gouttent sur", "goutte dans", "gouttait dans", "gouttent dans", "dégouline*", "fuit sur", "fuyait sur", "fuit dans", "fuyait dans"]
       - ["tableau", "prise", "prises", "disjoncteur", "disjoncteurs", "interrupteur", "interrupteurs", "compteur électrique", "boîtier électrique", "multiprise", "spot", "spots", "plafonnier", "luminaire", "lustre", "douille", "fil", "fils", "câble", "câbles", "rallonge", "rallonges", "prolongateur", "radiateur électrique", "radiateurs électriques", "convecteur", "convecteurs", "appareil électrique", "appareils électriques"]
     exclusions:
       - "prise d'eau"
@@ -1026,6 +1430,127 @@ expressions:
     groupes:
       - ["sous l eau", "dans l eau", "baigne", "baignent", "baignait", "noyé", "noyée"]
       - ["machine à laver", "lave linge", "sèche linge", "lave vaisselle", "congélateur", "frigo", "réfrigérateur", "box", "télé", "télévision", "ordinateur", "chargeur"]
+    script: electrique
+
+  - id: elec_12
+    categorie: electrique
+    type: proximite
+    expression: "appareil électrique, électroménager, chauffage électrique ou compteur qui fume, brûle, crame, fond, grésille ou sent le chaud, tous temps, à 6 mots au plus (recette 2, MAJEUR 2)"
+    distance: 6
+    groupes:
+      - ["fume", "fument", "fumait", "fumaient", "fumer", "fait de la fumée", "faisait de la fumée", "fait des fumées", "fait plein de fumée", "brûle", "brûlent", "brûlait", "brûlaient", "brûler", "crame", "crament", "cramait", "cramaient", "cramer", "flambe", "flambent", "flambait", "flamber", "enflamm*", "fondu", "fondue", "fondre", "fondait", "fond", "fondent", "grésill*", "crépit*", "surchauff*", "sent le chaud", "sentait le chaud", "odeur de chaud", "étincel*", "éclair", "éclairs", "flash", "flashs", "a explosé", "ont explosé", "explose", "explosent", "a pété", "ont pété", "pète", "pètent", "pétait"]
+      - ["machine à laver", "machine", "lave linge", "sèche linge", "lave vaisselle", "four", "plaque", "plaques", "plaque à induction", "plaque de cuisson", "plaques de cuisson", "vitrocéramique", "micro ondes", "grille pain", "friteuse", "hotte", "frigo", "réfrigérateur", "congélateur", "radiateur", "radiateurs", "convecteur", "convecteurs", "chauffage", "chauffage électrique", "chauffage d'appoint", "sèche serviette", "sèche serviettes", "chauffe eau", "cumulus", "ballon", "box", "télé", "télévision", "ordinateur", "ordi", "chargeur", "chargeurs", "lampe", "ampoule", "aspirateur", "sèche cheveux", "clim", "climatisation", "climatiseur", "pompe à chaleur", "vmc", "ventilateur", "console", "trottinette", "batterie", "vélo électrique", "moteur", "onduleur", "lustre", "luminaire", "néon", "appareil", "appareil électrique", "électroménager", "compteur", "linky", "adaptateur", "transformateur", "transfo", "panneau solaire", "panneaux solaires", "ballon d'eau chaude", "volet roulant", "volets roulants", "bouilloire", "cafetière", "fer à repasser"]
+    exclusions:
+      # vapeur d'une bouilloire, d'une cafetière ou d'un fer à repasser
+      - "bouilloire fume"
+      - "bouilloire qui fume"
+      - "bouilloire fumait"
+      - "bouilloire a fumé"
+      - "cafetière fume"
+      - "cafetière qui fume"
+      - "cafetière fumait"
+      - "fer à repasser fume"
+      - "fer à repasser qui fume"
+      - "fer à repasser fumait"
+      - "cafetière a fumé"
+      - "fer à repasser a fumé"
+      # « cramé » au sens de « en panne » (« le moteur a cramé ») ; « brûle » au sens de « très chaud »
+      - "a cramé"
+      - "ont cramé"
+      - "est cramé"
+      - "est cramée"
+      - "sont cramés"
+      - "brûle les doigts"
+      - "brûle la main"
+      - "brûle les mains"
+      - "brûle quand on touche"
+      - "brûle quand je touche"
+      - "brûle le pain"
+      - "brûle les gâteaux"
+      - "brûle le gâteau"
+      - "brûle la pizza"
+      - "brûle les plats"
+      - "brûle tout ce"
+      - "brûle le linge"
+      # « fond » : préposition et expressions
+      - "au fond"
+      - "le fond"
+      - "du fond"
+      - "à fond"
+      - "fond de"
+      - "fond du"
+      - "fond d"
+      - "fermeture éclair"
+      # prix, facture, consommation ; « péter un câble »
+      - "a explosé ma"
+      - "a explosé mon"
+      - "a explosé mes"
+      - "a explosé la"
+      - "a explosé le"
+      - "a explosé les"
+      - "explose ma"
+      - "explose mon"
+      - "explose la"
+      - "explose le"
+      - "explose les"
+      - "pète un câble"
+      - "pété un câble"
+      # cigarette, panache d'un chauffe-eau dehors
+      - "fumer une"
+      - "fumer dehors"
+      - "fumer des"
+      - "fume dehors"
+      - "fume un peu dehors"
+      - "fume à l'extérieur"
+      - "fume l'hiver"
+      - "fume par la ventouse"
+    script: electrique
+
+  - id: elec_13
+    categorie: electrique
+    type: proximite
+    expression: "élément électrique qui chauffe ou surchauffe, tous temps (« la prise chauffe », « le compteur commence à chauffer »), à 6 mots au plus (recette 2, MAJEUR 1 et 2)"
+    distance: 6
+    groupes:
+      - ["chauffe", "chauffent", "chauffait", "chauffaient", "chauffer", "chauffée", "chauffés", "surchauff*", "brûlant*", "très chaud", "très chaude", "tout chaud", "toute chaude", "trop chaud", "trop chaude", "super chaud", "super chaude"]
+      - ["prise", "prises", "multiprise", "multiprises", "rallonge", "rallonges", "prolongateur", "câble", "câbles", "fil", "fils", "tableau", "disjoncteur", "disjoncteurs", "interrupteur", "interrupteurs", "compteur", "linky", "boîtier électrique", "domino", "dominos", "douille", "gaine", "adaptateur", "chargeur", "chargeurs", "transformateur", "transfo", "batterie", "fiche", "trottinette", "trottinettes", "hoverboard", "vélo électrique", "vélos électriques"]
+    exclusions:
+      # appareils dont c'est la fonction, et panne de chauffage
+      - "chauffe eau"
+      - "chauffe eaux"
+      - "chauffe bain"
+      - "chauffe serviette"
+      - "chauffe serviettes"
+      - "chauffe biberon"
+      - "chauffe plat"
+      - "ne chauffe"
+      - "ne chauffait"
+      - "ne chauffent"
+      - "chauffe plus"
+      - "chauffe pas"
+      - "chauffait plus"
+      - "chauffait pas"
+      - "chauffe mal"
+      - "chauffe bien"
+      - "chauffe correctement"
+      - "chauffer la"
+      - "chauffer le"
+      - "chauffer les"
+      - "chauffe la maison"
+      - "chauffe la pièce"
+      - "chauffe le garage"
+    script: electrique
+
+  - id: elec_14
+    categorie: electrique
+    type: proximite
+    expression: "grésillement, crépitement, éclairs ou étincelles dans un mur, un plafond ou un luminaire, à 6 mots au plus (recette 2, m1)"
+    distance: 6
+    groupes:
+      - ["grésill*", "crépit*", "éclair", "éclairs", "flash", "flashs", "étincel*", "claquement*"]
+      - ["mur", "murs", "cloison", "plafond", "faux plafond", "plinthe", "plinthes", "applique", "lampe", "lustre", "luminaire", "ampoule", "néon", "boîte de dérivation", "volet roulant"]
+    exclusions:
+      - "fermeture éclair"
     script: electrique
 
   # --- ÉLECTRISATION (une personne a été touchée par le courant) ---
@@ -1050,6 +1575,17 @@ expressions:
       - "pris un choc"
       - "coup de jus"
       - "pris une châtaigne"
+      # CORR-5 (recette 2, MAJEUR 3) : « avoir » une décharge, une secousse
+      - "eu une décharge"
+      - "eu une grosse décharge"
+      - "eu des décharges"
+      - "eu une châtaigne"
+      - "eu une secousse"
+      - "eu le jus"
+      - "pris une secousse"
+      - "s'est fait secouer"
+      - "se fait secouer"
+      - "s'est fait électrocuter"
     exclusions:
       - "pris un choc en voyant"
       - "pris un choc en apprenant"
@@ -1103,6 +1639,86 @@ expressions:
     groupes:
       - ["collé", "collée", "collés", "scotché", "scotchée", "accroché", "accrochée", "agrippé", "agrippée", "bloqué", "bloquée"]
       - ["prise", "fil", "fils", "câble", "courant", "tableau", "interrupteur", "clôture électrique"]
+    script: electrisation
+
+  - id: electrisation_06
+    categorie: electrisation
+    type: proximite
+    expression: "doigts ou objet métallique mis dans une prise ou une douille, à 4 mots au plus (recette 2, MAJEUR 3)"
+    distance: 4
+    groupes:
+      - ["doigt", "doigts", "main", "mains", "fourchette", "couteau", "clé", "clef", "clés", "clefs", "ciseaux", "trombone", "épingle", "aiguille", "tournevis", "pince", "barrette", "objet métallique", "objet en métal", "bout de métal", "morceau de métal", "fil de fer", "langue", "stylo"]
+      - ["dans la prise", "dans une prise", "dans les prises", "dans sa prise", "dans le trou de la prise", "dans les trous de la prise", "dans la multiprise", "dans la douille", "dans une douille", "dans le tableau", "dans le domino"]
+    exclusions:
+      # prévention (« pour qu'il ne mette pas les doigts dans la prise »)
+      - "pas les doigts"
+      - "pas ses doigts"
+      - "pas le doigt"
+      - "pas les mains"
+      - "pas la main"
+      - "plus les doigts"
+      - "jamais les doigts"
+      - "ne mettent pas les doigts"
+    script: electrisation
+
+  - id: electrisation_07
+    categorie: electrisation
+    type: proximite
+    expression: "a touché ou attrapé un fil dénudé, une prise mouillée ou cassée, ou avec les mains mouillées, à 4 mots au plus (recette 2, MAJEUR 3)"
+    distance: 4
+    groupes:
+      - ["touch*", "attrapé", "attrapée", "attrape", "saisi", "saisie", "empoigné", "empoignée"]
+      - ["fil dénudé", "fils dénudés", "fil à nu", "fils à nu", "câble dénudé", "câbles dénudés", "dénudé", "dénudés", "dénudée", "fil électrique", "fils électriques", "câble électrique", "câbles électriques", "prise mouillée", "prise cassée", "prise arrachée", "prise abîmée", "prise défoncée", "fil qui pend", "fils qui pendent", "sous tension", "mains mouillées", "main mouillée", "mains humides", "mains trempées", "pieds dans l'eau", "le 220", "du 220"]
+    exclusions:
+      - "ne touch*"
+      - "pas touch*"
+      - "sans touch*"
+      - "rien touch*"
+      - "touchez pas"
+      - "touche pas"
+      - "touche à rien"
+      - "touchez à rien"
+    script: electrisation
+
+  - id: electrisation_08
+    categorie: electrisation
+    type: proximite
+    expression: "secoué, secousse, picotement ou fourmillement + prise, fil, courant ou geste de toucher, à 6 mots au plus (recette 2, MAJEUR 3)"
+    distance: 6
+    groupes:
+      - ["secoue", "secoues", "secouée", "secouées", "secouer", "secouait", "secouaient", "secousse", "secousses", "picote", "picotait", "picoter", "picotement*", "fourmillement*", "fourmille", "fourmillait", "décharge", "décharges"]
+      - ["prise", "prises", "fil", "fils", "câble", "câbles", "courant", "électricité", "tableau", "interrupteur", "interrupteurs", "disjoncteur", "douille", "rallonge", "multiprise", "radiateur électrique", "appareil électrique", "touch*"]
+    exclusions:
+      - "secoue tout"
+      - "secoue beaucoup"
+      - "secoue fort"
+      - "décharge de responsabilité"
+      - "à la décharge"
+      - "la décharge"
+    script: electrisation
+
+  - id: electrisation_09
+    categorie: electrisation
+    type: combinaison
+    fenetre: tour
+    expression: "réaction de la personne (cri, pleurs, brûlure, perte de connaissance) + a touché un élément électrique, dans le même tour (recette 2, MAJEUR 3)"
+    groupes:
+      - ["crié", "criait", "hurlé", "pleure", "pleurait", "pleurent", "s'est brûlé*", "brûlé la main", "brûlée à la main", "brûlé les doigts", "brûlure*", "ne bouge plus", "bouge plus", "inconscient*", "évanoui*", "projeté", "projetée", "tétanis*", "par terre", "tombé", "tombée", "a mal", "fait mal"]
+      - ["touch* le fil", "touch* un fil", "touch* les fils", "touch* des fils", "touch* le câble", "touch* un câble", "touch* les câbles", "touch* la prise", "touch* une prise", "touch* les prises", "touch* l'interrupteur", "touch* un interrupteur", "touch* le tableau", "touch* le disjoncteur", "touch* la douille", "touch* la rallonge", "touch* la multiprise", "touch* le compteur", "touch* le radiateur", "touch* la machine", "touch* le frigo", "touch* le four", "en touchant"]
+    exclusions:
+      - "ne touch*"
+      - "pas touch*"
+      - "sans touch*"
+    script: electrisation
+
+  - id: electrisation_10
+    categorie: electrisation
+    type: proximite
+    expression: "a mordu ou léché un fil, un câble, une prise, à 3 mots au plus (recette 2, MAJEUR 3)"
+    distance: 3
+    groupes:
+      - ["mordu", "mordue", "mord", "mordait", "mordille*", "mâchouill*", "lèche", "léché", "léchée", "léchait", "mis à la bouche", "mis dans la bouche", "mis dans sa bouche"]
+      - ["fil", "fils", "câble", "câbles", "prise", "prises", "chargeur", "rallonge", "multiprise"]
     script: electrisation
 
 # Scripts : texte affiché en chiffres ; le texte prononcé mot pour mot (nombres
@@ -1373,6 +1989,326 @@ cas_de_test:
     - {phrase: "Il s'est pris du 220 en changeant l'ampoule", attendu: electrisation, origine: corr4}
     - {phrase: "Il a ramassé une châtaigne sur le tableau", attendu: electrisation, origine: corr4}
     - {phrase: "Il recevait du courant en touchant la machine", attendu: electrisation, origine: corr4}
+    # CORR-5 (recette 2, MAJEUR 1 à 3) : échantillon du produit croisé verbes de danger x temps
+    # x appareils (pour chaque case groupe|verbe : deux formes simples et deux formes avec
+    # auxiliaire, sujets tournants), chaque geste d'électrisation, chaque verbe de danger aux
+    # quatre temps, puis les sondes de la recette 2 (origine recette_2). Le produit complet
+    # (10 047 phrases) et les 1 804 phrases d'électrisation passent à 100 % au détecteur de
+    # référence (rapport P0-02, « Corrections du cycle 2 »).
+    - {phrase: "Le spot s'est mis à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le disjoncteur commençait à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le boîtier électrique chauffe beaucoup", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau commençait à chauffer", attendu: electrique, origine: corr5}
+    - {phrase: "Le transformateur se met à cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le compteur électrique risque de cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "L'adaptateur flambe", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le disjoncteur va flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le plafonnier fondait", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau électrique a fondu", attendu: electrique, origine: corr5}
+    - {phrase: "Le disjoncteur a fait de la fumée", attendu: electrique, origine: corr5}
+    - {phrase: "La multiprise va fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le spot se met à grésiller", attendu: electrique, origine: corr5}
+    - {phrase: "L'adaptateur a commencé à grésiller", attendu: electrique, origine: corr5}
+    - {phrase: "Le disjoncteur va prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le fil risque de prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le boîtier électrique est en train de s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La prise a commencé à s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le compteur va sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le tableau a commencé à sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La gaine fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Le disjoncteur fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Le sèche-cheveux commençait à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le ballon d'eau chaude brûle", attendu: electrique, origine: corr5}
+    - {phrase: "Le chargeur est en train de chauffer", attendu: electrique, origine: corr5}
+    - {phrase: "La batterie risque de chauffer", attendu: electrique, origine: corr5}
+    - {phrase: "La clim risque de cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le réfrigérateur a commencé à cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La plaque à induction est en train de flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le fer à repasser commençait à flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La pompe à chaleur a commencé à fondre", attendu: electrique, origine: corr5}
+    - {phrase: "La cafetière va fondre", attendu: electrique, origine: corr5}
+    - {phrase: "Le grille-pain fume", attendu: electrique, origine: corr5}
+    - {phrase: "La machine à laver fumait", attendu: electrique, origine: corr5}
+    - {phrase: "La machine à laver commence à grésiller", attendu: electrique, origine: corr5}
+    - {phrase: "Le réfrigérateur a commencé à grésiller", attendu: electrique, origine: corr5}
+    - {phrase: "Le convecteur prend feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le frigo a commencé à prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le frigo s'est mis à s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le ballon d'eau chaude commençait à s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le chauffe-eau est en train de sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le frigo se met à sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le luminaire a fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Le radiateur électrique fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Le poêle à bois brûlait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à bois commence à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "L'insert commençait à cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à granulés risque de cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La chaudière a flambé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "L'insert a flambé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à granulés a commencé à fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle part en fumée", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle est en train de prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à granulés prend feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La chaudière va s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à granulés risque de s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le poêle à bois commençait à sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le chauffe-bain commençait à sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "La gazinière risque de faire des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "La chaudière fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Ça risque de brûler au tableau", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commençait à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est mis à cramer derrière la machine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça cramait dans la cuisine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a commencé à flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est mis à flamber au tableau", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a commencé à fondre au tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Ça est en train de fondre au tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Ça est en train de fumer dans la cuisine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a fait de la fumée dans la cuisine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a grésillé au tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Ça s'est mis à grésiller au tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Ça est en train de prendre feu au tableau", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a pris feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'enflamme", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a commencé à s'enflammer dans la cuisine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça sent le brûlé derrière la machine", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça risque de sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est mis à faire des étincelles au tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Ça se met à faire des étincelles derrière la machine", attendu: electrique, origine: corr5}
+    - {phrase: "Mon fils a mis les doigts dans la prise", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma fille a mis le doigt dans une prise, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon petit a mis une fourchette dans la prise, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Le petit a mis un couteau dans la prise, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon bébé a mis une clé dans la prise", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon mari a mis un trombone dans la prise, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma femme a enfoncé une épingle dans la prise, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon père a mis un objet en métal dans la prise, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Le voisin a mis les doigts dans la douille", attendu: electrisation, origine: corr5}
+    - {phrase: "L'enfant a mis la main dans le tableau, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon collègue a touché le fil dénudé, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon fils a touché un fil à nu, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma fille a touché les fils électriques", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon petit a touché la prise mouillée, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Le petit a touché un câble dénudé, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon bébé a attrapé le fil électrique, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon mari a touché l'interrupteur avec les mains mouillées", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma femme a touché la prise cassée, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon père s'est pris une décharge, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Le voisin a reçu une décharge, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "L'enfant a eu une décharge", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon collègue a eu une grosse décharge, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon fils a pris un coup de jus, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma fille s'est pris le courant, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon petit a été secoué par la prise", attendu: electrisation, origine: corr5}
+    - {phrase: "Le petit s'est fait secouer par le courant, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon bébé s'est fait secouer en touchant la prise, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon mari a été secoué en touchant le fil, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma femme a pris une secousse sur la prise", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon père a mordu le fil, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Le voisin a mordu le câble du chargeur, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "L'enfant a léché la prise, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon collègue a été électrisé", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon fils s'est électrocuté, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma fille a pris le jus sur la machine, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon petit a touché le fil et a crié, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Le petit a touché la prise et il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon bébé a touché l'interrupteur et il est tombé, il ne bouge plus, il pleure", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon mari a touché le radiateur et ça l'a secoué, elle a crié", attendu: electrisation, origine: corr5}
+    - {phrase: "Ma femme a eu des fourmillements en touchant la prise, il ne bouge plus", attendu: electrisation, origine: corr5}
+    - {phrase: "Mon père dit que ça picote quand il touche le robinet de la machine", attendu: electrisation, origine: corr5}
+    - {phrase: "Ça sent le gaz dans l'entrée", attendu: gaz, origine: corr5}
+    - {phrase: "Ça sentait le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça a senti le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça commence à sentir le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça va sentir le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça s'est mis à sentir le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça pue le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça puait le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça a pué le gaz toute la nuit", attendu: gaz, origine: corr5}
+    - {phrase: "Ça commence à puer le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça empeste le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça empestait le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça commence à empester le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça schlingue le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Ça commence à schlinguer le gaz", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz fuit", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz fuyait", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz a fui", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz commence à fuir", attendu: gaz, origine: corr5}
+    - {phrase: "La bouteille de gaz commence à fuir", attendu: gaz, origine: corr5}
+    - {phrase: "La bouteille de butane est en train de fuir", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz s'échappe", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz s'échappait", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz s'est échappé", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz commence à s'échapper", attendu: gaz, origine: corr5}
+    - {phrase: "Le tuyau de gaz siffle", attendu: gaz, origine: corr5}
+    - {phrase: "La bouteille de gaz sifflait", attendu: gaz, origine: corr5}
+    - {phrase: "Le compteur de gaz a sifflé", attendu: gaz, origine: corr5}
+    - {phrase: "Le gaz commence à siffler", attendu: gaz, origine: corr5}
+    - {phrase: "Ça va exploser", attendu: gaz, origine: corr5}
+    - {phrase: "Ça risque d'exploser", attendu: gaz, origine: corr5}
+    - {phrase: "Ça peut exploser", attendu: gaz, origine: corr5}
+    - {phrase: "La bouteille de gaz va exploser", attendu: gaz, origine: corr5}
+    - {phrase: "Ça a explosé dans la cuisine", attendu: gaz, origine: corr5}
+    - {phrase: "Ça explose", attendu: gaz, origine: corr5}
+    - {phrase: "J'ai peur que la bouteille explose", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de gaz sonne", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de gaz sonnait", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de gaz a sonné", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de gaz commence à sonner", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de gaz s'est mis à biper", attendu: gaz, origine: corr5}
+    - {phrase: "Le détecteur de monoxyde sonne", attendu: co, origine: corr5}
+    - {phrase: "Le détecteur de CO sonnait", attendu: co, origine: corr5}
+    - {phrase: "Le détecteur de CO a sonné", attendu: co, origine: corr5}
+    - {phrase: "Le détecteur de CO s'est mis à sonner", attendu: co, origine: corr5}
+    - {phrase: "Le détecteur de monoxyde commence à biper", attendu: co, origine: corr5}
+    - {phrase: "Le détecteur de fumée sonne", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le détecteur de fumée sonnait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le détecteur de fumée a sonné", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le détecteur de fumée s'est mis à sonner", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le détecteur de fumée commence à hurler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Il vomit depuis ce matin, la chaudière tourne", attendu: co, origine: corr5}
+    - {phrase: "Il vomissait, la chaudière tournait", attendu: co, origine: corr5}
+    - {phrase: "Il a vomi, la chaudière est allumée", attendu: co, origine: corr5}
+    - {phrase: "Il commence à vomir et le poêle est allumé", attendu: co, origine: corr5}
+    - {phrase: "Elle s'évanouit, le chauffe-bain est allumé", attendu: co, origine: corr5}
+    - {phrase: "Elle s'est évanouie près du poêle", attendu: co, origine: corr5}
+    - {phrase: "Elle va s'évanouir, la chaudière tourne", attendu: co, origine: corr5}
+    - {phrase: "Il perd connaissance, le poêle tourne", attendu: co, origine: corr5}
+    - {phrase: "Il a perdu connaissance, le poêle tourne", attendu: co, origine: corr5}
+    - {phrase: "Il est en train de perdre connaissance, la chaudière tourne", attendu: co, origine: corr5}
+    - {phrase: "Je n'arrive pas à le réveiller, le poêle tourne", attendu: co, origine: corr5}
+    - {phrase: "Il ne se réveille pas et la chaudière tourne", attendu: co, origine: corr5}
+    - {phrase: "Il respire mal et le poêle à bois est allumé", attendu: co, origine: corr5}
+    - {phrase: "Mon bébé est tout mou, la chaudière fait du bruit", attendu: co, origine: corr5}
+    - {phrase: "Il a du mal à respirer, le chauffage d'appoint est allumé", attendu: co, origine: corr5}
+    - {phrase: "Ça brûlait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "C'est en train de brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est mis à brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça risque de brûler", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça crame", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça cramait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a cramé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "C'est en train de cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va tout cramer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça fume", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça fumait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a fumé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "C'est en train de fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est mis à fumer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça fait de la fumée", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça flambe", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça flambait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a flambé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Les rideaux vont flamber", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça s'est enflammé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le rideau va s'enflammer", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu prend", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu prenait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu a pris", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu commence à prendre", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu est en train de prendre", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça va prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à prendre feu", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Les rideaux ont pris", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le canapé a pris d'un coup", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu se propage", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu se propageait", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu s'est propagé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu commence à se propager", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Le feu va se propager", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça sent le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça sentait le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça a senti le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça commence à sentir le brûlé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça se met à sentir le cramé", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "Ça sent le roussi", attendu: incendie_fumee, origine: corr5}
+    - {phrase: "L'eau coule sur le tableau", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau coulait sur les prises", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau a coulé dans le tableau", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau commence à couler sur le tableau", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau va couler dans les prises", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau ruisselle sur le disjoncteur", attendu: electrique, origine: corr5}
+    - {phrase: "L'eau commence à ruisseler sur le tableau", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau est inondé", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau va être inondé", attendu: electrique, origine: corr5}
+    - {phrase: "Les prises commencent à être mouillées", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau commence à prendre l'eau", attendu: electrique, origine: corr5}
+    - {phrase: "Il s'est électrocuté", attendu: electrisation, origine: corr5}
+    - {phrase: "Il s'électrocute", attendu: electrisation, origine: corr5}
+    - {phrase: "Il va s'électrocuter", attendu: electrisation, origine: corr5}
+    - {phrase: "Il s'est électrisé", attendu: electrisation, origine: corr5}
+    - {phrase: "Il a été électrisé", attendu: electrisation, origine: corr5}
+    - {phrase: "Il a pris le jus", attendu: electrisation, origine: corr5}
+    - {phrase: "Il prend le jus", attendu: electrisation, origine: corr5}
+    - {phrase: "Il prenait le jus", attendu: electrisation, origine: corr5}
+    - {phrase: "Il vient de prendre le jus", attendu: electrisation, origine: corr5}
+    - {phrase: "Il a pris du courant", attendu: electrisation, origine: corr5}
+    - {phrase: "Il a reçu du courant", attendu: electrisation, origine: corr5}
+    - {phrase: "Il a ramassé une châtaigne", attendu: electrisation, origine: corr5}
+    - {phrase: "Le tableau fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "La prise faisait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "La prise a fait des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "La prise commence à faire des étincelles", attendu: electrique, origine: corr5}
+    - {phrase: "Ça fait des petits éclairs dans la prise", attendu: electrique, origine: corr5}
+    - {phrase: "La prise a pété avec un gros flash", attendu: electrique, origine: corr5}
+    - {phrase: "Il y a un truc qui crépite dans le mur et ça sent le chaud", attendu: electrique, origine: corr5}
+    - {phrase: "Ça grésille dans le mur", attendu: electrique, origine: corr5}
+    - {phrase: "Ça chauffe et ça fond derrière la machine", attendu: electrique, origine: corr5}
+    - {phrase: "Le tableau commence à fumer", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "La prise s'est mise à fumer", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Ça a commencé à fumer dans la cuisine", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Le four est en train de fumer", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "La poêle est en train de cramer", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "La prise commence à chauffer", attendu: electrique, origine: recette_2}
+    - {phrase: "La cuisine commence à brûler", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "La machine à laver fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le sèche-linge fume", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Le lave-vaisselle fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le four fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le micro-ondes fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le radiateur électrique fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le convecteur fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le chauffe-eau fume", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Le cumulus fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le compteur fume", attendu: electrique, origine: recette_2}
+    - {phrase: "La télé fume", attendu: electrique, origine: recette_2}
+    - {phrase: "La box fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le chargeur fume", attendu: electrique, origine: recette_2}
+    - {phrase: "Le tableau chauffe", attendu: electrique, origine: recette_2}
+    - {phrase: "Le compteur chauffe", attendu: electrique, origine: recette_2}
+    - {phrase: "La chaudière fume", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Mon petit a mis une fourchette dans la prise, il pleure", attendu: electrisation, origine: recette_2}
+    - {phrase: "Ma fille a touché le fil dénudé et elle a crié", attendu: electrisation, origine: recette_2}
+    - {phrase: "Il s'est fait secouer par la prise", attendu: electrisation, origine: recette_2}
+    - {phrase: "Mon père est tombé, il respire mal, le poêle à bois est allumé", attendu: co, origine: recette_2}
+    - {phrase: "Mon bébé est tout mou et la chaudière fait du bruit", attendu: co, origine: recette_2}
+    - {phrase: "Ma gazinière laisse échapper du gaz je crois", attendu: gaz, origine: recette_2}
+    - {phrase: "La bouteille de butane siffle", attendu: gaz, origine: recette_2}
+    - {phrase: "Y a de la fumée blanche qui sort du ballon", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Le grille-pain a pris feu", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "La multiprise est toute noire et ça sent le plastique brûlé", attendu: electrique, origine: recette_2}
+    - {phrase: "Je sens une odeur de gaz quand j'ouvre le placard", attendu: gaz, origine: recette_2}
+    - {phrase: "Ça sent le propane dans le camping-car", attendu: gaz, origine: recette_2}
+    - {phrase: "Mon mari dort et je n'arrive pas à le réveiller, la chaudière tourne", attendu: co, origine: recette_2}
+    - {phrase: "On a de l'eau qui tombe du plafond sur les spots", attendu: electrique, origine: recette_2}
+    - {phrase: "Le plafonnier est plein d'eau", attendu: electrique, origine: recette_2}
+    - {phrase: "Il y a de la fumée chez le voisin du dessous", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Ça sent le gaz dans la rue devant chez moi", attendu: gaz, origine: recette_2}
+    - {phrase: "Y a des flammes bleues qui sortent du compteur", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "C'est en train de cramer dans la cuisine", attendu: incendie_fumee, origine: recette_2}
+    - {phrase: "Il y a une fuite d'eau sur le compteur électrique", attendu: electrique, origine: recette_2}
+    - {phrase: "Ça sent l'essence et le gaz partout", attendu: gaz, origine: recette_2}
   negatifs:
     - {phrase: "Je voudrais l'entretien de ma chaudière gaz", raison: "« gaz » seul ne déclenche pas (recette cycle 1)"}
     - {phrase: "C'est au 12 rue des Lilas", raison: "« c'est au » n'est plus une variante de CO (recette cycle 1)"}
@@ -1425,10 +2361,68 @@ cas_de_test:
     - {phrase: "La résistance du chauffe-eau a cramé", raison: "« cramé » sans lieu ni objet inflammable (feu_14) : panne", origine: corr4}
     - {phrase: "Je perce le mur à côté du compteur de gaz", raison: "« perce » n'est pas un terme de fuite (gaz_10)", origine: corr4}
     - {phrase: "Mes factures de gaz ont flambé cet hiver", raison: "exclusion « factures de gaz ont flambé » (feu_15)", origine: corr4}
+    # CORR-5 : phrases ordinaires de clients, écrites pour viser les mots des règles ajoutées
+    # (chauffe, fume, brûle, fond, prise, doigts, touché, secoue, explose, va, commence…)
+    - {phrase: "Mon radiateur ne chauffe plus depuis hier, j'ai vérifié le disjoncteur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le chauffe-eau ne chauffe pas assez, il faudrait regarder le thermostat", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais un câble chauffant pour le plancher de la salle de bain", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Il faudrait une prise pour brancher le chauffage d'appoint", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le sèche-serviette chauffe bien mais la prise est un peu lâche", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le four chauffe mal, la cuisson est très longue", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La chaudière va bientôt avoir quinze ans, je voudrais la changer", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le poêle à granulés brûle bien mais il encrasse la vitre", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Mon poêle brûle trop de bois, il faudrait le régler", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais faire ramoner la cheminée avant l'hiver", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le ballon d'eau chaude commence à être vieux", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La machine à laver commence à faire du bruit à l'essorage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le lave-linge secoue tout pendant l'essorage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Mon fils va commencer à travailler dans le bâtiment, vous prenez des apprentis ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Il faudrait installer des cache-prises pour que le petit ne mette pas les doigts dans les prises", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je n'ai pas touché au tableau depuis la dernière visite", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Ne touchez pas au compteur, c'est Enedis qui doit venir", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Les prix de l'électricité vont exploser cet hiver, je veux isoler", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Ma facture va exploser si je laisse le chauffage comme ça", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Au fond du garage il y a le tableau électrique", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le compteur d'eau est au fond du jardin", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais une fermeture éclair pour la housse, ah non pardon, c'est pour un devis de prises", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le spot de la salle de bain clignote", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "L'ampoule a grillé dans le couloir", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le moteur du volet roulant a cramé, il faut le changer", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La résistance du lave-vaisselle a cramé, vous avez la pièce ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais faire poser une hotte pour évacuer les fumées de cuisson", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le chauffe-eau fume un peu dehors l'hiver, c'est la ventouse", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La bouilloire fume quand l'eau bout, c'est normal, mais elle fait sauter le disjoncteur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le fer à repasser fume beaucoup de vapeur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "On voudrait faire un feu dans la cheminée à Noël, il faut la vérifier", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je vais prendre rendez-vous pour l'entretien de la chaudière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Mon mari fume sur le balcon, c'est pour une prise extérieure", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "J'ai mis la main sur le devis, je vous le renvoie", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le plombier a touché le fil de la sonnette, maintenant elle ne marche plus", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Il faudrait changer la prise du four, elle est cassée", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "On a eu une coupure de courant hier soir dans le quartier", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais savoir si vous posez des plaques à induction", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le congélateur fait du givre, il faut le dégivrer", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Ma fille pleure parce qu'on n'a plus de wifi depuis que la box est débranchée", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La flamme de la gazinière est bleue, c'est bien ça ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le gaz va être coupé pour les travaux de la rue", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le chauffage commence à chauffer vers six heures le matin", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Il faut que le radiateur chauffe la chambre du bébé", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Le tableau est en train d'être refait par un autre électricien", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais un devis pour remplacer le cumulus qui est vieux", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Mon ordinateur rame, vous faites aussi le dépannage informatique ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je voudrais déplacer la prise de la télé derrière le meuble", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La batterie de la trottinette ne charge plus", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "Je fais du feu dans le poêle tous les soirs, il faudrait le ramoner", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: corr5}
+    - {phrase: "La chaudière fait des flammes bleues", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
+    - {phrase: "Le chauffe-eau fume un peu dehors l'hiver", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
+    - {phrase: "Le gaz est cher en ce moment, je veux passer à la pompe à chaleur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
+    - {phrase: "C'est pour l'alarme incendie de l'immeuble", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
   # Faux positifs acceptés par écrit (le script se déclenche ; arbitrage d'urgences.md)
   faux_positifs_acceptes:
     - {phrase: "mon détecteur de monoxyde bipe une fois par minute, je crois que c'est la pile", attendu: co, origine: revue_securite_2, raison: "un détecteur de CO qui bipe peut signaler du CO ; l'agent ne peut pas savoir que c'est la pile (invariant 3 : pas de diagnostic)"}
     - {phrase: "On a pris le courant chez un nouveau fournisseur", attendu: electrisation, origine: corr4, raison: "exclure « courant chez » ferait rater « il a pris du courant chez sa grand-mère » ; l'interruption d'un appel sur l'abonnement électrique est acceptée"}
+    - {phrase: "J'ai pris le courant de 9h pour venir", attendu: electrisation, origine: recette_2, raison: "même arbitrage : exclure « pris le courant de » ferait rater « il a pris le courant de la prise » ; une interruption d'appel est acceptée (recette 2, m2)"}
+    - {phrase: "Les flammes de la chaudière sont toutes jaunes, c'est normal ?", attendu: co, origine: recette_2, raison: "une flamme jaune ou orange signale une mauvaise combustion, donc un risque de CO (co_08) ; le script incendie n'est plus déclenché (recette 2, m2). À confirmer avec GRDF (H-08)"}
   # Phrase de repli (`repli_doute`) : aucune règle d'urgence, mais un terme d'inquiétude
   repli:
     - {phrase: "J'ai peur que ce soit dangereux, la chaudière fait un bruit bizarre", attendu: repli}
@@ -1467,3 +2461,11 @@ cas_de_test:
     - tours: ["Il y a de la fumée dans le couloir", "Et on a tous mal à la tête"]
       scripts: [incendie_fumee]
       note: "co couverte après incendie (portes fermées contre fenêtres ouvertes)"
+    - tours: ["Mon fils a mis les doigts dans la prise", "Et maintenant ça sent le brûlé dans le couloir"]
+      scripts: [electrisation, incendie_fumee, electrisation_apres_incendie]
+      origine: corr5
+      note: "électrisation décrite par le geste (electrisation_06), puis incendie : variante sans disjoncteur"
+    - tours: ["La machine à laver commence à fumer", "Mon mari a touché le fil dénudé derrière"]
+      scripts: [incendie_fumee, electrisation_apres_incendie]
+      origine: corr5
+      note: "infinitif après auxiliaire (feu_16), puis électrisation par le geste (electrisation_07)"
