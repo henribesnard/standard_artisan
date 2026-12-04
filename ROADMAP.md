@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 12:26 UTC, par l'agent de suivi · ☁️ (FUSION de P0-02, PR #7, par le fondateur).*
+*Dernière mise à jour : 2026-12-04 12:31 UTC, par l'agent de développement de P0-03 · ☁️ (annonce de DEV-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| — | — | — | Aucune session en vol |
+| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) | 🚧 DEV-1 en cours | PR, puis recette par un agent distinct |
 
 ### Sessions fusionnées dans `main`
 
