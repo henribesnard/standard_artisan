@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:45 UTC, par l'agent de recette de P0-03 · ☁️ (début de RECETTE-1, PR #10).*
+*Dernière mise à jour : 2026-12-04 12:52 UTC, par l'agent de recette de P0-03 · ☁️ (RECETTE-1 : ACCEPTÉ, fusion en attente de la CI).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) · PR #10 | 🔍 En recette : RECETTE-1 | Verdict de RECETTE-1 |
+| P0-03 Kit du corpus d'appels de test | `claude/project-thread-jb6m9t` (imposée par l'environnement) · PR #10 | RECETTE-1 : ACCEPTÉ (5 mineurs) | Fusion par l'agent de recette après CI verte sur `c1d7d60` |
 
 ### Sessions fusionnées dans `main`
 
@@ -128,5 +128,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 10:58 | P0-02 | CORR-6 | Agent de correction · ☁️ | `7a921ce` | #7 | Corrigé | Correction de RECETTE-3 (À CORRIGER sur `32b521c`) : 4 majeurs et 5 mineurs, aucun contesté. M1 flamme ou arc sur un élément électrique (`elec_15`), exclusions de couleur de `feu_05` limitées aux appareils à combustion ; M2 fumée vue ou qui entre (`feu_20`), « mettre le feu » à tous les temps (`feu_04`) ; M3 « se sentir mal », « pas bien », « mal au cœur », « mal de crâne » + appareils à combustion (`co_04` à `co_07`) ; M4 appareil à gaz + fuite ou odeur, mots non collés (`gaz_14`) ; m1 « gas » ; m2 intoxiqués, 220 volts, foudroyé, à nu, ventilo, clou, refoule (`co_09`) ; m3 détecteur de fumée à pile accepté par écrit ; m4 flammes qui sortent → incendie (`feu_19`) ; m5 en-tête de la PR. Règles (`62461f3`), cas de test (`e2fa836`), `urgences.md` et lemmatisation pour P1-05 (`e8cedf2`), rapport (`7a921ce`). v6 : 963/963 ; sondes recette 3 84/84 ; produit croisé 2 982/2 982 ; faux positifs 1/60 et 2/25 (acceptés par écrit). Scripts inchangés. CI verte, `mergeable` clean. Prochaine action : décision de fusion par le fondateur (pas de 4e recette, cycle 4 = REFUSÉ) | [P0-02](docs/rapports/P0-02.md) |
 | 2026-12-04 12:24 | P0-02 | FUSION | Fondateur | `bb8a40a` | #7 | Fusionnée | Sans 4e recette (cycle 4 = REFUSÉ), sur décision du fondateur après CORR-6 ; CI verte sur `7a921ce` | — |
 | 2026-12-04 13:35 | P0-03 | DEV-1 | Agent dev · ☁️ | `f39c9a9` | #10 | Livré | Kit du corpus : 50 scénarios (17 plombier, 17 chauffagiste, 16 électricien ; 10 intentions ; 8 urgences ; 6 pièges ; 39 adresses difficiles de mairies sourcées), procédure Twilio recommandée (mode dialogue, WAV 8 kHz, appelant canal 1, ~11 $ / 50 appels) comparée à OVHcloud CCS et softphone, format d'annotation `ref/1` (EBNF, lecture, exemple validé), consentement et conservation, modèle de manifeste. Écarts : adresses à vérifier sur la BAN au poste (bloquée depuis le cloud), stockage Twilio hors UE à valider par le fondateur | [P0-03](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-jb6m9t/docs/rapports/P0-03.md) |
+| 2026-12-04 12:51 | P0-03 | RECETTE-1 | Agent de recette · ☁️ | `f39c9a9` (rapport `c1d7d60`) | #10 | ACCEPTÉ | 0 bloquant, 0 majeur, 5 mineurs : décimale « 0,5 bar » refusée par l'EBNF de `ref/1` ; symboles EBNF non définis et ligne vide finale ; option Twilio IE1 (UE) non examinée, « région non documentée » inexact ; rapport de session (Plounéour-Trez, heure) ; chemin console « Voice ». Comptage indépendant : 50 scénarios, 17/17/16, 10 intentions, 8 urgences, 6 pièges, 39 adresses difficiles ; `C001.ref.txt` non ambigu (lecteur du recetteur et § 5.2 : 11 entités) ; 39/39 adresses de mairies recoupées avec les sources ; prix et docs Twilio/OVHcloud relus ; aucun audio ni donnée personnelle ; CI verte | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-jb6m9t/docs/rapports/P0-03-recette-cycle-1.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
