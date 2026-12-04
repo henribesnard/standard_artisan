@@ -15,8 +15,8 @@ Le dossier de référence est l'[étude avant développement](docs/etude/etude-a
 | | |
 | --- | --- |
 | **Phase en cours** | Phase 0 — Tests de risque (S1-S3) |
-| **Étape actuelle** | Kits de la phase 0 livrés : renvoi d'appel (`P0-06`) et entretiens artisans et partenariats éditeurs (`P0-07`). Le fondateur peut acheter les SIM de test (`H-03`) puis lancer les tests au téléphone (`H-05`) avec le [protocole](docs/renvoi/protocole-tests.md), recruter les artisans (`H-06`) et contacter les éditeurs (`H-07`) |
-| **Étape suivante** | Lancer `P0-02` Spécifications fonctionnelles (☁️, aucune clé). Exécuter `H-03` (SIM) puis `H-05` (tests de renvoi), `H-06` (15 entretiens) et `H-07` (contacts éditeurs) |
+| **Étape actuelle** | Spécifications fonctionnelles et scripts d'urgence rédigés (`P0-02`) ; kits de la phase 0 livrés : renvoi d'appel (`P0-06`) et entretiens artisans et partenariats éditeurs (`P0-07`). `P0-03` Kit corpus est débloquée. Le fondateur peut acheter les SIM de test (`H-03`) puis lancer les tests au téléphone (`H-05`) avec le [protocole](docs/renvoi/protocole-tests.md), recruter les artisans (`H-06`) et contacter les éditeurs (`H-07`) |
+| **Étape suivante** | Lancer `P0-03` Kit du corpus d'appels de test (☁️, aucune clé). Exécuter `H-03` (SIM) puis `H-05` (tests de renvoi), `H-06` (15 entretiens) et `H-07` (contacts éditeurs). Envoyer le dossier juriste (`H-08`) |
 | **À lancer en parallèle par le fondateur** | `H-02` Commander le numéro 09 + trunk SIP (délai de validation de plusieurs jours), `H-01` Créer les comptes Gladia et Deepgram, `H-03` Acheter les cartes SIM de test |
 | **Prochaine porte** | Porte 0 : taux d'erreur sur les adresses < 10 % après BAN, renvoi fonctionnel chez ≥ 3 opérateurs sur 4 |
 
@@ -40,8 +40,8 @@ Légende des environnements : ☁️ session cloud · 💻 poste local du fondat
 | P-03 | [Ordre de réconciliation du journal et droits de la recette](docs/rapports/P-03.md) | ☁️ | aucune | P-02 | ✅ Fusionnée | #5 |
 | P-04 | [Dossier .claude ignoré et vérification du dépôt propre](docs/rapports/P-04.md) | ☁️ | aucune | P-03 | ✅ Fusionnée | #6 |
 | P0-01 | [Socle du dépôt et choix techniques](prompts/sessions/P0-01-socle-depot.md) | ☁️ ou 💻 | aucune | P-00 | ✅ Fusionnée | #3 |
-| P0-02 | [Spécifications fonctionnelles et scripts d'appel](prompts/sessions/P0-02-specifications-fonctionnelles.md) | ☁️ | aucune | P-00 | ⏳ Prête | |
-| P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⬜ À venir | |
+| P0-02 | [Spécifications fonctionnelles et scripts d'appel](docs/rapports/P0-02.md) | ☁️ | aucune | P-00 | ✅ Fusionnée | #7 |
+| P0-03 | [Kit du corpus d'appels de test](prompts/sessions/P0-03-kit-corpus.md) | ☁️ | aucune | P0-02 | ⏳ Prête | |
 | P0-04 | [Banc d'essai STT : outillage](prompts/sessions/P0-04-banc-stt-outillage.md) | ☁️ | Mistral, Gladia, Deepgram (toutes facultatives) | P0-01, P0-03 | ⬜ À venir | |
 | P0-05 | [Banc d'essai STT : exécution et décision](prompts/sessions/P0-05-banc-stt-execution.md) | 💻 | Mistral, Gladia, Deepgram | P0-04, H-01, H-04 | ⬜ À venir | |
 | P0-06 | [Kit de la matrice de renvoi d'appel](docs/rapports/P0-06.md) | 💻 | aucune | P-00 | ✅ Fusionnée | #8 |
@@ -103,6 +103,7 @@ uv run pytest
 | Document | Contenu |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | **État réel du projet et journal de toutes les passes** (développement, recette, correction, fusion), tenu par chaque agent |
+| [docs/specs/](docs/specs/) | **Spécifications fonctionnelles V1** : parcours d'appel, intentions, qualification, urgences, accueil RGPD, fiche type, critères MVP, dossier juriste |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture technique, schéma du parcours d'un appel, composants |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Plan : phases, portes de passage, enchaînement des sessions, parallélisme |
 | [docs/PROCESSUS.md](docs/PROCESSUS.md) | Cycle d'une session, recette par un agent distinct, règles de fusion, mise à jour du statut |
