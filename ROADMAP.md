@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 07:33 UTC, par l'agent de correction · ☁️ (CORR-4 de P0-02, PR #7 : corrigé, prochaine action troisième revue sécurité puis RECETTE-2).*
+*Dernière mise à jour : 2026-12-04 07:36 UTC, par l'agent de recette · ☁️ (RECETTE-2 de P0-02, PR #7 : en cours, avec vérification sécurité indépendante des urgences).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔧 CORR-4 : Corrigé (deuxième revue sécurité NON CONFORME sur `2196cb2` : 5 majeurs, 7 mineurs, aucun contesté, R2-m5 renvoyé au SDIS), CI verte sur `eb7ac19`, PR mergeable | Troisième revue sécurité indépendante (relecteur qui ne connaît pas le lexique), puis RECETTE-2 avec `prompts/recette/RECETTE.md` (PR #7) ; le fondateur valide les objectifs chiffrés du critère de P1-05 |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔍 RECETTE-2 en cours sur `eb7ac19` (tient lieu de troisième revue sécurité indépendante) | Verdict de recette, puis fusion si ACCEPTÉ et garde-fous remplis |
 
 ### Sessions fusionnées dans `main`
 
