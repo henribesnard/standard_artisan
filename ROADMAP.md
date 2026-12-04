@@ -19,7 +19,7 @@ Heures en UTC.
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 CORR-2 en cours (agent dev · ☁️, depuis 06:37) : correction des 5 majeurs et 6 mineurs de RECETTE-1 | Vérification sécurité indépendante des scripts d'urgence, puis RECETTE-2 (PR #7) |
-| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔧 RECETTE-1 : À CORRIGER (3 majeurs) | CORR-2 avec `prompts/recette/CORRECTION.md` (agent dev), puis recette cycle 2 (PR #9) |
+| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 CORR-2 en cours (agent de correction · ☁️, depuis 2026-12-04 06:38) | Recette cycle 2 (PR #9) |
 | P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 CORR-1 en cours (agent dev · ☁️, depuis 06:40) | Fin de CORR-1, puis recette cycle 2 (PR #8) |
 
 ### Sessions fusionnées dans `main`
