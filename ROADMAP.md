@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 14:10 UTC, par l'agent de correction de P0-04 · ☁️ (annonce de CORR-1).*
+*Dernière mise à jour : 2026-12-04 14:11 UTC, par l'agent de correction de P0-04 · ☁️ (fin de CORR-1, PR #13 ouverte).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | État | Passe en cours | Qui |
 | --- | --- | --- | --- | --- | --- |
-| P0-04 Banc d'essai STT : outillage (correction des mineurs) | `claude/project-thread-fjujbi` | *(à créer)* | 🚧 En cours | CORR-1 : 4 mineurs de RECETTE-1, à la demande du fondateur | Agent de correction · ☁️ |
+| P0-04 Banc d'essai STT : outillage (correction des mineurs) | `claude/project-thread-fjujbi` | #13 | 🔍 En recette | CORR-1 livré (`b296b99`) ; prochaine action : RECETTE-2 par un agent distinct | Agent de recette · ☁️ |
 
 ### Sessions fusionnées dans `main`
 
@@ -141,5 +141,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 13:29 | P0-04 | DEV-1 | Agent dev · ☁️ | `982aa33` | #12 | Livré | Interface `StreamingSTT` et adaptateurs Mistral Voxtral Realtime, Gladia Live v2 (`eu-west`), Deepgram Nova-3, modèles et tarifs en configuration ; banc : lecteur `ref/1` (EBNF § 5.1), audio 8 kHz cadencé à 20 ms, WER normalisé, erreurs par entité, adresse avant / après BAN et plafond, latences p50 / p95, coût, CSV + rapport reproductibles ; corpus synthétique et fournisseur simulé ; `FORMAT.md` (API vérifiées le 2026-12-04). 93 tests sans clé ni réseau. Test réel non exécuté | [P0-04](docs/rapports/P0-04.md) |
 | 2026-12-04 13:39 | P0-04 | RECETTE-1 | Agent de recette · ☁️ | `5c26cf3` (rapport `3382d21`) | #12 | ACCEPTÉ | 0 bloquant, 0 majeur, 4 mineurs : `bench/reference.py:52-54` prend `²`, `½`, `Ⅻ` pour des lettres (EBNF : L*) ; `NOTE` non analysées selon `texte` (`reference.py:399-403`) ; `test_latences_mesurees` sensible à la charge (accélération ×20, 1 échec sur 34 passages, `tests/bench/test_banc.py:62,108`) ; `--config` est une option globale, pas d'`executer` (`FORMAT.md:68-69`). Lecteur `ref/1` conforme à l'EBNF du § 5.1 sur 47 cas (`C001` : 80 mots, 11 entités recomptés) ; WER et adresse recalculés à la main sur 2 cas (3/83, 2/83) ; envoi à 20 ms en temps réel mesuré (retard max 1,4 ms) ; `src/core/` sans import d'adaptateur ; clés jamais journalisées. Aucune clé ni API appelée : test réel non exécuté (P0-05). CI verte sur `5c26cf3` | [cycle 1](docs/rapports/P0-04-recette-cycle-1.md) |
 | 2026-12-04 13:40 | P0-04 | FUSION | Agent de recette · ☁️ | `cf539ab` | #12 | Fusionnée | Garde-fous remplis : ACCEPTÉ (0 bloquant, 0 majeur, 4 mineurs), 2 check-runs success sur `3382d21`, mergeable clean, tête = rapport de recette, rien en attente du fondateur avant fusion (H-01 et H-04 conditionnent P0-05, pas cette PR). `merged_at` 2026-12-04T13:40:25Z | — |
+| 2026-12-04 14:11 | P0-04 | CORR-1 | Agent de correction · ☁️ | `b296b99` | #13 | Corrigé | 4 mineurs de RECETTE-1, à la demande du fondateur, aucun contesté : m1 lettres = catégories Unicode L* (`²`, `½`, `Ⅻ` refusés) ; m2 tours NOTE analysés selon la grammaire de `texte` ; m3 test de latence instable (accélération x20) remplacé par un calcul sur instants fixés et un contrôle « jamais en avance » de l'envoi réel (10/10 passages) ; m4 place de `--config` dans FORMAT.md ; jeton Gladia masqué dans les erreurs. 108 tests | [P0-04](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-fjujbi/docs/rapports/P0-04.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
