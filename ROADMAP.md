@@ -12,11 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:06 UTC, par l'agent de recette de P0-03 · ☁️ (FUSION de la PR #11 après RECETTE-2 ACCEPTÉ).*
+*Dernière mise à jour : 2026-12-04 13:15 UTC, par l'agent de développement de P0-04 · ☁️ (annonce de DEV-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
-Aucune.
+| Session | Branche | PR | État | Passe en cours | Qui |
+| --- | --- | --- | --- | --- | --- |
+| P0-04 Banc d'essai STT : outillage | `claude/project-thread-fjujbi` | *(à créer)* | 🚧 En cours | DEV-1 (sans clé : adaptateurs testés avec des doubles, test réel non exécuté) | Agent dev · ☁️ |
 
 ### Sessions fusionnées dans `main`
 
