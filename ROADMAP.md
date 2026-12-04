@@ -12,14 +12,14 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 06:50 UTC, par l'agent de recette · ☁️ (RECETTE-2 de P0-06, PR #8 : en cours).*
+*Dernière mise à jour : 2026-12-04 06:50 UTC, par l'agent de recette · ☁️ (RECETTE-2 de P0-07, PR #9 : en cours).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔧 CORR-2 : Corrigé (5 majeurs, 6 mineurs, aucun contesté), CI verte sur `46bb56c` | Vérification sécurité indépendante des 5 scripts d'urgence (agent distinct), puis RECETTE-2 avec `prompts/recette/RECETTE.md` (PR #7) |
-| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔧 CORR-2 : corrigé (3 majeurs, 6 mineurs), tête `e43466d`, CI verte | RECETTE-2 avec `prompts/recette/RECETTE.md` (agent de recette, session neuve), PR #9 |
+| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔍 En recette : RECETTE-2 (agent de recette · ☁️, depuis 06:49), tête `e43466d` | Rapport de recette cycle 2, puis fusion si ACCEPTÉ, PR #9 |
 | P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🔍 En recette : RECETTE-2 (agent de recette, tête `c3cb6ae`) | Verdict de RECETTE-2, puis fusion ou CORR-2 (PR #8) |
 
 ### Sessions fusionnées dans `main`
