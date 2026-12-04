@@ -12,14 +12,14 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 05:39 UTC, par l'agent dev P0-07 · 💻 (fin DEV-1).*
+*Dernière mise à jour : 2026-12-04 05:50 UTC, par l'agent dev P0-02 · 💻 (fin DEV-1).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
-| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 DEV-1 | Rédaction des 8 livrables dans `docs/specs/` |
-| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 DEV-1 livré | PR #7 ouverte, en attente de recette |
+| P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🚧 DEV-1 livré | PR #7 ouverte, en attente de recette |
+| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🚧 DEV-1 livré | Branche prête, PR à créer (l'ancienne PR #7 a été réattribuée à P0-02 suite à une confusion de branches) |
 | P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🚧 DEV-1 | Recherche web + rédaction des 5 livrables dans `docs/renvoi/` et `docs/resultats/` |
 
 ### Sessions fusionnées dans `main`
@@ -55,6 +55,7 @@ Heures en UTC.
 - **Fusion par l'agent de recette** (décision du fondateur du 2026-12-03, introduite par P-02, en vigueur après la fusion de #4) : verdict ACCEPTÉ et garde-fous remplis (CI verte, pas de conflit, tête inchangée, aucune décision ou recette 📱 du fondateur en attente), sinon le fondateur fusionne. Voir [docs/PROCESSUS.md § 5](docs/PROCESSUS.md).
 - **Suite mineure de P-04** : clarifier dans CLAUDE.md étape 0 que les fichiers non suivis non ignorés sont visibles avec `git status --porcelain`, car `--untracked-files=no` ne les affiche pas.
 - Codex (bot de revue GitHub) échoue sur chaque PR, quota atteint. Sans incidence : la recette officielle est celle de l'agent distinct.
+- **Confusion de branches P0-02 / P0-07.** Trois sessions parallèles (P0-02, P0-06, P0-07) ont tourné en même temps sur le même poste. P0-07 a commité sur une branche qui a servi à créer la PR #7 par erreur. P0-02 a récupéré la PR #7 en recréant sa branche proprement. P0-07 doit créer une nouvelle PR depuis `session/P0-07-kit-entretiens`.
 
 ---
 
@@ -92,6 +93,7 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-03 20:16 | P-04 | DEV-1 | Agent dev · ☁️ | `b22818e` | #6 | Livré | `.claude/` ignoré ; la synchronisation (CLAUDE.md étape 0, SUIVI.md, DEMARRAGE_POSTE.md) ne bloque plus que sur une modification d'un fichier suivi (`git status --porcelain --untracked-files=no`) | [P-04](docs/rapports/P-04.md) |
 | 2026-12-03 20:17 | P-04 | RECETTE-1 | Agent de recette · ☁️ | `b22818e` (rapport `02bf4b8`) | #6 | ACCEPTÉ | 0 bloquant, 0 majeur, 1 mineur (CLAUDE.md:11 demande de signaler les non-suivis non ignorés, que `-uno` ne montre pas) ; comportement git vérifié, CI verte | [cycle 1](docs/rapports/P-04-recette-cycle-1.md) |
 | 2026-12-03 20:18 | P-04 | FUSION | Agent de recette · ☁️ | `d2cb7d3` | #6 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `02bf4b8`, mergeable clean, tête = rapport de recette, rien en attente du fondateur | — |
-| 2026-12-04 05:39 | P0-07 | DEV-1 | Agent dev · 💻 | `728fe19` | #7 | Livré | 6 livrables : guide d'entretien 30 min, plan de recrutement 15 artisans, grille de synthèse anonymisée (porte 0), courriels Obat/Tolteck/Extrabat/Batappli, fiches éditeurs sourcées, tableau de suivi. TACHES_MANUELLES H-06 et H-07 à jour | [P0-07](docs/rapports/P0-07.md) |
+| 2026-12-04 05:39 | P0-07 | DEV-1 | Agent dev · 💻 | `728fe19` | *(PR à créer)* | Livré | 6 livrables : guide d'entretien 30 min, plan de recrutement 15 artisans, grille de synthèse anonymisée (porte 0), courriels Obat/Tolteck/Extrabat/Batappli, fiches éditeurs sourcées, tableau de suivi. TACHES_MANUELLES H-06 et H-07 à jour | [P0-07](docs/rapports/P0-07.md) |
+| 2026-12-04 05:50 | P0-02 | DEV-1 | Agent dev · 💻 | `424a675` | #7 | Livré | 8 livrables dans `docs/specs/` : parcours d'appel (8 étapes + cas d'erreur), 10 intentions V1, qualification plombier/chauffagiste/électricien, script d'urgence mot pour mot (gaz/CO, incendie, électrique), urgences.yaml (31 expr., 202 var.), accueil + RGPD (AI Act art. 50), fiche type, critères MVP, dossier juriste H-08 (14 questions). Numéros vérifiés : GRDF 0 800 47 33 33, 18, 112 | [P0-02](docs/rapports/P0-02.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
