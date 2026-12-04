@@ -12,13 +12,13 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 13:15 UTC, par l'agent de développement de P0-04 · ☁️ (annonce de DEV-1).*
+*Dernière mise à jour : 2026-12-04 13:50 UTC, par l'agent de développement de P0-04 · ☁️ (fin de DEV-1, PR #12 ouverte).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | PR | État | Passe en cours | Qui |
 | --- | --- | --- | --- | --- | --- |
-| P0-04 Banc d'essai STT : outillage | `claude/project-thread-fjujbi` | *(à créer)* | 🚧 En cours | DEV-1 (sans clé : adaptateurs testés avec des doubles, test réel non exécuté) | Agent dev · ☁️ |
+| P0-04 Banc d'essai STT : outillage | `claude/project-thread-fjujbi` | #12 | 🔍 En recette | DEV-1 livré (`982aa33`) ; prochaine action : RECETTE-1 par un agent distinct | Agent de recette · ☁️ |
 
 ### Sessions fusionnées dans `main`
 
@@ -37,7 +37,7 @@ Heures en UTC.
 
 ### Prêtes à lancer
 
-**`P0-04` Banc d'essai STT : outillage** (☁️, clés Mistral, Gladia, Deepgram facultatives) est prête : P0-01 et P0-03 sont fusionnées. Les 5 mineurs de P0-03 sont corrigés (PR #11) ; `P0-04` tient compte des 3 mineurs de la [recette 2](docs/rapports/P0-03-recette-cycle-2.md) pour son lecteur `ref/1` (§ 5.2 du guide d'annotation). `P0-05` attend P0-04, H-01 et H-04 ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07.
+Aucune session de code. `P0-05` (💻) attend la fusion de P0-04 (PR #12, en recette), `H-01` (comptes Gladia et Deepgram) et `H-04` (corpus) ; `P0-08` attend aussi P0-05, H-02, H-05, H-06, H-07.
 
 ### Tâches du fondateur en attente
 
@@ -52,6 +52,7 @@ Heures en UTC.
 ### Points d'attention
 
 - **P0-03 (PR #10) : deux points pour le fondateur avant `H-04`.** Les 50 adresses (mairies, sources publiques) sont à vérifier sur adresse.data.gouv.fr, inaccessible depuis le cloud ; l'enregistrement recommandé passe par Twilio (stockage probablement hors UE, suppression le jour même) : accepter ou prendre l'option OVHcloud.
+- **P0-04 DEV-1 (PR #12) : banc STT outillé, test réel non exécuté** (pas de clé dans le cloud, lancement avec les clés = `P0-05` au poste). Lecteur `ref/1` fondé sur l'EBNF du § 5.1 (`C001.ref.txt` : 80 mots, 11 entités). À confirmer en `P0-05` : Gladia `solaria-3` en temps réel (documentation contradictoire, `solaria-1` configuré) et Mistral à 8 kHz. `pyproject.toml` et `uv.lock` modifiés hors périmètre (`websockets`, `numpy`, `scipy`).
 - **Sessions cloud : entrées en commentaire.** Les entrées des PR #4, #5 et #6 ont été reportées. Les prochaines sessions cloud laisseront un commentaire « Entrée de suivi » sur leur PR, à réconcilier après fusion ou au moins une fois par jour de travail.
 
 - **Job CI `tests-urgences` toléré à vide.** P0-01 accepte le code 5 de pytest (aucun test collecté) : `|| [ $? -eq 5 ]` dans `.github/workflows/ci.yml`. P1-05 **doit retirer cette tolérance** quand elle ajoute les tests d'urgence, sinon le job ne bloquera jamais (consigne ajoutée dans la fiche P1-05).
@@ -136,5 +137,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 13:00 | P0-03 | CORR-1 | Agent de correction · ☁️ | `4632f77` | #11 | Corrigé | Les 5 mineurs de RECETTE-1, à la demande du fondateur, avant P0-04 : grammaire `ref/1` (nombres décimaux, symboles définis, élision, fin de fichier), stockage Twilio en US1 par défaut et essai de la région Irlande (IE1) à H-04, chemin « Monitor > Logs > Voice > Call recordings », rapport corrigé (Plounéour-Trez, heures). Heure de la ligne DEV-1 corrigée (13:35 → 12:44, faute de frappe) | [P0-03](docs/rapports/P0-03.md) |
 | 2026-12-04 13:06 | P0-03 | RECETTE-2 | Agent de recette · ☁️ | `4632f77` (rapport `9d74977`) | #11 | ACCEPTÉ | 0 bloquant, 0 majeur, 3 mineurs : § 5.2 étape 6 lue à la lettre refuse `C001.ref.txt` (jetons contrôlés avant d'être retirés) et, dans l'autre ordre, ne contrôle plus les jetons ni l'élision (`[brut]`, `(euh),`, `3'{…}`) ; § 5.2 muet sur le LF final ; « région non documentée » restée dans les Écarts du rapport de session (`P0-03.md:53`). m1, m2, m4, m5 corrigés, m3 corrigé dans la procédure et le consentement (source Twilio relue : US1 par défaut, Voice en IE1, enregistrement à confirmer). EBNF complète et non ambiguë : lecteur du recetteur, `C001` 79 mots et 11 entités, `0,5 bar,` valide, `…` isolé refusé, élisions collées, fin de fichier. Tests, ruff, mypy OK ; 164 liens, 0 erreur | [cycle 2](docs/rapports/P0-03-recette-cycle-2.md) |
 | 2026-12-04 13:06 | P0-03 | FUSION | Agent de recette · ☁️ | `0e91b7a` | #11 | Fusionnée | Garde-fous remplis : ACCEPTÉ, 2 check-runs success sur `9d74977`, mergeable clean, tête = rapport de recette, rien en attente du fondateur avant fusion (vérification BAN et choix IE1 / US1 / OVHcloud dus avant H-04). `merged_at` 2026-12-04T13:06:30Z | — |
+| 2026-12-04 13:50 | P0-04 | DEV-1 | Agent dev · ☁️ | `982aa33` | #12 | Livré | Interface `StreamingSTT` et adaptateurs Mistral Voxtral Realtime, Gladia Live v2 (`eu-west`), Deepgram Nova-3, modèles et tarifs en configuration ; banc : lecteur `ref/1` (EBNF § 5.1), audio 8 kHz cadencé à 20 ms, WER normalisé, erreurs par entité, adresse avant / après BAN et plafond, latences p50 / p95, coût, CSV + rapport reproductibles ; corpus synthétique et fournisseur simulé ; `FORMAT.md` (API vérifiées le 2026-12-04). 93 tests sans clé ni réseau. Test réel non exécuté | [P0-04](https://github.com/henribesnard/standard_artisan/blob/claude/project-thread-fjujbi/docs/rapports/P0-04.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
