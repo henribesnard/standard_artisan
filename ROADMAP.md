@@ -12,14 +12,14 @@ Heures en UTC.
 
 ## 1. État actuel
 
-*Dernière mise à jour : 2026-12-04 06:24 UTC, par l'agent de recette · ☁️ (RECETTE-1 de P0-02, PR #7 : À CORRIGER).*
+*Dernière mise à jour : 2026-12-04 06:29 UTC, par l'agent de recette · ☁️ (RECETTE-1 de P0-07, PR #9 : À CORRIGER).*
 
 ### Sessions en vol (branche ou PR non fusionnée)
 
 | Session | Branche | Passe en cours | Prochaine action |
 | --- | --- | --- | --- |
 | P0-02 Spécifications fonctionnelles et scripts d'appel | `session/P0-02-specifications` | 🔧 RECETTE-1 : À CORRIGER (5 majeurs) | CORR-2 avec `prompts/recette/CORRECTION.md` (agent dev), puis recette cycle 2 |
-| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔍 En recette : RECETTE-1 (agent de recette · ☁️, démarrée 2026-12-04 06:25) | Verdict de la recette cycle 1 (PR #9) |
+| P0-07 Kit entretiens artisans et partenariats éditeurs | `session/P0-07-kit-entretiens` | 🔧 RECETTE-1 : À CORRIGER (3 majeurs) | CORR-2 avec `prompts/recette/CORRECTION.md` (agent dev), puis recette cycle 2 (PR #9) |
 | P0-06 Kit de la matrice de renvoi d'appel | `session/P0-06-kit-renvoi` | 🔍 En recette : RECETTE-1 (agent de recette · ☁️, démarrée 2026-12-04 06:25) | Verdict de la recette cycle 1 (PR #8) |
 
 ### Sessions fusionnées dans `main`
@@ -56,6 +56,7 @@ Aucune pour l'instant. `P0-03` sera prête à la fusion de P0-02 (#7) ; `P0-04` 
 - **Suite mineure de P-04** : clarifier dans CLAUDE.md étape 0 que les fichiers non suivis non ignorés sont visibles avec `git status --porcelain`, car `--untracked-files=no` ne les affiche pas.
 - Codex (bot de revue GitHub) échoue sur chaque PR, quota atteint. Sans incidence : la recette officielle est celle de l'agent distinct.
 - **P0-02 RECETTE-1 À CORRIGER : scripts d'urgence.** Le script électrique propose de couper le disjoncteur avant la consigne sur l'eau, le CO reçoit les consignes d'une fuite de gaz (GRDF, « n'éteignez rien ») au lieu de celles de Santé publique France (aérer, 15/18/112), et des mots isolés de `urgences.yaml` (« gaz », « c'est au », « feu », « flamme », « fumée ») déclenchent l'urgence sur des appels ordinaires. À corriger avant que P1-05 s'appuie sur ce fichier. Le contenu P0-07 de `docs/TACHES_MANUELLES.md` (H-06, H-07) est encore dans la PR #7.
+- **P0-07 RECETTE-1 À CORRIGER (PR #9).** Grille de synthèse : règles de la porte 0 différentes du plan (10/15 au lieu de 8/15, variable absente de la grille, seuil de prix de 39 € contraire à l'étude) ; fiches éditeurs : contact nominatif non sourcé chez Tolteck et sources réduites à des noms de domaine. Courriels sans promesse chiffrée (OK), aucune donnée d'artisan réel.
 - **Confusion de branches P0-02 / P0-07.** Trois sessions parallèles (P0-02, P0-06, P0-07) ont tourné en même temps sur le même poste. P0-07 a commité sur une branche qui a servi à créer la PR #7 par erreur. P0-02 a récupéré la PR #7 en recréant sa branche proprement. Nettoyé le 2026-12-04 (CORR-1) : le commit P0-06 a été annulé sur la branche P0-02 (revert `e42e185`), le rapport P0-02 retiré de la branche P0-07 et son README repris de `main`. P0-07 a sa propre PR #9. Les PR #7, #8 et #9 modifient les mêmes lignes du README (« Étape actuelle / suivante ») : après chaque fusion, la suivante demande une fusion de `main` dans sa branche (passe CORR) avant sa recette.
 
 ---
@@ -100,5 +101,6 @@ Une ligne par passe, **ajoutée en bas**, jamais modifiée ensuite (sauf faute d
 | 2026-12-04 06:30 | P0-02 | CORR-1 | Agent de correction · ☁️ | `e42e185` | #7 | Corrigé | Hors recette : revert du commit P0-06 (`26f5d47`) arrivé par erreur sur la branche P0-02 ; la PR #7 ne contient plus que les livrables P0-02 | [P0-02](https://github.com/henribesnard/standard_artisan/blob/session/P0-02-specifications/docs/rapports/P0-02.md) |
 | 2026-12-04 06:33 | P0-07 | CORR-1 | Agent de correction · ☁️ | `fdaeb77` | #9 | Corrigé | Hors recette : retrait de `docs/rapports/P0-02.md`, README repris de `main` (seule P0-07 passe à ✅), numéro de PR corrigé dans le rapport ; PR #9 ouverte | [P0-07](https://github.com/henribesnard/standard_artisan/blob/session/P0-07-kit-entretiens/docs/rapports/P0-07.md) |
 | 2026-12-04 06:24 | P0-02 | RECETTE-1 | Agent de recette · ☁️ | `e42e185` (rapport `bc53516`) | #7 | À CORRIGER | 0 bloquant, 5 majeurs : script électrique dans un ordre non sûr ; CO traité comme une fuite de gaz ; mots isolés d'`urgences.yaml` qui déclenchent l'urgence sur des appels ordinaires ; 18/112 sourcés sur matmut.fr (critère 4 KO) ; lignes H-06/H-07 de P0-07 dans `TACHES_MANUELLES.md` (6 liens cassés). 6 mineurs. Revert P0-06 vérifié, CI verte | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/session/P0-02-specifications/docs/rapports/P0-02-recette-cycle-1.md) |
+| 2026-12-04 06:29 | P0-07 | RECETTE-1 | Agent de recette · ☁️ | `fdaeb77` (rapport `afff52e`) | #9 | À CORRIGER | 0 bloquant, 3 majeurs : règles de la porte 0 de la grille différentes du plan (10/15 au lieu de 8/15, `pas_de_rappel_organisé` absent de la grille, seuil 39 €/mois contraire à l'étude) ; contact nominatif (nom + téléphone) et fondateurs de Tolteck sans source ; critère 4 KO (sources = noms de domaine, faits d'identité non sourcés, API Extrabat « REST » non prouvée). 6 mineurs. Courriels sans promesse chiffrée, CI verte | [cycle 1](https://github.com/henribesnard/standard_artisan/blob/session/P0-07-kit-entretiens/docs/rapports/P0-07-recette-cycle-1.md) |
 
 Les journaux antérieurs à ce fichier (P-00, P-01, P0-01) ont été reconstitués à partir de l'historique git, des PR et des rapports de recette. Les heures des recettes cloud de P-00 et P-01 sont approximatives (à la minute près).
