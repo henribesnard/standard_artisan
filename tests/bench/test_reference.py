@@ -77,6 +77,17 @@ def test_entites_rangees_globalement() -> None:
     assert [m.texte for m in mots if m.entite == 4] == ["53"]
 
 
+def test_lettres_unicode_acceptees() -> None:
+    r = analyser_reference(ref("APP: Œuvre d'Ørsted à Île-de-Batz, Ǆemal.\n"))
+    assert [m.texte for m in r.mots_appelant()] == [
+        "Œuvre",
+        "d'Ørsted",
+        "à",
+        "Île-de-Batz",
+        "Ǆemal",
+    ]
+
+
 def test_note_ignoree_et_decimal() -> None:
     r = analyser_reference(ref("APP: La pression est à 0,5 bar, 0,5.\nNOTE: rien\n"))
     assert r.tours[1].locuteur == "NOTE"
@@ -111,6 +122,15 @@ def test_note_ignoree_et_decimal() -> None:
         ("XYZ: bonjour\n", "tour"),
         ("APP: bonjour\n\n", "ligne vide"),
         ("APP:bonjour\n", "tour"),
+        # lettre = catégories Unicode L* seulement (recette 1, m1)
+        ("APP: 20 m²\n", "caractère hors des lettres"),
+        ("APP: ½ litre\n", "caractère hors"),
+        ("APP: Louis Ⅻ\n", "caractère hors"),
+        ("APP: m²'{commune|Paris}\n", "caractère hors"),
+        # la grammaire de « texte » vaut aussi pour NOTE (recette 1, m2)
+        ("APP: oui\nNOTE: voir {nom|X.\n", "attendu"),
+        ("APP: oui\nNOTE: voir: ici.\n", "attendu"),
+        ("APP: oui\nNOTE: \n", "texte vide"),
     ],
 )
 def test_corps_invalides(texte: str, motif: str) -> None:

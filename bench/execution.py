@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -28,6 +29,13 @@ from providers.stt.registre import construire
 journal = logging.getLogger("bench")
 
 VERSION_SESSION = 1
+
+_RE_JETON = re.compile(r"(?i)((?:token|key|cle|apikey|api_key)=)[^&\s'\"]+")
+
+
+def masquer_jetons(message: str) -> str:
+    """Masque un jeton passé en paramètre d'URL (WebSocket Gladia) si une erreur le cite."""
+    return _RE_JETON.sub(r"\1***", message)
 
 
 @dataclass(frozen=True)
@@ -91,7 +99,7 @@ async def executer_session(
                 }
             )
     except Exception as exc:  # erreur d'un fournisseur : notée, le banc continue
-        statut, erreur = "erreur", f"{type(exc).__name__}: {exc}"
+        statut, erreur = "erreur", masquer_jetons(f"{type(exc).__name__}: {exc}")
         journal.warning("%s : %s", getattr(adaptateur, "nom", "?"), erreur)
     t0 = envoi.t0 if envoi.t0 is not None else horloge()
     for e in evenements:

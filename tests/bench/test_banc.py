@@ -16,8 +16,8 @@ import pytest
 from bench.__main__ import main
 from bench.ban import ResultatBAN
 from bench.config import CONFIG_PAR_DEFAUT, lire_config
-from bench.execution import charger_corpus, executer_banc
-from bench.rapport import calculer_rapport
+from bench.execution import charger_corpus, executer_banc, masquer_jetons
+from bench.rapport import calculer_rapport, latences
 from bench.synthese import generer_corpus
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -98,14 +98,48 @@ def test_metriques_par_appel(execution: tuple[Path, Path]) -> None:
     assert c902["adresse_ok_apres_ban"] == "oui"
 
 
-def test_latences_mesurees(execution: tuple[Path, Path]) -> None:
+def test_latences_presentes(execution: tuple[Path, Path]) -> None:
+    """Bout en bout : chaque énoncé reçoit ses deux latences.
+
+    L'exécution est accélérée 20 fois : 1 ms de retard de l'ordonnanceur y compte pour 20 ms,
+    les valeurs dépendent donc de la charge de la machine (recette 1, m3). Leur calcul est
+    vérifié sur des instants fixés dans ``test_latences_calculees_a_la_main``, et la cadence
+    réelle dans ``test_audio_cadence.py``.
+    """
     _, sortie = execution
     enonces = lire_csv(sortie / "enonces.csv")
     assert len(enonces) == 6  # 3 tours APP par appel, un énoncé chacun
     for e in enonces:
-        assert e["latence_premier_mot_ms"] and e["latence_finale_ms"]
-        # le simulateur finalise après 300 ms de silence : la latence finale en tient compte
-        assert 250 <= int(e["latence_finale_ms"]) <= 600
+        assert int(e["latence_premier_mot_ms"]) >= 0
+        assert int(e["latence_finale_ms"]) >= 0
+
+
+def test_latences_calculees_a_la_main() -> None:
+    """Instants fixés (s depuis t0) : aucune dépendance à l'horloge de la machine.
+
+    Énoncé 1 : parole de 1,00 s à 3,00 s ; énoncé 2 : de 5,00 s à 6,00 s.
+    - énoncé 1 : premier texte reçu à 1,25 s → 250 ms ; dernier final de la fenêtre
+      [3,00 ; 5,00[ reçu à 3,42 s → 420 ms (le final de 2,50 s, avant la fin, ne compte pas) ;
+    - énoncé 2 : le partiel de 5,30 s → 300 ms ; aucun final après 6,00 s → latence vide.
+    """
+    enonces = [
+        {"debut_audio_s": 1.0, "fin_audio_s": 3.0, "debut_envoi_s": 1.0, "fin_envoi_s": 3.0},
+        {"debut_audio_s": 5.0, "fin_audio_s": 6.0, "debut_envoi_s": 5.0, "fin_envoi_s": 6.0},
+    ]
+    evenements = [
+        {"kind": "partiel", "texte": "", "recu_s": 1.10},
+        {"kind": "partiel", "texte": "bon", "recu_s": 1.25},
+        {"kind": "final", "texte": "bonjour", "recu_s": 2.50},
+        {"kind": "final", "texte": "madame", "recu_s": 3.20},
+        {"kind": "final", "texte": "merci", "recu_s": 3.42},
+        {"kind": "complet", "texte": "bonjour madame merci", "recu_s": 4.00},
+        {"kind": "partiel", "texte": "au", "recu_s": 5.30},
+    ]
+    lignes = latences(enonces, evenements)
+    assert [(ligne["latence_premier_mot_ms"], ligne["latence_finale_ms"]) for ligne in lignes] == [
+        (250, 420),
+        (300, None),
+    ]
 
 
 def test_rapport_markdown(execution: tuple[Path, Path]) -> None:
@@ -189,3 +223,10 @@ def test_le_banc_n_importe_pas_les_adaptateurs() -> None:
         texte = fichier.read_text(encoding="utf-8")
         for module in ("providers.stt.mistral", "providers.stt.gladia", "providers.stt.deepgram"):
             assert f"import {module}" not in texte and f"from {module}" not in texte, fichier
+
+
+def test_jeton_masque_dans_les_erreurs() -> None:
+    message = "InvalidURI: wss://api.gladia.io/v2/live?token=abc123-secret&x=1 refusée"
+    assert (
+        masquer_jetons(message) == "InvalidURI: wss://api.gladia.io/v2/live?token=***&x=1 refusée"
+    )

@@ -103,7 +103,11 @@ def test_cadence_echeances_absolues_sans_derive() -> None:
 
 
 def test_cadence_reelle_mesuree() -> None:
-    """Sans horloge fictive : 25 blocs de 20 ms prennent au moins 0,5 s."""
+    """Horloge réelle : aucun bloc ne part avant son échéance t0 + (i + 1) x 20 ms.
+
+    Les bornes hautes sont larges : un retard de l'ordonnanceur ne doit pas faire échouer le
+    test (recette 1, m3), seule une avance trahirait un envoi plus rapide que le temps réel.
+    """
     envoi = EnvoiCadence([b"x"] * 25, 0.02)
 
     async def consommer() -> float:
@@ -113,6 +117,7 @@ def test_cadence_reelle_mesuree() -> None:
         return time.monotonic() - debut
 
     duree = asyncio.run(consommer())
-    assert 0.5 <= duree < 0.8
-    ecarts = np.diff(envoi.instants_envoi)
-    assert abs(float(np.mean(ecarts)) - 0.02) < 0.003
+    assert envoi.t0 is not None
+    for i, instant in enumerate(envoi.instants_envoi):
+        assert instant >= envoi.t0 + (i + 1) * 0.02 - 1e-6
+    assert 0.5 <= duree < 2.0
