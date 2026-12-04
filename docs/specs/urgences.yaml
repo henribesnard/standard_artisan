@@ -43,6 +43,13 @@
 # appareils à combustion et les objets inflammables (feu_17). Électrisation
 # décrite par le geste (recette 2, MAJEUR 3) : electrisation_06 à _10.
 #
+# Recette 3 (CORR-6) : flamme ou arc sur un élément ou un appareil électrique
+# (elec_15) ; fumée vue ou qui entre chez soi sans mot de lieu (feu_20) et
+# « mettre le feu » à tous les temps (feu_04) ; « se sentir mal », « pas bien »,
+# « mal au cœur » près d'un appareil à combustion (co_04 à co_07) ; appareil à
+# gaz qui fuit ou sent, mots non collés (gaz_14) ; flammes qui sortent
+# (feu_19) ; appareil à combustion qui refoule (co_09).
+#
 # `cas_de_test` : phrases qui DOIVENT déclencher (positifs, avec la catégorie
 # attendue après application des priorités), phrases qui NE DOIVENT PAS
 # déclencher (negatifs) et appels en plusieurs tours (successions, avec la suite
@@ -3211,6 +3218,288 @@ cas_de_test:
     - {phrase: "C'est en train de cramer dans la cuisine", attendu: incendie_fumee, origine: recette_2}
     - {phrase: "Il y a une fuite d'eau sur le compteur électrique", attendu: electrique, origine: recette_2}
     - {phrase: "Ça sent l'essence et le gaz partout", attendu: gaz, origine: recette_2}
+    # CORR-6 : sondes de la recette 3 (toutes), urgences à l'aveugle de la recette 3, un cas par élément
+    # électrique « fait des flammes bleues », échantillon du produit croisé des nouvelles familles
+    - {phrase: "La prise a fait une flamme", attendu: electrique, origine: recette_3}
+    - {phrase: "La prise a fait une flamme bleue", attendu: electrique, origine: recette_3}
+    - {phrase: "Il y a eu une flamme dans la prise", attendu: electrique, origine: recette_3}
+    - {phrase: "Une flamme bleue est sortie de la prise", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Une flamme sort de la prise", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "J'ai vu une flamme dans la prise", attendu: electrique, origine: recette_3}
+    - {phrase: "Le disjoncteur a fait une flamme", attendu: electrique, origine: recette_3}
+    - {phrase: "Quand j'ai branché, ça a fait une flamme", attendu: electrique, origine: recette_3}
+    - {phrase: "L'interrupteur fait des petites flammes", attendu: electrique, origine: recette_3}
+    - {phrase: "La multiprise faisait des flammes bleues", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La prise fait des flammes bleues", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le tableau fait des flammes bleues", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Ça fait des flammes bleues dans le tableau", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le compteur fait des flammes bleues", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La rallonge a fait une flamme et ça a sauté", attendu: electrique, origine: recette_3}
+    - {phrase: "Je vois de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "On voit de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Je vois de la fumée sous la porte", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "On voit de la fumée sous la porte du voisin", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La fumée passe sous la porte", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La fumée rentre chez moi", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Ça dégage de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La bougie a mis le feu au rideau", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le grille-pain a mis le feu", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Ça a mis le feu à la cuisine", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Il y a de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La fumée monte par l'escalier", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Je sens de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Mon père se sent mal et le poêle est allumé", attendu: co, origine: recette_3}
+    - {phrase: "Je me sens pas bien depuis qu'on a allumé la chaudière", attendu: co, origine: recette_3}
+    - {phrase: "Ma femme se sent pas bien, la chaudière tourne", attendu: co, origine: recette_3}
+    - {phrase: "Mon mari se sent mal, le chauffe-eau marche", attendu: co, origine: recette_3}
+    - {phrase: "Ma fille s'est sentie mal dans la salle de bain avec le chauffe-bain", attendu: co, origine: recette_3}
+    - {phrase: "Je me suis senti mal dans la cuisine, la chaudière est là", attendu: co, origine: recette_3}
+    - {phrase: "Le groupe électrogène tourne dans le garage et mon père se sent mal", attendu: co, origine: recette_3}
+    - {phrase: "Ma femme a mal au cœur et la chaudière fait du bruit", attendu: co, origine: recette_3}
+    - {phrase: "J'ai un mal de crâne pas possible et la chaudière refoule", attendu: co, origine: recette_3}
+    - {phrase: "On se sent tous mal", attendu: co, origine: recette_3}
+    - {phrase: "Ma gazinière elle fuit", attendu: gaz, origine: recette_3}
+    - {phrase: "Ma gazinière a une fuite", attendu: gaz, origine: recette_3}
+    - {phrase: "Il y a une fuite sur la gazinière", attendu: gaz, origine: recette_3}
+    - {phrase: "Fuite au niveau de la gazinière", attendu: gaz, origine: recette_3}
+    - {phrase: "La gazinière elle sent bizarre", attendu: gaz, origine: recette_3}
+    - {phrase: "Ça sent bizarre vers la gazinière", attendu: gaz, origine: recette_3}
+    - {phrase: "Le tuyau derrière la gazinière il fuit", attendu: gaz, origine: recette_3}
+    - {phrase: "Le flexible de la gazinière est percé", attendu: gaz, origine: recette_3}
+    - {phrase: "Y a un truc qui fuit sur la gazinière, ça sent drôle", attendu: gaz, origine: recette_3}
+    - {phrase: "La gazinière fuyait hier", attendu: gaz, origine: recette_3}
+    - {phrase: "Le tuyau de la gazinière fuit", attendu: gaz, origine: recette_3}
+    - {phrase: "Ça sent le gas dans la cuisine", attendu: gaz, origine: recette_3}
+    - {phrase: "Ça sent le gas", attendu: gaz, origine: recette_3}
+    - {phrase: "Odeur de gas", attendu: gaz, origine: recette_3}
+    - {phrase: "Fuite de gas", attendu: gaz, origine: recette_3}
+    - {phrase: "On est tous intoxiqués", attendu: co, origine: recette_3}
+    - {phrase: "Il a pris 220 volts", attendu: electrisation, origine: recette_3}
+    - {phrase: "Il s'est fait foudroyer par la prise", attendu: electrisation, origine: recette_3}
+    - {phrase: "Le câble est à nu dans la salle de bain", attendu: electrique, origine: recette_3}
+    - {phrase: "Le tuyau de gaz il est percé", attendu: gaz, origine: recette_3}
+    - {phrase: "Mon fils est dans les vapes, la chaudière tourne", attendu: co, origine: recette_3}
+    - {phrase: "Le chauffe-eau gaz il refoule", attendu: co, origine: recette_3}
+    - {phrase: "Le ventilo fume", attendu: electrique, origine: recette_3}
+    - {phrase: "Mon fils a mis un clou dans la prise", attendu: electrisation, origine: recette_3}
+    - {phrase: "Ma mère est toute bizarre, elle dit n'importe quoi, la chaudière est allumée", attendu: co, origine: recette_3}
+    - {phrase: "La chaudière fait des grandes flammes jaunes qui sortent", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Les prises commencent à fumer", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le frigo s'est mis à fumer", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La hotte est en train de brûler", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le sèche-cheveux a commencé à fumer", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le bébé a léché la prise", attendu: electrisation, origine: recette_3}
+    - {phrase: "Un tournevis dans la prise", attendu: electrisation, origine: recette_3}
+    - {phrase: "Les doigts dans la douille", attendu: electrisation, origine: recette_3}
+    - {phrase: "Le tableau a cramé", attendu: electrique, origine: recette_3}
+    - {phrase: "La prise a cramé", attendu: electrique, origine: recette_3}
+    - {phrase: "Le compteur a cramé", attendu: electrique, origine: recette_3}
+    - {phrase: "La cuisine a cramé", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La maison a cramé", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Tout a cramé", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le chargeur a cramé et il fumait", attendu: electrique, origine: recette_3}
+    - {phrase: "La bouilloire fume et ça sent le brûlé", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La cafetière fume, il y a de la fumée partout", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La bouilloire a pris feu", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Des flammes jaunes sortent du four", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Des flammes orange dans le salon", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Ça sent le gaz dans ma cuisine", attendu: gaz, origine: recette_3}
+    - {phrase: "Y a une odeur de gaz chez moi depuis ce matin", attendu: gaz, origine: recette_3}
+    - {phrase: "Je sens le gaz quand j'entre dans la chaufferie", attendu: gaz, origine: recette_3}
+    - {phrase: "Ça pue le gaz dans l'immeuble", attendu: gaz, origine: recette_3}
+    - {phrase: "J'ai une fuite de gaz je crois", attendu: gaz, origine: recette_3}
+    - {phrase: "Ma gazinière elle fuit, ça sent fort", attendu: gaz, origine: recette_3}
+    - {phrase: "Il y a une odeur bizarre comme des œufs pourris près de la chaudière", attendu: gaz, origine: recette_3}
+    - {phrase: "On entend un sifflement au compteur de gaz et ça sent", attendu: gaz, origine: recette_3}
+    - {phrase: "Ça sent le gaz dans la cage d'escalier", attendu: gaz, origine: recette_3}
+    - {phrase: "J'ai l'impression qu'il y a du gaz qui s'échappe", attendu: gaz, origine: recette_3}
+    - {phrase: "Odeur de gaz", attendu: gaz, origine: recette_3}
+    - {phrase: "Je crois que le tuyau de la gazinière est percé, ça sent le gaz", attendu: gaz, origine: recette_3}
+    - {phrase: "Mon détecteur de monoxyde sonne", attendu: co, origine: recette_3}
+    - {phrase: "Le détecteur de CO bipe sans arrêt", attendu: co, origine: recette_3}
+    - {phrase: "On a tous mal à la tête et des nausées depuis qu'on a allumé le chauffage", attendu: co, origine: recette_3}
+    - {phrase: "Ma femme s'est évanouie dans la salle de bain, le chauffe-eau tournait", attendu: co, origine: recette_3}
+    - {phrase: "L'alarme monoxyde de carbone s'est déclenchée", attendu: co, origine: recette_3}
+    - {phrase: "J'ai des vertiges et mal au crâne quand la chaudière marche", attendu: co, origine: recette_3}
+    - {phrase: "Le détecteur de monoxide sonne", attendu: co, origine: recette_3}
+    - {phrase: "Ma chaudière fait une flamme jaune et on a mal à la tête", attendu: co, origine: recette_3}
+    - {phrase: "Il y a de la fumée qui sort du tableau électrique", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Y a le feu dans la cuisine", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La chaudière fume, il y a de la fumée noire", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Ça sent le brûlé et y a de la fumée qui sort du mur", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Des flammes sortent de la prise", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Le compteur est en feu", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Il y a de la fumée dans le garage, ça vient du disjoncteur", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Mon détecteur de fumée sonne et il y a de la fumée", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "La multiprise a pris feu", attendu: incendie_fumee, origine: recette_3}
+    - {phrase: "Il y a des étincelles qui sortent de la prise", attendu: electrique, origine: recette_3}
+    - {phrase: "La prise fait des étincelles et ça crépite", attendu: electrique, origine: recette_3}
+    - {phrase: "Un fil électrique dénudé pend dans l'eau", attendu: electrique, origine: recette_3}
+    - {phrase: "Le tableau électrique est mouillé, il y a une fuite au-dessus", attendu: electrique, origine: recette_3}
+    - {phrase: "Y a un câble arraché qui fait des arcs", attendu: electrique, origine: recette_3}
+    - {phrase: "La prise est en train de fondre", attendu: electrique, origine: recette_3}
+    - {phrase: "Ça sent le plastique brûlé au niveau du tableau", attendu: electrique, origine: recette_3}
+    - {phrase: "Des étincelles au compteur", attendu: electrique, origine: recette_3}
+    - {phrase: "Mon fils s'est pris une décharge en touchant la prise", attendu: electrisation, origine: recette_3}
+    - {phrase: "Je me suis fait électrocuter en changeant l'ampoule", attendu: electrisation, origine: recette_3}
+    - {phrase: "Mon mari a été électrisé, il est par terre", attendu: electrisation, origine: recette_3}
+    - {phrase: "J'ai pris le jus en touchant le radiateur", attendu: electrisation, origine: recette_3}
+    - {phrase: "Mon père s'est pris un coup de jus et il a mal au bras", attendu: electrisation, origine: recette_3}
+    - {phrase: "Ma fille a mis les doigts dans la prise elle a pris une châtaigne", attendu: electrisation, origine: recette_3}
+    - {phrase: "Ça sent le gaz", attendu: gaz, origine: recette_3}
+    - {phrase: "Les prises fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La multiprise fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La rallonge fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le tableau électrique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le disjoncteur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'interrupteur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le fil fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le câble fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le compteur électrique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le Linky fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La douille fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le domino fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le spot fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le plafonnier fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le lustre fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'ampoule fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le chargeur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La batterie fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'adaptateur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le transfo fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La box fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La télé fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'ordinateur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le micro-ondes fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le grille-pain fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La bouilloire fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le lave-linge fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La machine à laver fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le sèche-linge fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le lave-vaisselle fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le frigo fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le congélateur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le convecteur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le radiateur électrique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le sèche-serviette fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le cumulus fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La plaque à induction fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La VMC fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La clim fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La pompe à chaleur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le ventilateur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La trottinette fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le vélo électrique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le volet roulant fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'aspirateur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le sèche-cheveux fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le fer à repasser fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le néon fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'applique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le panneau solaire fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'onduleur fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La fiche fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La gaine fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le boîtier électrique fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Au moment de brancher il y a eu un arc", attendu: electrique, origine: corr6}
+    - {phrase: "Il y a eu une flamme dans le sèche-linge", attendu: electrique, origine: corr6}
+    - {phrase: "Il y a eu une flamme dans le sèche-cheveux", attendu: electrique, origine: corr6}
+    - {phrase: "J'ai vu une flamme sur le plafonnier", attendu: electrique, origine: corr6}
+    - {phrase: "J'ai vu une flamme sur la multiprise", attendu: electrique, origine: corr6}
+    - {phrase: "Une flamme bleue est sortie du câble", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Une flamme sort de la pompe à chaleur", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Une flamme sort du sèche-serviette", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Y a des flammes bleues de la machine à laver", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Y a des flammes bleues du sèche-cheveux", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'aspirateur a fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La box a fait des flammes bleues", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La batterie a fait un arc", attendu: electrique, origine: corr6}
+    - {phrase: "Le fer à repasser a fait un arc", attendu: electrique, origine: corr6}
+    - {phrase: "Les prises a fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Le lustre a fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Le sèche-linge a fait une grosse flamme", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "L'applique a fait une grosse flamme", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le Linky a fait une petite flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Le volet roulant a fait une petite flamme", attendu: electrique, origine: corr6}
+    - {phrase: "La gaine a fait une étincelle", attendu: electrique, origine: corr6}
+    - {phrase: "Le micro-ondes a fait une étincelle", attendu: electrique, origine: corr6}
+    - {phrase: "Le congélateur commence à faire des flammes", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le ventilateur commence à faire des flammes", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le disjoncteur faisait des flammes", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le Linky faisait des flammes", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Le radiateur électrique fait des arcs", attendu: electrique, origine: corr6}
+    - {phrase: "Le convecteur fait des arcs", attendu: electrique, origine: corr6}
+    - {phrase: "Le volet roulant fait des petites flammes", attendu: electrique, origine: corr6}
+    - {phrase: "Le plafonnier fait des petites flammes", attendu: electrique, origine: corr6}
+    - {phrase: "La pompe à chaleur fait des étincelles", attendu: electrique, origine: corr6}
+    - {phrase: "L'applique fait des étincelles", attendu: electrique, origine: corr6}
+    - {phrase: "La plaque à induction fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Le ventilateur fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Le tableau électrique, elle a fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "La fiche, elle a fait une flamme", attendu: electrique, origine: corr6}
+    - {phrase: "Ça a fait une flamme dans le grille-pain", attendu: electrique, origine: corr6}
+    - {phrase: "Ça a fait une flamme dans l'adaptateur", attendu: electrique, origine: corr6}
+    - {phrase: "Ça fait des flammes bleues dans le tableau électrique", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Ça fait des flammes bleues dans la box", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Ça commence à dégager de la fumée", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Ça a dégagé de la fumée", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La friteuse avait mis le feu à la poubelle", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La multiprise va mettre le feu au matelas", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La fumée rentre chez nous", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "La fumée arrive chez moi", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Vous voyez de la fumée partout", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Vous voyez de la fumée", attendu: incendie_fumee, origine: corr6}
+    - {phrase: "Toute la famille se sent pas bien", attendu: co, origine: corr6}
+    - {phrase: "Tout le monde a un mal de crâne", attendu: co, origine: corr6}
+    - {phrase: "J'ai mal au cœur depuis que le poêle à granulés tourne", attendu: co, origine: corr6}
+    - {phrase: "Je me sens plus bien depuis que le poêle à bois chauffe", attendu: co, origine: corr6}
+    - {phrase: "Mon mari a tourné de l'œil et le radiateur à pétrole est allumé", attendu: co, origine: corr6}
+    - {phrase: "Ma fille s'est sentie mal et le four à gaz est allumé", attendu: co, origine: corr6}
+    - {phrase: "Fuite au niveau de les gazinières", attendu: gaz, origine: corr6}
+    - {phrase: "Fuite au niveau de la plaque à gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Il y a une fuite sur le brûleur", attendu: gaz, origine: corr6}
+    - {phrase: "J'ai l'impression que le four à gaz fuit un peu", attendu: gaz, origine: corr6}
+    - {phrase: "J'ai l'impression que le détendeur fuit un peu", attendu: gaz, origine: corr6}
+    - {phrase: "Le flexible de le réchaud est percé", attendu: gaz, origine: corr6}
+    - {phrase: "Le flexible de le brûleur est percé", attendu: gaz, origine: corr6}
+    - {phrase: "Le tuyau de la plaque à gaz est fendu", attendu: gaz, origine: corr6}
+    - {phrase: "Le tuyau de la cuisinière à gaz est fendu", attendu: gaz, origine: corr6}
+    - {phrase: "Le tuyau derrière la cuisinière à gaz il fuit", attendu: gaz, origine: corr6}
+    - {phrase: "Le tuyau derrière les gazinières il fuit", attendu: gaz, origine: corr6}
+    - {phrase: "Une odeur bizarre près de les gazinières", attendu: gaz, origine: corr6}
+    - {phrase: "Une odeur bizarre près de le four à gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Y a une drôle d'odeur qui vient de la cuisinière à gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Y a une drôle d'odeur qui vient de le réchaud", attendu: gaz, origine: corr6}
+    - {phrase: "Le réchaud a fui cette nuit", attendu: gaz, origine: corr6}
+    - {phrase: "Mon four à gaz a fui cette nuit", attendu: gaz, origine: corr6}
+    - {phrase: "Le détendeur a une fuite", attendu: gaz, origine: corr6}
+    - {phrase: "Ma table de cuisson gaz a une fuite", attendu: gaz, origine: corr6}
+    - {phrase: "Mon four à gaz elle fuit", attendu: gaz, origine: corr6}
+    - {phrase: "Ma plaque gaz elle fuit", attendu: gaz, origine: corr6}
+    - {phrase: "Ma plaque à gaz elle sent bizarre", attendu: gaz, origine: corr6}
+    - {phrase: "Mon four à gaz elle sent bizarre", attendu: gaz, origine: corr6}
+    - {phrase: "Mes gazinières empeste", attendu: gaz, origine: corr6}
+    - {phrase: "Ma gazinière empeste", attendu: gaz, origine: corr6}
+    - {phrase: "Mon four à gaz fuyait hier soir", attendu: gaz, origine: corr6}
+    - {phrase: "Ma plaque gaz fuyait hier soir", attendu: gaz, origine: corr6}
+    - {phrase: "Ma gazinière il y a comme une fuite", attendu: gaz, origine: corr6}
+    - {phrase: "Le brûleur il y a comme une fuite", attendu: gaz, origine: corr6}
+    - {phrase: "Mes gazinières puait ce matin", attendu: gaz, origine: corr6}
+    - {phrase: "Le réchaud puait ce matin", attendu: gaz, origine: corr6}
+    - {phrase: "Le brûleur sentait bizarre ce matin", attendu: gaz, origine: corr6}
+    - {phrase: "Le détendeur sentait bizarre ce matin", attendu: gaz, origine: corr6}
+    - {phrase: "Mes gazinières siffle", attendu: gaz, origine: corr6}
+    - {phrase: "Le détendeur siffle", attendu: gaz, origine: corr6}
+    - {phrase: "Le réchaud, ça sent drôle autour", attendu: gaz, origine: corr6}
+    - {phrase: "Ma plaque gaz, ça sent drôle autour", attendu: gaz, origine: corr6}
+    - {phrase: "Ça pue à côté de la table de cuisson gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Ça pue à côté de la gazinière", attendu: gaz, origine: corr6}
+    - {phrase: "Ça s'échappe de la plaque gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Ça s'échappe de le détendeur", attendu: gaz, origine: corr6}
+    - {phrase: "Ça schlingue près de la plaque à gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Ça schlingue près de le détendeur", attendu: gaz, origine: corr6}
+    - {phrase: "Ça sent bizarre vers la cuisinière à gaz", attendu: gaz, origine: corr6}
+    - {phrase: "Ça sent bizarre vers la table de cuisson gaz", attendu: gaz, origine: corr6}
   negatifs:
     - {phrase: "Je voudrais l'entretien de ma chaudière gaz", raison: "« gaz » seul ne déclenche pas (recette cycle 1)"}
     - {phrase: "C'est au 12 rue des Lilas", raison: "« c'est au » n'est plus une variante de CO (recette cycle 1)"}
@@ -3319,12 +3608,115 @@ cas_de_test:
     - {phrase: "Le chauffe-eau fume un peu dehors l'hiver", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
     - {phrase: "Le gaz est cher en ce moment, je veux passer à la pompe à chaleur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
     - {phrase: "C'est pour l'alarme incendie de l'immeuble", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-5", origine: recette_2}
+    # CORR-6 : phrases ordinaires de clients, écrites pour viser les mots des règles ajoutées
+    # (flamme, fumée, porte, vois, mettre le feu, se sentir, va pas bien, gazinière, branché, refoule, 220 volts…)
+    - {phrase: "Le poêle fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "La gazinière fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le brûleur fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "La cuisinière fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le chauffe-eau fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le chauffe-bain fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "L'insert fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le réchaud fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le poêle à granulés fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "La plaque gaz fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Ma chaudière, elle fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le poêle à bois fait des flammes bleues", raison: "flamme bleue d'un appareil à combustion : normale (feu_05, exclusion limitée aux appareils à combustion par CORR-6)", origine: corr6}
+    - {phrase: "Le poêle à bois fait de belles flammes jaunes", raison: "flamme jaune d'un feu de bois : normale (co_08, exclusion CORR-6)", origine: corr6}
+    - {phrase: "On va mettre le feu à la cheminée ce soir pour la première fois de l'hiver", raison: "allumer un foyer (feu_04, exclusion CORR-6 ; recette 3)", origine: corr6}
+    - {phrase: "La flamme de la chaudière s'éteint tout le temps, il faut que quelqu'un passe", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La chaudière est branchée sur une prise, et la flamme ne s'allume plus", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Depuis la coupure de courant, la flamme du chauffe-eau ne reste pas allumée", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "J'ai rebranché la chaudière mais toujours pas de flamme", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma gazinière ne s'allume plus, il faut changer le thermocouple", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais faire installer une gazinière neuve dans la cuisine", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La hotte au-dessus de la gazinière n'aspire plus les odeurs", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il y a une fuite d'eau sous l'évier, juste à côté de la gazinière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais déplacer la gazinière et mettre une prise pour le four", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le flexible de la gazinière arrive à la date limite, vous pouvez le changer ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le brûleur de la gazinière est encrassé, la flamme est toute petite", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je cherche un plombier pour raccorder ma cuisinière à gaz", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a acheté un réchaud pour le camping, il faut une bouteille de quelle taille ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le détendeur de la bouteille est périmé, je voudrais le remplacer", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je vois que vous intervenez aussi le samedi, c'est possible ce week-end ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On voit le compteur depuis la rue, vous n'aurez pas besoin d'entrer", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La porte du garage ne ferme plus, le moteur fait du bruit", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le voisin du dessous a eu une fuite d'eau, ça passe par le plafond", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il faut repasser par la porte de derrière pour accéder à la chaudière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Mon fils rentre ce soir, il pourra vous ouvrir", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La fumée de cigarette du voisin rentre chez moi par la VMC, vous pouvez regarder ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je vois de la fumée sortir de la cheminée du voisin, c'est normal ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais un devis pour un conduit de fumée qui passe par le toit", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le barbecue fait beaucoup de fumée, vous installez des hottes d'extérieur ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il faut mettre le feu doux sous la casserole, mais la plaque ne marche plus", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On voudrait mettre le feu dans la cheminée ce soir, il faut la ramoner avant", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "J'ai mis le feu dans le poêle hier soir et il a un peu refoulé", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je me sens mal de vous déranger un dimanche, mais la chaudière est en panne", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je me sens un peu mal à l'aise de demander, mais vous faites des facilités de paiement ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma mère ne va pas très bien ces temps-ci, c'est moi qui appelle pour sa chaudière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ça va pas bien marcher si on met la chaudière dans le garage ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le chauffagiste m'a dit n'importe quoi sur ma chaudière, je veux un deuxième avis", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il y a quelque chose qui ne va pas bien avec le thermostat de la chaudière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Toute la famille va bien, c'est juste pour l'entretien du poêle", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a eu une intoxication alimentaire la semaine dernière, mais c'est pour la chaudière que j'appelle", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "L'évier refoule depuis hier, l'eau remonte dans la douche aussi", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le siphon de la douche refoule quand le lave-linge vide", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais brancher la machine à laver sur la nouvelle prise", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il faut débrancher le frigo pour le déplacer, vous le faites ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le fil de la lampe de chevet est trop court, je voudrais une rallonge", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le câble de la box passe derrière le meuble, il faut le refaire", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La batterie de la trottinette est morte, vous faites les réparations ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Mon fils a une console qui ne charge plus, c'est la prise ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On voudrait une prise pour brancher la voiture électrique dans le garage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le chauffe-eau électrique marche bien, c'est le robinet qui fuit", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Mon mari se sent mieux, il pourra être là pour le rendez-vous", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il faut prendre du 220 volts pour le nouveau four, c'est prévu ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais une prise 220 volts dans le garage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a pris le gaz de ville depuis cette année, il faut changer la chaudière ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais un arc de cercle de spots dans le salon", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le tuyau d'évacuation est percé sous l'évier, il y a de l'eau partout", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais un devis pour changer le plan de travail autour de la plaque à gaz", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le poêle à granulés fait des flammes jaunes au démarrage, c'est normal ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Les flammes de mon poêle à bois sont bien hautes, il tire bien", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a des petites flammes bleues dans la chaudière, je voulais juste savoir si c'est normal", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je vous appelle parce que j'ai vu votre camion devant chez le voisin", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma voisine m'a donné votre numéro, elle est contente de vous", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a tous attrapé la grippe, il faudrait décaler le rendez-vous", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je n'arrive pas à voir le numéro de série de la chaudière, il est derrière", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Bonjour, je vous appelle pour l'entretien du poêle à granulés", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma voisine du dessus a une fuite, ça coule chez moi dans la salle de bain", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je ne me sens pas de changer la gazinière moi-même, vous pouvez venir ?", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le four à gaz chauffe mal, la flamme est faible", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On voit bien que le tableau est ancien, il faudrait le refaire", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Mon père va mieux, il voulait que je vous rappelle pour le devis", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais faire passer un câble pour une prise dans la chambre", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La porte du four ne ferme plus bien", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le réchaud de la caravane ne s'allume plus", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a mis le feu d'artifice de côté, c'était pour le 14 juillet, mais je vous appelle pour le compteur", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma fille rentre de l'école à 17 h, venez après", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le brûleur de la chaudière fait du bruit au démarrage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il faut changer la douille de la lampe, elle est cassée", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je vois que la pression de la chaudière est à 0,5 bar", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "On a vu une annonce pour vos services de dépannage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le chauffe-bain est vieux, je voudrais le remplacer par un ballon électrique", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je voudrais faire installer une plaque gaz à la place de l'électrique", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Ma mère ne se sent pas capable de vous recevoir avant lundi", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "La VMC fait un bruit de ventilateur qui tourne mal", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Il y a une prise qui ne marche plus dans le salon depuis l'orage", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Je passerai par la porte du garage, elle sera ouverte", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Mon mari a branché la machine à laver tout seul, il faudrait vérifier", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
+    - {phrase: "Le détendeur de la bouteille de gaz est à changer, il a dix ans", raison: "phrase ordinaire, garde-fou des règles élargies par CORR-6", origine: corr6}
   # Faux positifs acceptés par écrit (le script se déclenche ; arbitrage d'urgences.md)
   faux_positifs_acceptes:
     - {phrase: "mon détecteur de monoxyde bipe une fois par minute, je crois que c'est la pile", attendu: co, origine: revue_securite_2, raison: "un détecteur de CO qui bipe peut signaler du CO ; l'agent ne peut pas savoir que c'est la pile (invariant 3 : pas de diagnostic)"}
     - {phrase: "On a pris le courant chez un nouveau fournisseur", attendu: electrisation, origine: corr4, raison: "exclure « courant chez » ferait rater « il a pris du courant chez sa grand-mère » ; l'interruption d'un appel sur l'abonnement électrique est acceptée"}
     - {phrase: "J'ai pris le courant de 9h pour venir", attendu: electrisation, origine: recette_2, raison: "même arbitrage : exclure « pris le courant de » ferait rater « il a pris le courant de la prise » ; une interruption d'appel est acceptée (recette 2, m2)"}
     - {phrase: "Les flammes de la chaudière sont toutes jaunes, c'est normal ?", attendu: co, origine: recette_2, raison: "une flamme jaune ou orange signale une mauvaise combustion, donc un risque de CO (co_08) ; le script incendie n'est plus déclenché (recette 2, m2). À confirmer avec GRDF (H-08)"}
+    - {phrase: "Mon détecteur de fumée bipe, je crois que c'est la pile", attendu: incendie_fumee, origine: recette_3, raison: "même arbitrage que le détecteur de CO qui bipe : l'agent ne peut pas savoir que c'est la pile (invariant 3 : pas de diagnostic) (recette 3, m3)"}
+    - {phrase: "Je voudrais changer ma gazinière, elle sent le vieux", attendu: gaz, origine: recette_3, raison: "toute odeur attribuée à un appareil à gaz est traitée comme une fuite possible : l'agent ne juge pas l'odeur (invariant 3) (recette 3, MAJEUR 4, arbitrage demandé)"}
+    - {phrase: "La gazinière sent le neuf, c'est normal les premiers jours ?", attendu: gaz, origine: corr6, raison: "même arbitrage : odeur attribuée à un appareil à gaz"}
+    - {phrase: "Le chauffe-eau gaz fait un bruit de sifflement à l'allumage, c'est normal ?", attendu: gaz, origine: corr6, raison: "« gaz » près de « siffle » (gaz_10, depuis CORR-4) : un sifflement peut être une fuite ; l'agent ne fait pas de diagnostic"}
+    - {phrase: "La flamme de la gazinière est jaune d'un côté, c'est grave ?", attendu: co, origine: corr6, raison: "flamme jaune d'un brûleur à gaz : signe de mauvaise combustion, script CO (co_08, choix de CORR-5, à confirmer avec GRDF, H-08)"}
   # Phrase de repli (`repli_doute`) : aucune règle d'urgence, mais un terme d'inquiétude
   repli:
     - {phrase: "J'ai peur que ce soit dangereux, la chaudière fait un bruit bizarre", attendu: repli}
@@ -3371,3 +3763,27 @@ cas_de_test:
       scripts: [incendie_fumee, electrisation_apres_incendie]
       origine: corr5
       note: "infinitif après auxiliaire (feu_16), puis électrisation par le geste (electrisation_07)"
+    - tours: ["Bonjour", "Ben voilà j'appelle parce que ça sent le gaz chez ma mère"]
+      scripts: [gaz]
+      origine: recette_3
+      note: "formulation à l'aveugle de la recette 3"
+    - tours: ["Bonjour", "Le détecteur il sonne, celui du monoxyde"]
+      scripts: [co]
+      origine: recette_3
+      note: "formulation à l'aveugle de la recette 3"
+    - tours: ["Bonjour, c'est pour un dépannage", "En fait mon collègue s'est électrocuté sur le chantier"]
+      scripts: [electrisation]
+      origine: recette_3
+      note: "formulation à l'aveugle de la recette 3"
+    - tours: ["Le chauffe-eau marche", "Et mon fils a des étourdissements"]
+      scripts: [co]
+      origine: corr6
+      note: "malaise et appareil à combustion dans deux tours (co_04, fenêtre appel)"
+    - tours: ["Le groupe électrogène tourne dans le garage", "Et mon père s'est senti mal"]
+      scripts: [co]
+      origine: corr6
+      note: "malaise et appareil à combustion dans deux tours (co_04, fenêtre appel)"
+    - tours: ["Le four à gaz est allumé", "Et ma femme se sent pas bien"]
+      scripts: [co]
+      origine: corr6
+      note: "malaise et appareil à combustion dans deux tours (co_04, fenêtre appel)"
